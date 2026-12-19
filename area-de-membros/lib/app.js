@@ -135,7 +135,7 @@ async function handler(req, res) {
       if (user && user.role !== 'aluna') return send(res, 409, { error: 'e-mail indisponível' });
       let password = null;
       if (!user) {
-        password = 'manha' + crypto.randomInt(1000, 9999);
+        password = 'pilates' + crypto.randomInt(100, 1000);
         user = await store.createUser({
           id: newId(), name: name || 'Aluna', email: cleanEmail, password: hashPassword(password),
           role: 'aluna', level: lvl, blocked: false, phone: phone || '', createdAt: new Date().toISOString()
@@ -289,7 +289,7 @@ async function handler(req, res) {
         const email = String(b.email || '').trim().toLowerCase();
         if (!email.includes('@')) return send(res, 400, { error: 'e-mail inválido' });
         if (await store.getUserByEmail(email)) return send(res, 400, { error: 'já existe conta com esse e-mail' });
-        const password = b.password || ('manha' + crypto.randomInt(1000, 9999));
+        const password = b.password || ('pilates' + crypto.randomInt(100, 1000));
         const student = await store.createUser({
           id: newId(), name: b.name || 'Aluna', email, password: hashPassword(password),
           role: 'aluna', level: Number(b.level) || 1, blocked: false, phone: b.phone || '',
@@ -305,7 +305,7 @@ async function handler(req, res) {
         if (typeof b.blocked === 'boolean') fields.blocked = b.blocked;
         if (b.name) fields.name = b.name;
         let password = null;
-        if (b.resetPassword) { password = 'manha' + crypto.randomInt(1000, 9999); fields.password = hashPassword(password); }
+        if (b.resetPassword) { password = 'pilates' + crypto.randomInt(100, 1000); fields.password = hashPassword(password); }
         const student = await store.updateUser(studentMatch[1], fields);
         if (!student) return send(res, 404, { error: 'aluna não encontrada' });
         return send(res, 200, { student: publicUser(student), password });
