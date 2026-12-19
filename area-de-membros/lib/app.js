@@ -127,9 +127,12 @@ async function handler(req, res) {
       if (req.headers['x-provision-secret'] !== PROVISION_SECRET) return send(res, 401, { error: 'chave inválida' });
       const { name, email, level, phone } = await jsonBody(req);
       const cleanEmail = String(email || '').trim().toLowerCase();
-      if (!cleanEmail.includes('@')) return send(res, 400, { error: 'e-mail inválido' });
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail) || cleanEmail.length > 254) {
+        return send(res, 400, { error: 'e-mail inválido' });
+      }
       const lvl = [1, 2, 3].includes(Number(level)) ? Number(level) : 1;
       let user = await store.getUserByEmail(cleanEmail);
+      if (user && user.role !== 'aluna') return send(res, 409, { error: 'e-mail indisponível' });
       let password = null;
       if (!user) {
         password = 'manha' + crypto.randomInt(1000, 9999);
@@ -147,7 +150,7 @@ async function handler(req, res) {
         ok: true, email: user.email, password, level: user.level, created: !!password,
         message: password
           ? `Seu acesso às aulas está liberado. Entra aqui: ${process.env.PUBLIC_URL || ''} com o e-mail ${user.email} e a senha ${password}. Guarda essa senha com carinho.`
-          : `Seu acesso foi atualizado para o nível ${user.level}. Entra com o mesmo e-mail e senha de antes.`
+          : `Seu acesso está liberado no nível ${user.level}. Entra aqui: ${process.env.PUBLIC_URL || ''} com o e-mail ${user.email} e a mesma senha de antes.`
       });
     }
 
