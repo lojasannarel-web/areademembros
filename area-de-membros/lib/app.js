@@ -1,0 +1,336 @@
+// Área de Membros Desafio Pilates Cristão
+// Handler único: roda local via server.js e na Vercel via api/[...path].js.
+// Banco e arquivos no Supabase quando as variáveis estão definidas,
+// fallback local em JSON para teste sem Supabase.
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const { createStore, newId, SEED_MODULES } = require('./store');
+
+const ROOT = path.join(__dirname, '..');
+const ADMIN_EMAIL = (process.env.ADMIN_EMAIL || 'admin@pilatescristao.local').toLowerCase();
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
+const PROVISION_SECRET = process.env.PROVISION_SECRET || '';
+const SESSION_DAYS = 30;
+
+const store = createStore();
+
+function hashPassword(pw) {
+  const salt = crypto.randomBytes(16).toString('hex');
+  const hash = crypto.scryptSync(pw, salt, 64).toString('hex');
+  return salt + ':' + hash;
+}
+function checkPassword(pw, stored) {
+  if (!stored || !stored.includes(':')) return false;
+  const [salt, hash] = stored.split(':');
+  const test = crypto.scryptSync(pw, salt, 64).toString('hex');
+  const a = Buffer.from(hash), b = Buffer.from(test);
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+function tokenHash(token) { return crypto.createHash('sha256').update(token).digest('hex'); }
+function publicUser(u) { return { id: u.id, name: u.name, email: u.email, role: u.role, level: u.level, blocked: u.blocked }; }
+
+// Admin inicial e módulos iniciais, uma vez por processo.
+let initPromise = null;
+function ensureInit() {
+  if (!initPromise) {
+    initPromise = (async () => {
+      const modules = await store.listModules();
+      if (!modules.length) {
+        for (const m of SEED_MODULES) await store.createModule({ id: newId(), ...m });
+      }
+      if (!ADMIN_PASSWORD) {
+        console.warn('AVISO: defina ADMIN_PASSWORD para criar o admin inicial.');
+        return;
+      }
+      const admin = await store.getUserByEmail(ADMIN_EMAIL);
+      if (!admin) {
+        await store.createUser({
+          id: newId(), name: 'Administradora', email: ADMIN_EMAIL,
+          password: hashPassword(ADMIN_PASSWORD), role: 'admin', level: 3,
+          blocked: false, phone: '', createdAt: new Date().toISOString()
+        });
+        console.log('Admin criado:', ADMIN_EMAIL);
+      }
+    })().catch(err => { initPromise = null; throw err; });
+  }
+  return initPromise;
+}
+
+async function currentUser(req) {
+  const m = (req.headers.cookie || '').match(/session=([a-f0-9]+)/);
+  if (!m) return null;
+  const userId = await store.getSessionUserId(tokenHash(m[1]));
+  if (!userId) return null;
+  return store.getUserById(userId);
+}
+
+function send(res, code, body, type) {
+  const data = typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body);
+  res.writeHead(code, { 'Content-Type': type || 'application/json; charset=utf-8' });
+  res.end(data);
+}
+function readBody(req, limit) {
+  return new Promise((resolve, reject) => {
+    const chunks = []; let size = 0;
+    const max = limit || 2 * 1024 * 1024;
+    req.on('data', c => { size += c.length; if (size > max) { reject(new Error('arquivo grande demais')); req.destroy(); } else chunks.push(c); });
+    req.on('end', () => resolve(Buffer.concat(chunks)));
+    req.on('error', reject);
+  });
+}
+async function jsonBody(req) { const b = await readBody(req); return b.length ? JSON.parse(b.toString()) : {}; }
+
+// Arquivo no Supabase Storage fica guardado como storage:caminho e vira link assinado na leitura.
+async function resolveUrl(value) {
+  if (!value || !value.startsWith('storage:')) return value || '';
+  if (store.mode !== 'supabase') return '';
+  try { return await store.signDownloadUrl(value.slice('storage:'.length), 3600); }
+  catch { return ''; }
+}
+
+const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.mp4': 'video/mp4', '.webm': 'video/webm', '.mp3': 'audio/mpeg', '.pdf': 'application/pdf' };
+
+async function handler(req, res) {
+  const url = new URL(req.url, 'http://localhost');
+  const p = url.pathname;
+  try {
+    if (p.startsWith('/api/')) await ensureInit();
+
+    // ---------- API pública ----------
+    if (p === '/api/login' && req.method === 'POST') {
+      const { email, password } = await jsonBody(req);
+      const user = await store.getUserByEmail(String(email || '').trim().toLowerCase());
+      if (!user || !checkPassword(String(password || ''), user.password)) return send(res, 401, { error: 'E-mail ou senha incorretos.' });
+      if (user.blocked) return send(res, 403, { error: 'Seu acesso está pausado. Chama a gente no WhatsApp que resolvemos juntas.' });
+      const token = crypto.randomBytes(32).toString('hex');
+      const expires = new Date(Date.now() + SESSION_DAYS * 24 * 3600 * 1000).toISOString();
+      await store.createSession(tokenHash(token), user.id, expires);
+      const secure = (req.headers['x-forwarded-proto'] === 'https' || process.env.NODE_ENV === 'production') ? '; Secure' : '';
+      res.writeHead(200, { 'Content-Type': 'application/json', 'Set-Cookie': `session=${token}; HttpOnly; Path=/; Max-Age=${SESSION_DAYS * 24 * 3600}; SameSite=Lax${secure}` });
+      return res.end(JSON.stringify({ user: publicUser(user) }));
+    }
+    if (p === '/api/logout' && req.method === 'POST') {
+      const m = (req.headers.cookie || '').match(/session=([a-f0-9]+)/);
+      if (m) await store.deleteSession(tokenHash(m[1]));
+      res.writeHead(200, { 'Content-Type': 'application/json', 'Set-Cookie': 'session=; HttpOnly; Path=/; Max-Age=0' });
+      return res.end('{"ok":true}');
+    }
+    if (p === '/api/me') {
+      const user = await currentUser(req);
+      return send(res, user ? 200 : 401, user ? { user: publicUser(user) } : { error: 'sem sessão' });
+    }
+
+    // ---------- Liberação automática (Leona) ----------
+    if (p === '/api/provision' && req.method === 'POST') {
+      if (!PROVISION_SECRET) return send(res, 503, { error: 'PROVISION_SECRET não configurada no servidor.' });
+      if (req.headers['x-provision-secret'] !== PROVISION_SECRET) return send(res, 401, { error: 'chave inválida' });
+      const { name, email, level, phone } = await jsonBody(req);
+      const cleanEmail = String(email || '').trim().toLowerCase();
+      if (!cleanEmail.includes('@')) return send(res, 400, { error: 'e-mail inválido' });
+      const lvl = [1, 2, 3].includes(Number(level)) ? Number(level) : 1;
+      let user = await store.getUserByEmail(cleanEmail);
+      let password = null;
+      if (!user) {
+        password = 'manha' + crypto.randomInt(1000, 9999);
+        user = await store.createUser({
+          id: newId(), name: name || 'Aluna', email: cleanEmail, password: hashPassword(password),
+          role: 'aluna', level: lvl, blocked: false, phone: phone || '', createdAt: new Date().toISOString()
+        });
+      } else {
+        user = await store.updateUser(user.id, {
+          level: Math.max(user.level, lvl), blocked: false,
+          ...(name ? { name } : {}), ...(phone ? { phone } : {})
+        });
+      }
+      return send(res, 200, {
+        ok: true, email: user.email, password, level: user.level, created: !!password,
+        message: password
+          ? `Seu acesso às aulas está liberado. Entra aqui: ${process.env.PUBLIC_URL || ''} com o e-mail ${user.email} e a senha ${password}. Guarda essa senha com carinho.`
+          : `Seu acesso foi atualizado para o nível ${user.level}. Entra com o mesmo e-mail e senha de antes.`
+      });
+    }
+
+    // ---------- API autenticada ----------
+    if (p.startsWith('/api/')) {
+      const user = await currentUser(req);
+      if (!user) return send(res, 401, { error: 'faça login' });
+      const admin = user.role === 'admin';
+
+      if (p === '/api/content' && req.method === 'GET') {
+        const [allModules, allLessons, progress] = await Promise.all([
+          store.listModules(), store.listLessons(), store.listProgress(user.id)
+        ]);
+        const done = new Set(progress.map(x => x.lessonId));
+        const visible = allModules.filter(m => admin || m.level <= user.level);
+        const modules = await Promise.all(visible.map(async m => ({
+          ...m,
+          coverRaw: m.cover,
+          cover: await resolveUrl(m.cover),
+          lessons: await Promise.all(allLessons.filter(l => l.moduleId === m.id).map(async l => ({
+            ...l,
+            videoRaw: l.videoUrl, fileRaw: l.fileUrl,
+            videoUrl: await resolveUrl(l.videoUrl),
+            fileUrl: await resolveUrl(l.fileUrl),
+            done: done.has(l.id)
+          })))
+        })));
+        const all = modules.flatMap(m => m.lessons);
+        return send(res, 200, { user: publicUser(user), modules, totalLessons: all.length, doneLessons: all.filter(l => l.done).length });
+      }
+      if (p === '/api/progress' && req.method === 'POST') {
+        const { lessonId, done } = await jsonBody(req);
+        await store.setProgress(user.id, lessonId, !!done);
+        return send(res, 200, { ok: true });
+      }
+      if (p === '/api/change-password' && req.method === 'POST') {
+        const { current, next } = await jsonBody(req);
+        if (!checkPassword(String(current || ''), user.password)) return send(res, 400, { error: 'senha atual incorreta' });
+        if (!next || String(next).length < 6) return send(res, 400, { error: 'a nova senha precisa de pelo menos 6 caracteres' });
+        await store.updateUser(user.id, { password: hashPassword(String(next)) });
+        return send(res, 200, { ok: true });
+      }
+
+      if (!admin) return send(res, 403, { error: 'só admin' });
+
+      // Admin: módulos
+      if (p === '/api/admin/modules' && req.method === 'POST') {
+        const b = await jsonBody(req);
+        const existing = await store.listModules();
+        const mod = await store.createModule({
+          id: newId(), title: b.title || 'Novo módulo', description: b.description || '',
+          cover: b.cover || '', level: Number(b.level) || 1, order: existing.length + 1
+        });
+        return send(res, 200, mod);
+      }
+      const modMatch = p.match(/^\/api\/admin\/modules\/([a-zA-Z0-9-]+)$/);
+      if (modMatch && req.method === 'PUT') {
+        const b = await jsonBody(req);
+        const fields = {};
+        if (b.title !== undefined) fields.title = b.title;
+        if (b.description !== undefined) fields.description = b.description;
+        if (b.cover !== undefined) fields.cover = b.cover;
+        if (b.level !== undefined) fields.level = Number(b.level) || 1;
+        if (b.order !== undefined) fields.order = Number(b.order) || 1;
+        const mod = await store.updateModule(modMatch[1], fields);
+        if (!mod) return send(res, 404, { error: 'módulo não encontrado' });
+        return send(res, 200, mod);
+      }
+      if (modMatch && req.method === 'DELETE') {
+        await store.deleteModule(modMatch[1]);
+        return send(res, 200, { ok: true });
+      }
+      // Admin: aulas
+      if (p === '/api/admin/lessons' && req.method === 'POST') {
+        const b = await jsonBody(req);
+        const siblings = (await store.listLessons()).filter(l => l.moduleId === b.moduleId);
+        const lesson = await store.createLesson({
+          id: newId(), moduleId: b.moduleId, title: b.title || 'Nova aula', description: b.description || '',
+          videoUrl: b.videoUrl || '', fileUrl: b.fileUrl || '', fileName: b.fileName || '', order: siblings.length + 1
+        });
+        return send(res, 200, lesson);
+      }
+      const lessonMatch = p.match(/^\/api\/admin\/lessons\/([a-zA-Z0-9-]+)$/);
+      if (lessonMatch && req.method === 'PUT') {
+        const b = await jsonBody(req);
+        const fields = {};
+        if (b.title !== undefined) fields.title = b.title;
+        if (b.description !== undefined) fields.description = b.description;
+        if (b.videoUrl !== undefined) fields.videoUrl = b.videoUrl;
+        if (b.fileUrl !== undefined) fields.fileUrl = b.fileUrl;
+        if (b.fileName !== undefined) fields.fileName = b.fileName;
+        if (b.order !== undefined) fields.order = Number(b.order) || 1;
+        if (b.moduleId !== undefined) fields.moduleId = b.moduleId;
+        const lesson = await store.updateLesson(lessonMatch[1], fields);
+        if (!lesson) return send(res, 404, { error: 'aula não encontrada' });
+        return send(res, 200, lesson);
+      }
+      if (lessonMatch && req.method === 'DELETE') {
+        await store.deleteLesson(lessonMatch[1]);
+        return send(res, 200, { ok: true });
+      }
+      // Admin: upload. No Supabase, o navegador manda o arquivo direto ao Storage
+      // com URL assinada, sem passar pela Vercel. No modo local, sobe para uploads/.
+      if (p === '/api/admin/upload-url' && req.method === 'POST') {
+        const { name } = await jsonBody(req);
+        const safe = String(name || 'arquivo').replace(/[^a-zA-Z0-9._-]/g, '_');
+        const objectPath = Date.now() + '-' + safe;
+        if (store.mode === 'supabase') {
+          const uploadUrl = await store.createUploadUrl(objectPath);
+          return send(res, 200, { mode: 'supabase', uploadUrl, url: 'storage:' + objectPath, name: safe });
+        }
+        return send(res, 200, { mode: 'local', uploadUrl: '/api/admin/upload-raw?name=' + encodeURIComponent(objectPath), url: '/uploads/' + objectPath, name: safe });
+      }
+      if (p === '/api/admin/upload-raw' && req.method === 'PUT') {
+        if (store.mode !== 'local') return send(res, 400, { error: 'upload direto só no modo local' });
+        const objectPath = path.basename(url.searchParams.get('name') || 'arquivo');
+        const body = await readBody(req, 300 * 1024 * 1024);
+        fs.writeFileSync(path.join(store.uploadsDir, objectPath), body);
+        return send(res, 200, { ok: true, url: '/uploads/' + objectPath });
+      }
+      // Admin: alunas
+      if (p === '/api/admin/students' && req.method === 'GET') {
+        const [students, lessons, progress] = await Promise.all([
+          store.listStudents(), store.listLessons(), store.listProgress(null)
+        ]);
+        return send(res, 200, {
+          students: students.map(u => ({
+            ...publicUser(u), phone: u.phone || '', createdAt: u.createdAt,
+            doneLessons: progress.filter(x => x.userId === u.id).length
+          })),
+          totalLessons: lessons.length
+        });
+      }
+      if (p === '/api/admin/students' && req.method === 'POST') {
+        const b = await jsonBody(req);
+        const email = String(b.email || '').trim().toLowerCase();
+        if (!email.includes('@')) return send(res, 400, { error: 'e-mail inválido' });
+        if (await store.getUserByEmail(email)) return send(res, 400, { error: 'já existe conta com esse e-mail' });
+        const password = b.password || ('manha' + crypto.randomInt(1000, 9999));
+        const student = await store.createUser({
+          id: newId(), name: b.name || 'Aluna', email, password: hashPassword(password),
+          role: 'aluna', level: Number(b.level) || 1, blocked: false, phone: b.phone || '',
+          createdAt: new Date().toISOString()
+        });
+        return send(res, 200, { student: publicUser(student), password });
+      }
+      const studentMatch = p.match(/^\/api\/admin\/students\/([a-zA-Z0-9-]+)$/);
+      if (studentMatch && req.method === 'PUT') {
+        const b = await jsonBody(req);
+        const fields = {};
+        if (b.level) fields.level = Number(b.level);
+        if (typeof b.blocked === 'boolean') fields.blocked = b.blocked;
+        if (b.name) fields.name = b.name;
+        let password = null;
+        if (b.resetPassword) { password = 'manha' + crypto.randomInt(1000, 9999); fields.password = hashPassword(password); }
+        const student = await store.updateUser(studentMatch[1], fields);
+        if (!student) return send(res, 404, { error: 'aluna não encontrada' });
+        return send(res, 200, { student: publicUser(student), password });
+      }
+      return send(res, 404, { error: 'rota não encontrada' });
+    }
+
+    // ---------- Arquivos locais (só no modo local; na Vercel o public é estático) ----------
+    let filePath;
+    if (p.startsWith('/uploads/') && store.mode === 'local') filePath = path.join(store.uploadsDir, path.basename(p));
+    else if (p === '/') filePath = path.join(ROOT, 'public', 'index.html');
+    else filePath = path.join(ROOT, 'public', path.basename(p));
+    if (!fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) return send(res, 404, 'não encontrado', 'text/plain');
+    const ext = path.extname(filePath).toLowerCase();
+    const stat = fs.statSync(filePath);
+    const range = req.headers.range;
+    if (range && (ext === '.mp4' || ext === '.webm' || ext === '.mp3')) {
+      const [start, end] = range.replace('bytes=', '').split('-').map(x => x ? parseInt(x) : null);
+      const s = start || 0, e = end || stat.size - 1;
+      res.writeHead(206, { 'Content-Type': MIME[ext], 'Content-Range': `bytes ${s}-${e}/${stat.size}`, 'Accept-Ranges': 'bytes', 'Content-Length': e - s + 1 });
+      return fs.createReadStream(filePath, { start: s, end: e }).pipe(res);
+    }
+    res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream', 'Content-Length': stat.size });
+    fs.createReadStream(filePath).pipe(res);
+  } catch (err) {
+    console.error(err);
+    send(res, 500, { error: 'erro interno' });
+  }
+}
+
+module.exports = { handler, store };

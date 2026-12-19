@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desafio Pilates Cristão, suas manhãs</title>
+<style>
+:root{--terra:#b4552d;--terra2:#8f3f1f;--creme:#fdf6ec;--areia:#f3e4cf;--verde:#4a6741;--texto:#3b2a20;--suave:#7a6555;--branco:#fff;--raio:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,'Times New Roman',serif;background:var(--creme);color:var(--texto);font-size:19px;line-height:1.55}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:18px;padding:13px 15px;border:2px solid var(--areia);border-radius:12px;width:100%;background:var(--branco);color:var(--texto)}
+input:focus,select:focus,textarea:focus{outline:3px solid #e8b48c;border-color:var(--terra)}
+.btn{background:var(--terra);color:#fff;border:none;padding:15px 26px;border-radius:999px;font-size:19px;font-weight:bold;width:100%}
+.btn:hover{background:var(--terra2)}
+.btn2{background:var(--branco);color:var(--terra);border:2px solid var(--terra);padding:11px 20px;border-radius:999px;font-size:17px;font-weight:bold}
+.btn3{background:none;border:none;color:var(--suave);font-size:16px;text-decoration:underline;padding:8px}
+.erro{background:#fde8e0;color:#8f2f1f;padding:13px;border-radius:12px;margin-bottom:14px}
+.ok{background:#e6f0e2;color:var(--verde);padding:13px;border-radius:12px;margin-bottom:14px}
+/* Login */
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#fdf6ec,#f3e4cf)}
+.login-card{background:var(--branco);border-radius:24px;max-width:460px;width:100%;overflow:hidden;box-shadow:0 18px 50px rgba(120,70,30,.18)}
+.login-card img{width:100%;display:block}
+.login-body{padding:30px 30px 34px}
+.login-body h1{font-size:29px;line-height:1.25;margin-bottom:8px}
+.login-body p{color:var(--suave);margin-bottom:22px}
+.campo{margin-bottom:16px}
+.campo label{display:block;font-weight:bold;margin-bottom:6px;font-size:17px}
+/* App */
+.topo{background:var(--branco);border-bottom:2px solid var(--areia);padding:16px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:5}
+.topo .marca{font-size:21px;font-weight:bold;color:var(--terra2)}
+.topo .espaco{flex:1}
+.topo .quem{color:var(--suave);font-size:16px}
+.conteudo{max-width:880px;margin:0 auto;padding:26px 18px 70px}
+.hero{background:linear-gradient(140deg,var(--terra),#d07a45);color:#fff;border-radius:24px;padding:30px;margin-bottom:28px}
+.hero h1{font-size:31px;line-height:1.25;margin-bottom:8px}
+.hero p{font-size:19px;opacity:.95}
+.progresso{background:rgba(255,255,255,.28);border-radius:999px;height:16px;margin-top:18px;overflow:hidden}
+.progresso div{background:#fff;height:100%;border-radius:999px;transition:width .4s}
+.modulo{background:var(--branco);border-radius:var(--raio);padding:24px;margin-bottom:22px;box-shadow:0 6px 22px rgba(120,70,30,.08)}
+.modulo img.capa{width:100%;border-radius:14px;margin-bottom:16px}
+.modulo h2{font-size:25px;margin-bottom:6px}
+.modulo .desc{color:var(--suave);margin-bottom:16px}
+.nivel{display:inline-block;background:var(--areia);color:var(--terra2);font-size:14px;font-weight:bold;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+.aula{display:flex;align-items:center;gap:14px;padding:15px 6px;border-top:1px solid var(--areia)}
+.aula .check{width:34px;height:34px;flex:none;border-radius:50%;border:3px solid var(--areia);background:#fff;font-size:18px;color:#fff}
+.aula.feita .check{background:var(--verde);border-color:var(--verde)}
+.aula .titulo{flex:1;font-size:19px}
+.aula.feita .titulo{color:var(--suave)}
+.player{background:#000;border-radius:16px;overflow:hidden;margin:14px 0}
+.player video,.player iframe{width:100%;aspect-ratio:16/9;display:block;border:none}
+.material{display:inline-block;margin-top:10px;color:var(--terra);font-weight:bold}
+.vazio{color:var(--suave);font-style:italic;padding:10px 0}
+/* Admin */
+.abas{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.aba{padding:11px 22px;border-radius:999px;border:2px solid var(--areia);background:#fff;font-size:17px;font-weight:bold}
+.aba.ativa{background:var(--terra);color:#fff;border-color:var(--terra)}
+.cartao{background:var(--branco);border-radius:var(--raio);padding:24px;margin-bottom:20px;box-shadow:0 6px 22px rgba(120,70,30,.08)}
+.cartao h3{font-size:22px;margin-bottom:14px}
+.linha{display:flex;gap:12px;flex-wrap:wrap}
+.linha>*{flex:1;min-width:160px}
+.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:17px}
+th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--areia)}
+@media(max-width:640px){body{font-size:18px}.hero h1{font-size:26px}.topo .quem{display:none}table{font-size:15px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const app=document.getElementById('app');
+let me=null, content=null, abaAdmin='modulos', aulaAberta=null;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(path,opts={}){
+  const r=await fetch(path,{headers:{'Content-Type':'application/json'},...opts});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(d.error||'algo deu errado');
+  return d;
+}
+function videoHtml(url){
+  if(!url) return '';
+  const yt=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{6,})/);
+  if(yt) return `<div class="player"><iframe src="https://www.youtube.com/embed/${yt[1]}" allowfullscreen></iframe></div>`;
+  const vm=url.match(/vimeo\.com\/(\d+)/);
+  if(vm) return `<div class="player"><iframe src="https://player.vimeo.com/video/${vm[1]}" allowfullscreen></iframe></div>`;
+  return `<div class="player"><video controls playsinline preload="metadata" src="${esc(url)}"></video></div>`;
+}
+function telaLogin(msg){
+  app.innerHTML=`<div class="login-wrap"><div class="login-card">
+    <img src="/kit.png" alt="Desafio Pilates Cristão">
+    <div class="login-body">
+      <h1>Que bom te ver por aqui</h1>
+      <p>Entra com o e-mail e a senha que você recebeu no WhatsApp para ver suas aulas.</p>
+      ${msg?`<div class="erro">${esc(msg)}</div>`:''}
+      <form id="formLogin">
+        <div class="campo"><label>Seu e-mail</label><input type="email" id="email" required autocomplete="email" placeholder="voce@exemplo.com"></div>
+        <div class="campo"><label>Sua senha</label><input type="password" id="senha" required autocomplete="current-password"></div>
+        <button class="btn" type="submit">Entrar nas minhas aulas</button>
+      </form>
+      <p style="margin-top:18px;font-size:16px">Esqueceu a senha? Chama a gente no WhatsApp que a gente resolve juntas.</p>
+    </div></div></div>`;
+  document.getElementById('formLogin').onsubmit=async e=>{
+    e.preventDefault();
+    try{
+      const d=await api('/api/login',{method:'POST',body:JSON.stringify({email:email.value,password:senha.value})});
+      me=d.user; await carregar();
+    }catch(err){ telaLogin(err.message); }
+  };
+}
+async function carregar(){
+  content=await api('/api/content');
+  me=content.user;
+  render();
+}
+function topo(){
+  return `<div class="topo"><div class="marca">Desafio Pilates Cristão</div><div class="espaco"></div>
+  <div class="quem">${esc(me.name)}${me.role==='admin'?' (admin)':''}</div>
+  ${me.role==='admin'?`<button class="btn2" onclick="abaAdmin=abaAdmin==='aluna'?'modulos':'aluna';render()">${abaAdmin==='aluna'?'Ver admin':'Ver como aluna'}</button>`:''}
+  <button class="btn3" onclick="sair()">Sair</button></div>`;
+}
+async function sair(){ await api('/api/logout',{method:'POST'}); me=null; telaLogin(); }
+function render(){
+  if(me.role==='admin'&&abaAdmin!=='aluna') return renderAdmin();
+  const pct=content.totalLessons?Math.round(content.doneLessons/content.totalLessons*100):0;
+  app.innerHTML=topo()+`<div class="conteudo">
+    <div class="hero"><h1>Bom dia, ${esc(me.name.split(' ')[0])}</h1>
+    <p>Um dia de cada vez, com Deus na frente. Você já fez ${content.doneLessons} de ${content.totalLessons} aulas.</p>
+    <div class="progresso"><div style="width:${pct}%"></div></div></div>
+    ${content.modules.map(m=>`<section class="modulo">
+      ${m.cover?`<img class="capa" src="${esc(m.cover)}" alt="">`:''}
+      <span class="nivel">${m.level===1?'Para todas as alunas':m.level===2?'Nível completo':'Pacote completo'}</span>
+      <h2>${esc(m.title)}</h2><p class="desc">${esc(m.description)}</p>
+      ${m.lessons.length?m.lessons.map(l=>`<div>
+        <div class="aula ${l.done?'feita':''}">
+          <button class="check" title="Marcar como feita" onclick="marcar('${l.id}',${!l.done})">${l.done?'✓':''}</button>
+          <div class="titulo">${esc(l.title)}</div>
+          <button class="btn2" onclick="aulaAberta=aulaAberta==='${l.id}'?null:'${l.id}';render()">${aulaAberta===l.id?'Fechar':'Assistir'}</button>
+        </div>
+        ${aulaAberta===l.id?`<div style="padding:4px 6px 16px">${l.description?`<p>${esc(l.description)}</p>`:''}${videoHtml(l.videoUrl)}${l.fileUrl?`<a class="material" href="${esc(l.fileUrl)}" target="_blank">Abrir material: ${esc(l.fileName||'arquivo')}</a>`:''}</div>`:''}
+      </div>`).join(''):'<p class="vazio">As aulas deste módulo chegam em breve.</p>'}
+    </section>`).join('')}
+    <section class="modulo"><h2>Trocar minha senha</h2><p class="desc">Escolhe uma senha fácil de lembrar e guarda com carinho.</p>
+      <div id="senhaMsg"></div>
+      <div class="campo"><label>Senha atual</label><input type="password" id="senhaAtual"></div>
+      <div class="campo"><label>Nova senha</label><input type="password" id="senhaNova"></div>
+      <button class="btn2" onclick="trocarSenha()">Trocar senha</button></section>
+  </div>`;
+}
+async function marcar(lessonId,done){ await api('/api/progress',{method:'POST',body:JSON.stringify({lessonId,done})}); await carregar(); }
+async function trocarSenha(){
+  try{ await api('/api/change-password',{method:'POST',body:JSON.stringify({current:senhaAtual.value,next:senhaNova.value})});
+    senhaMsg.innerHTML='<div class="ok">Senha trocada. Da próxima vez entra com a nova.</div>';
+  }catch(e){ senhaMsg.innerHTML=`<div class="erro">${esc(e.message)}</div>`; }
+}
+/* ---------- Admin ---------- */
+let alunos=[];
+async function renderAdmin(){
+  if(abaAdmin==='alunas'){ const d=await api('/api/admin/students'); alunos=d.students; }
+  app.innerHTML=topo()+`<div class="conteudo">
+    <div class="hero"><h1>Área de administração</h1><p>Cuida dos módulos, das aulas e das alunas por aqui.</p></div>
+    <div class="abas">
+      <button class="aba ${abaAdmin==='modulos'?'ativa':''}" onclick="abaAdmin='modulos';render()">Módulos e aulas</button>
+      <button class="aba ${abaAdmin==='alunas'?'ativa':''}" onclick="abaAdmin='alunas';render()">Alunas</button>
+    </div>
+    <div id="adminMsg"></div>
+    ${abaAdmin==='modulos'?adminModulos():adminAlunas()}
+  </div>`;
+}
+function msgAdmin(t,ok){ document.getElementById('adminMsg').innerHTML=`<div class="${ok?'ok':'erro'}">${esc(t)}</div>`; }
+function adminModulos(){
+  return `<div class="cartao"><h3>Novo módulo</h3>
+    <div class="campo"><label>Título</label><input id="nmTitulo"></div>
+    <div class="campo"><label>Descrição</label><textarea id="nmDesc" rows="2"></textarea></div>
+    <div class="linha"><div class="campo"><label>Nível de acesso</label><select id="nmNivel">
+      <option value="1">1, base R$9,90</option><option value="2">2, completo R$14,90</option><option value="3">3, pacote R$19,90</option></select></div>
+    <div class="campo"><label>Capa, subir imagem</label><input type="file" id="nmCapa" accept="image/*"></div></div>
+    <button class="btn" onclick="criarModulo()">Criar módulo</button></div>
+  ${content.modules.map(m=>`<div class="cartao">
+    <span class="nivel">Nível ${m.level} · ordem ${m.order}</span>
+    <div class="campo"><label>Título do módulo</label><input id="mt-${m.id}" value="${esc(m.title)}"></div>
+    <div class="campo"><label>Descrição</label><textarea id="md-${m.id}" rows="2">${esc(m.description)}</textarea></div>
+    <div class="linha">
+      <div class="campo"><label>Nível</label><select id="mn-${m.id}">${[1,2,3].map(n=>`<option value="${n}" ${m.level===n?'selected':''}>${n}</option>`).join('')}</select></div>
+      <div class="campo"><label>Ordem</label><input type="number" id="mo-${m.id}" value="${m.order}"></div>
+      <div class="campo"><label>Trocar capa</label><input type="file" id="mc-${m.id}" accept="image/*"></div>
+    </div>
+    <div class="acoes"><button class="btn2" onclick="salvarModulo('${m.id}')">Salvar módulo</button>
+    <button class="btn3" onclick="if(confirm('Apagar este módulo e as aulas dele?')) apagarModulo('${m.id}')">Apagar módulo</button></div>
+    <h3 style="margin-top:24px">Aulas</h3>
+    ${m.lessons.map(l=>`<div style="border-top:1px solid var(--areia);padding:16px 0">
+      <div class="campo"><label>Título da aula</label><input id="lt-${l.id}" value="${esc(l.title)}"></div>
+      <div class="campo"><label>Descrição</label><textarea id="ld-${l.id}" rows="2">${esc(l.description)}</textarea></div>
+      <div class="campo"><label>Vídeo, link do YouTube, Vimeo ou arquivo enviado</label><input id="lv-${l.id}" value="${esc(l.videoRaw)}"></div>
+      <div class="linha">
+        <div class="campo"><label>Subir vídeo</label><input type="file" id="luv-${l.id}" accept="video/*"></div>
+        <div class="campo"><label>Subir PDF ou material</label><input type="file" id="luf-${l.id}"></div>
+        <div class="campo"><label>Ordem</label><input type="number" id="lo-${l.id}" value="${l.order}"></div>
+      </div>
+      ${l.fileUrl?`<p>Material atual: <a href="${esc(l.fileUrl)}" target="_blank">${esc(l.fileName||'arquivo')}</a></p>`:''}
+      <div class="acoes"><button class="btn2" onclick="salvarAula('${l.id}','${m.id}')">Salvar aula</button>
+      <button class="btn3" onclick="if(confirm('Apagar esta aula?')) apagarAula('${l.id}')">Apagar aula</button></div>
+    </div>`).join('')||'<p class="vazio">Nenhuma aula ainda.</p>'}
+    <div style="border-top:2px dashed var(--areia);padding-top:18px;margin-top:10px">
+      <h3>Nova aula neste módulo</h3>
+      <div class="campo"><label>Título</label><input id="nt-${m.id}"></div>
+      <div class="campo"><label>Descrição</label><textarea id="nd-${m.id}" rows="2"></textarea></div>
+      <div class="campo"><label>Link do vídeo</label><input id="nv-${m.id}" placeholder="YouTube, Vimeo ou deixe vazio e suba o arquivo"></div>
+      <div class="linha">
+        <div class="campo"><label>Subir vídeo</label><input type="file" id="nuv-${m.id}" accept="video/*"></div>
+        <div class="campo"><label>Subir PDF ou material</label><input type="file" id="nuf-${m.id}"></div>
+      </div>
+      <button class="btn" onclick="criarAula('${m.id}')">Adicionar aula</button>
+    </div>
+  </div>`).join('')}`;
+}
+function adminAlunas(){
+  return `<div class="cartao"><h3>Criar aluna manualmente</h3>
+    <div class="linha"><div class="campo"><label>Nome</label><input id="naNome"></div>
+    <div class="campo"><label>E-mail</label><input id="naEmail" type="email"></div></div>
+    <div class="linha"><div class="campo"><label>WhatsApp</label><input id="naFone"></div>
+    <div class="campo"><label>Nível</label><select id="naNivel"><option value="1">1, base</option><option value="2">2, completo</option><option value="3">3, pacote</option></select></div></div>
+    <button class="btn" onclick="criarAluna()">Criar aluna e gerar senha</button>
+    <div id="novaSenha"></div></div>
+  <div class="cartao"><h3>Alunas (${alunos.length})</h3>
+    <div style="overflow-x:auto"><table><tr><th>Nome</th><th>E-mail</th><th>Nível</th><th>Aulas feitas</th><th>Situação</th><th>Ações</th></tr>
+    ${alunos.map(a=>`<tr><td>${esc(a.name)}</td><td>${esc(a.email)}</td>
+      <td><select onchange="mudarAluna('${a.id}',{level:this.value})">${[1,2,3].map(n=>`<option value="${n}" ${a.level===n?'selected':''}>${n}</option>`).join('')}</select></td>
+      <td>${a.doneLessons}</td><td>${a.blocked?'Pausada':'Ativa'}</td>
+      <td><button class="btn3" onclick="mudarAluna('${a.id}',{blocked:${!a.blocked}})">${a.blocked?'Liberar':'Pausar'}</button>
+      <button class="btn3" onclick="resetSenha('${a.id}')">Nova senha</button></td></tr>`).join('')}
+    </table></div><div id="resetMsg"></div></div>`;
+}
+async function subirArquivo(input){
+  const file=input.files[0]; if(!file) return null;
+  // Pede a URL de upload e manda o arquivo direto para o armazenamento,
+  // sem passar pelo servidor. Vídeo longo, prefira link do YouTube não listado.
+  const alvo=await api('/api/admin/upload-url',{method:'POST',body:JSON.stringify({name:file.name})});
+  const r=await fetch(alvo.uploadUrl,{method:'PUT',headers:{'Content-Type':file.type||'application/octet-stream','x-upsert':'true'},body:file});
+  if(!r.ok) throw new Error('o upload do arquivo '+file.name+' falhou');
+  return {url:alvo.url,name:alvo.name};
+}
+async function criarModulo(){
+  try{
+    const capa=await subirArquivo(document.getElementById('nmCapa'));
+    await api('/api/admin/modules',{method:'POST',body:JSON.stringify({title:nmTitulo.value,description:nmDesc.value,level:nmNivel.value,cover:capa?capa.url:''})});
+    await carregar();
+  }catch(e){ msgAdmin(e.message); }
+}
+async function salvarModulo(id){
+  try{
+    const capa=await subirArquivo(document.getElementById('mc-'+id));
+    const atual=content.modules.find(m=>m.id===id);
+    await api('/api/admin/modules/'+id,{method:'PUT',body:JSON.stringify({title:document.getElementById('mt-'+id).value,description:document.getElementById('md-'+id).value,level:document.getElementById('mn-'+id).value,order:document.getElementById('mo-'+id).value,cover:capa?capa.url:atual.coverRaw})});
+    await carregar();
+  }catch(e){ msgAdmin(e.message); }
+}
+async function apagarModulo(id){ await api('/api/admin/modules/'+id,{method:'DELETE'}); await carregar(); }
+async function criarAula(moduleId){
+  try{
+    const video=await subirArquivo(document.getElementById('nuv-'+moduleId));
+    const material=await subirArquivo(document.getElementById('nuf-'+moduleId));
+    await api('/api/admin/lessons',{method:'POST',body:JSON.stringify({
+      moduleId,title:document.getElementById('nt-'+moduleId).value,description:document.getElementById('nd-'+moduleId).value,
+      videoUrl:video?video.url:document.getElementById('nv-'+moduleId).value,
+      fileUrl:material?material.url:'',fileName:material?material.name:''})});
+    await carregar();
+  }catch(e){ msgAdmin(e.message); }
+}
+async function salvarAula(id,moduleId){
+  try{
+    const video=await subirArquivo(document.getElementById('luv-'+id));
+    const material=await subirArquivo(document.getElementById('luf-'+id));
+    const atual=content.modules.find(m=>m.id===moduleId).lessons.find(l=>l.id===id);
+    await api('/api/admin/lessons/'+id,{method:'PUT',body:JSON.stringify({
+      title:document.getElementById('lt-'+id).value,description:document.getElementById('ld-'+id).value,
+      videoUrl:video?video.url:document.getElementById('lv-'+id).value,
+      fileUrl:material?material.url:atual.fileRaw,fileName:material?material.name:atual.fileName,
+      order:document.getElementById('lo-'+id).value})});
+    await carregar();
+  }catch(e){ msgAdmin(e.message); }
+}
+async function apagarAula(id){ await api('/api/admin/lessons/'+id,{method:'DELETE'}); await carregar(); }
+async function criarAluna(){
+  try{
+    const d=await api('/api/admin/students',{method:'POST',body:JSON.stringify({name:naNome.value,email:naEmail.value,phone:naFone.value,level:naNivel.value})});
+    await renderAdmin();
+    document.getElementById('novaSenha').innerHTML=`<div class="ok">Aluna criada. Login: ${esc(d.student.email)} · Senha: <strong>${esc(d.password)}</strong>. Manda para ela no WhatsApp.</div>`;
+  }catch(e){ msgAdmin(e.message); }
+}
+async function mudarAluna(id,changes){ await api('/api/admin/students/'+id,{method:'PUT',body:JSON.stringify(changes)}); await renderAdmin(); }
+async function resetSenha(id){
+  const d=await api('/api/admin/students/'+id,{method:'PUT',body:JSON.stringify({resetPassword:true})});
+  document.getElementById('resetMsg').innerHTML=`<div class="ok">Nova senha de ${esc(d.student.email)}: <strong>${esc(d.password)}</strong></div>`;
+}
+(async()=>{
+  try{ const d=await api('/api/me'); me=d.user; await carregar(); }
+  catch{ telaLogin(); }
+})();
+</script>
+</body>
+</html>
