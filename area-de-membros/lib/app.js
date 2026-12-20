@@ -126,8 +126,10 @@ async function handler(req, res) {
       if (!PROVISION_SECRET) return send(res, 503, { error: 'PROVISION_SECRET não configurada no servidor.' });
       if (req.headers['x-provision-secret'] !== PROVISION_SECRET) return send(res, 401, { error: 'chave inválida' });
       const { name, email, level, phone } = await jsonBody(req);
-      const cleanEmail = String(email || '').trim().toLowerCase();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail) || cleanEmail.length > 254) {
+      const emailText = String(email || '').trim().toLowerCase();
+      const matches = emailText.match(/[a-z0-9.!#$%&'*+/=?^_\x60{|}~-]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+/g) || [];
+      const cleanEmail = matches.length === 1 ? matches[0] : '';
+      if (emailText.split('@').length !== 2 || !cleanEmail || cleanEmail.length > 254 || cleanEmail.startsWith('.') || cleanEmail.includes('..') || cleanEmail.split('@')[0].endsWith('.')) {
         return send(res, 400, { error: 'e-mail inválido' });
       }
       const lvl = [1, 2, 3].includes(Number(level)) ? Number(level) : 1;
