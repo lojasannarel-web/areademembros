@@ -129,10 +129,15 @@ async function handler(req, res) {
       const emailText = String(email || '').trim().toLowerCase();
       const matches = emailText.match(/[a-z0-9.!#$%&'*+/=?^_\x60{|}~-]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)+/g) || [];
       const cleanEmail = matches.length === 1 ? matches[0] : '';
-      if (emailText.split('@').length !== 2 || !cleanEmail || cleanEmail.length > 254 || cleanEmail.startsWith('.') || cleanEmail.includes('..') || cleanEmail.split('@')[0].endsWith('.')) {
+      // Reject a partial domain match rather than silently provisioning a different address.
+      const matchEnd = cleanEmail ? emailText.indexOf(cleanEmail) + cleanEmail.length : 0;
+      const suffix = emailText.slice(matchEnd);
+      const invalidDomainSuffix = /^\s*\.\s*[a-z0-9]/i.test(suffix) || /^[a-z0-9_-]/i.test(suffix);
+      if (emailText.split('@').length !== 2 || !cleanEmail || invalidDomainSuffix || cleanEmail.length > 254 || cleanEmail.startsWith('.') || cleanEmail.includes('..') || cleanEmail.split('@')[0].endsWith('.')) {
         return send(res, 400, { error: 'e-mail inválido' });
       }
-      const lvl = [1, 2, 3].includes(Number(level)) ? Number(level) : 1;
+      const lvl = Number(level);
+      if (![1, 2, 3].includes(lvl)) return send(res, 400, { error: 'nível inválido' });
       let user = await store.getUserByEmail(cleanEmail);
       if (user && user.role !== 'aluna') return send(res, 409, { error: 'e-mail indisponível' });
       let password = null;
@@ -148,11 +153,12 @@ async function handler(req, res) {
           ...(name ? { name } : {}), ...(phone ? { phone } : {})
         });
       }
+      const accessUrl = process.env.PUBLIC_URL || 'https://area-de-membros-pilates-cristao.vercel.app';
       return send(res, 200, {
         ok: true, email: user.email, password, level: user.level, created: !!password,
         message: password
-          ? `Seu acesso às aulas está liberado. Entra aqui: ${process.env.PUBLIC_URL || ''} com o e-mail ${user.email} e a senha ${password}. Guarda essa senha com carinho.`
-          : `Seu acesso está liberado no nível ${user.level}. Entra aqui: ${process.env.PUBLIC_URL || ''} com o e-mail ${user.email} e a mesma senha de antes.`
+          ? `Seu acesso às aulas está liberado. Entra aqui: ${accessUrl} com o e-mail ${user.email} e a senha ${password}. Guarda essa senha com carinho.`
+          : `Seu acesso está liberado no nível ${user.level}. Entra aqui: ${accessUrl} com o e-mail ${user.email} e a mesma senha de antes.`
       });
     }
 
