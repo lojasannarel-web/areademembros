@@ -83,6 +83,35 @@ function readBody(req, limit) {
 }
 async function jsonBody(req) { const b = await readBody(req); return b.length ? JSON.parse(b.toString()) : {}; }
 
+function signR2Download(key, method = 'GET') {
+  const { R2_ACCOUNT_ID, R2_BUCKET, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY } = process.env;
+  if (!R2_ACCOUNT_ID || !R2_BUCKET || !R2_ACCESS_KEY_ID || !R2_SECRET_ACCESS_KEY) return '';
+  const encode = value => encodeURIComponent(value).replace(/[!'()*]/g, ch => '%' + ch.charCodeAt(0).toString(16).toUpperCase());
+  const host = R2_ACCOUNT_ID + '.r2.cloudflarestorage.com';
+  const objectPath = '/' + encode(R2_BUCKET) + '/' + key.split('/').map(encode).join('/');
+  const date = new Date().toISOString().replace(/[:-]|\.\d{3}/g, '');
+  const day = date.slice(0, 8);
+  const scope = day + '/auto/s3/aws4_request';
+  const query = [
+    ['X-Amz-Algorithm', 'AWS4-HMAC-SHA256'],
+    ['X-Amz-Credential', R2_ACCESS_KEY_ID + '/' + scope],
+    ['X-Amz-Date', date],
+    ['X-Amz-Expires', '3600'],
+    ['X-Amz-SignedHeaders', 'host']
+  ].map(([name, value]) => encode(name) + '=' + encode(value)).join('&');
+  const canonical = [method, objectPath, query, 'host:' + host + '\n', 'host', 'UNSIGNED-PAYLOAD'].join('\n');
+  const hash = crypto.createHash('sha256').update(canonical).digest('hex');
+  const hmac = (secret, value) => crypto.createHmac('sha256', secret).update(value).digest();
+  const signingKey = hmac(hmac(hmac(hmac('AWS4' + R2_SECRET_ACCESS_KEY, day), 'auto'), 's3'), 'aws4_request');
+  const signature = hmac(signingKey, ['AWS4-HMAC-SHA256', date, scope, hash].join('\n')).toString('hex');
+  return 'https://' + host + objectPath + '?' + query + '&X-Amz-Signature=' + signature;
+}
+function canAccessModule(user, module) {
+  return user.role === 'admin' || (user.caktoAccessMask == null
+    ? module.level <= user.level
+    : module.level <= (user.legacyLevel || 0) || !!(user.caktoAccessMask & (1 << (module.level - 1))));
+}
+
 // Arquivo no Supabase Storage fica guardado como storage:caminho e vira link assinado na leitura.
 async function resolveUrl(value) {
   if (!value || !value.startsWith('storage:')) return value || '';
@@ -199,12 +228,26 @@ async function handler(req, res) {
       if (!user) return send(res, 401, { error: 'faça login' });
       const admin = user.role === 'admin';
 
+      const videoMatch = p.match(/^\/api\/video\/([a-f0-9-]{36})$/i);
+      if (videoMatch && (req.method === 'GET' || req.method === 'HEAD')) {
+        const [modules, lessons] = await Promise.all([store.listModules(), store.listLessons()]);
+        const lesson = lessons.find(l => l.id === videoMatch[1]);
+        const module = lesson && modules.find(m => m.id === lesson.moduleId);
+        if (!lesson || !module || !canAccessModule(user, module) || !lesson.videoUrl || !lesson.videoUrl.startsWith('r2:')) {
+          return send(res, 404, { error: 'aula não encontrada' });
+        }
+        const signed = signR2Download(lesson.videoUrl.slice(3), req.method);
+        if (!signed) return send(res, 503, { error: 'vídeo indisponível' });
+        res.writeHead(307, { Location: signed, 'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer' });
+        return res.end();
+      }
+
       if (p === '/api/content' && req.method === 'GET') {
         const [allModules, allLessons, progress] = await Promise.all([
           store.listModules(), store.listLessons(), store.listProgress(user.id)
         ]);
         const done = new Set(progress.map(x => x.lessonId));
-        const visible = allModules.filter(m => admin || (user.caktoAccessMask == null ? m.level <= user.level : (m.level <= (user.legacyLevel || 0) || !!(user.caktoAccessMask & (1 << (m.level-1))))));
+        const visible = allModules.filter(m => canAccessModule(user, m));
         const modules = await Promise.all(visible.map(async m => ({
           ...m,
           coverRaw: m.cover,
@@ -212,7 +255,7 @@ async function handler(req, res) {
           lessons: await Promise.all(allLessons.filter(l => l.moduleId === m.id).map(async l => ({
             ...l,
             videoRaw: l.videoUrl, fileRaw: l.fileUrl,
-            videoUrl: await resolveUrl(l.videoUrl),
+            videoUrl: l.videoUrl && l.videoUrl.startsWith('r2:') ? '/api/video/' + l.id : await resolveUrl(l.videoUrl),
             fileUrl: await resolveUrl(l.fileUrl),
             done: done.has(l.id)
           })))
