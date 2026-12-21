@@ -6,7 +6,7 @@ const PRODUCTS = new Map([
 ]);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const EVENTS = new Set(['opening','quiz_start','question_shown','answer','result','commitment_1','vsl_shown','vsl_play','pitch','commitment_2','offer_shown','checkout','exit']);
-const QUIZ_OPTIONS = { 1: [3,4,3,3,3,3,4,3], 2: [4,5,3,3,4,4,4,4,4,4,5] };
+const QUIZ_OPTIONS = { 1: [3,4,3,3,3,3,4,3], 2: [4,5,3,3,4,4,4,4,4,4,5], 3: [4,5,3,3,4,4,4,4,4,4,5] };
 const NUMERIC_QUESTIONS = { 12: { min: 50, max: 260, integer: true }, 13: { min: 20, max: 500 }, 14: { min: 20, max: 500 } };
 function verify(raw, headers, secret){
   const ts = headers['x-cakto-timestamp'];
@@ -71,12 +71,12 @@ async function handleEvent(store,req,raw,hashPassword){
 async function recordQuiz(store,payload){
   if(store.mode!=='supabase')return false;
   const {session,sequence,event,question,answer,stage,version=1}=payload;
-  if(![1,2].includes(version)||!UUID.test(session||'')||!Number.isInteger(sequence)||sequence<1||sequence>999||!EVENTS.has(event))return false;
-  const maxQuestion=version===2?14:8;
+  if(![1,2,3].includes(version)||!UUID.test(session||'')||!Number.isInteger(sequence)||sequence<1||sequence>999||!EVENTS.has(event))return false;
+  const maxQuestion=version>=2?14:8;
   const isQuestion=event==='question_shown'||event==='answer';
   if(isQuestion&&(!Number.isInteger(question)||question<1||question>maxQuestion))return false;
   if(event==='answer'){
-    if(version===2&&question>=12){
+    if(version>=2&&question>=12){
       const rule=NUMERIC_QUESTIONS[question];
       if(!Number.isFinite(answer)||answer<rule.min||answer>rule.max||(rule.integer&&!Number.isInteger(answer)))return false;
     }else if(!Number.isInteger(answer)||answer<0||answer>=QUIZ_OPTIONS[version][question-1])return false;
