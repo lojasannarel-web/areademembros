@@ -21,6 +21,12 @@ async function sendLogin(store,user){
   const from=process.env.PILATES_EMAIL_FROM || 'syber736@gmail.com';
   const password=(process.env.PILATES_GMAIL_APP_PASSWORD || '').replace(/\s+/g,'');
   if(!password)throw new Error('E-mail transacional não configurado.');
+  const claimedAt=new Date().toISOString();
+  const cutoff=new Date(Date.now()-5*60*1000).toISOString();
+  const claimPath='/rest/v1/app_users?id=eq.'+encodeURIComponent(user.id)+'&cakto_login_sent=eq.false&or=(cakto_login_claimed_at.is.null,cakto_login_claimed_at.lt.'+encodeURIComponent(cutoff)+')';
+  const claimed=await store.rest('PATCH',claimPath,{cakto_login_claimed_at:claimedAt},{Prefer:'return=representation'});
+  if(!claimed.length)return;
+  try {
   const token=crypto.randomBytes(32).toString('hex');
   const expires=new Date(Date.now()+7*86400000).toISOString();
   await store.rest('POST','/rest/v1/cakto_login_tokens',{token_hash:hash(token),user_id:user.id,expires_at:expires});
@@ -28,7 +34,11 @@ async function sendLogin(store,user){
   url.searchParams.set('token',token);
   const transport=nodemailer.createTransport({service:'gmail',auth:{user:from,pass:password},connectionTimeout:10000,greetingTimeout:10000,socketTimeout:12000});
   await transport.sendMail({from:'Desafio Pilates Cristão <'+from+'>',to:user.email,subject:'Seu acesso ao Desafio Pilates Cristão',text:'Seu acesso está liberado. Para entrar nas suas aulas, abra este link: '+url.href});
-  await store.rest('PATCH','/rest/v1/app_users?id=eq.'+encodeURIComponent(user.id),{cakto_login_sent:true});
+  await store.rest('PATCH','/rest/v1/app_users?id=eq.'+encodeURIComponent(user.id),{cakto_login_sent:true,cakto_login_claimed_at:null});
+  } catch(err){
+    await store.rest('PATCH','/rest/v1/app_users?id=eq.'+encodeURIComponent(user.id)+'&cakto_login_claimed_at=eq.'+encodeURIComponent(claimedAt),{cakto_login_claimed_at:null});
+    throw new Error('Falha ao entregar o acesso por e-mail.');
+  }
 }
 async function handleEvent(store,req,raw,hashPassword){
   if(store.mode!=='supabase')return {status:503,body:{error:'banco indisponível'}};
