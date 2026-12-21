@@ -67,3 +67,5 @@ create table if not exists public.cakto_login_tokens (
 alter table public.cakto_login_tokens enable row level security;
 revoke all on public.cakto_login_tokens from anon,authenticated;
 grant select,insert,update,delete on public.cakto_login_tokens to service_role;
+
+alter table public.app_users add column if not exists cakto_login_claimed_at timestamptz;
