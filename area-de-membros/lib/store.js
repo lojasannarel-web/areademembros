@@ -72,6 +72,7 @@ class SupabaseStore {
     if (fields.level !== undefined) row.level = fields.level;
     if (fields.blocked !== undefined) row.blocked = fields.blocked;
     if (fields.phone !== undefined) row.phone = fields.phone;
+    if (fields.legacyLevel !== undefined) row.legacy_level = fields.legacyLevel;
     const rows = await this.rest('PATCH', this.table('app_users') + '?id=eq.' + encodeURIComponent(id), row, { Prefer: 'return=representation' });
     return this.userFromRow(rows[0]);
   }

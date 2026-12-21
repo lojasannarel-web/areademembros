@@ -14,6 +14,7 @@ const PROVISION_SECRET = process.env.PROVISION_SECRET || '';
 const SESSION_DAYS = 30;
 
 const store = createStore();
+const cakto = require('./cakto');
 
 function hashPassword(pw) {
   const salt = crypto.randomBytes(16).toString('hex');
@@ -62,7 +63,8 @@ async function currentUser(req) {
   if (!m) return null;
   const userId = await store.getSessionUserId(tokenHash(m[1]));
   if (!userId) return null;
-  return store.getUserById(userId);
+  const user = await store.getUserById(userId);
+  return user && !user.blocked ? user : null;
 }
 
 function send(res, code, body, type) {
@@ -96,6 +98,34 @@ async function handler(req, res) {
   const p = url.pathname;
   try {
     if (p.startsWith('/api/')) await ensureInit();
+
+    // ---------- Quiz e integração Cakto ----------
+    if (p === '/api/quiz-events' && req.method === 'POST') {
+      const body = await readBody(req, 4096);
+      const valid = await cakto.recordQuiz(store, JSON.parse(body.toString()));
+      return send(res, valid ? 200 : 400, { ok: valid });
+    }
+    if (p === '/api/cakto-webhook' && req.method === 'POST') {
+      const result = await cakto.handleEvent(store, req, await readBody(req, 1024 * 1024), hashPassword);
+      return send(res, result.status, result.body);
+    }
+    if (p === '/api/cakto-login' && req.method === 'GET') {
+      const token = url.searchParams.get('token') || '';
+      if (!/^[a-f0-9]{64}$/.test(token)) return send(res, 400, 'Link inválido.');
+      return send(res, 200, '<!doctype html><html lang="pt-BR"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Desafio Pilates Cristão</title><body style="font:20px system-ui;padding:32px;background:#fdf6ec"><form method="post"><input type="hidden" name="token" value="'+token+'"><label>Crie uma senha para entrar novamente<input name="password" type="password" autocomplete="new-password" minlength="6" required style="display:block;font:inherit;width:100%;padding:12px;margin:12px 0"></label><button style="font:inherit;padding:16px;width:100%;background:#294d40;color:white;border:0;border-radius:10px">Entrar nas minhas aulas</button></form></body></html>', 'text/html; charset=utf-8');
+    }
+    if (p === '/api/cakto-login' && req.method === 'POST') {
+      const form = new URLSearchParams((await readBody(req,4096)).toString());
+      const password = form.get('password') || '';
+      if(password.length < 6 || password.length > 128) return send(res,400,'Escolha uma senha de 6 a 128 caracteres.');
+      const user = await cakto.redeemLogin(store, form.get('token'));
+      if(user) await store.updateUser(user.id,{password:hashPassword(password)});
+      if (!user) return send(res, 401, 'Link inválido, usado ou expirado.');
+      const session = crypto.randomBytes(32).toString('hex');
+      await store.createSession(tokenHash(session),user.id,new Date(Date.now()+SESSION_DAYS*86400000).toISOString());
+      res.writeHead(303,{'Location':'/','Set-Cookie':`session=${session}; HttpOnly; Path=/; Max-Age=${SESSION_DAYS*86400}; SameSite=Lax; Secure`});
+      return res.end();
+    }
 
     // ---------- API pública ----------
     if (p === '/api/login' && req.method === 'POST') {
@@ -150,6 +180,7 @@ async function handler(req, res) {
       } else {
         user = await store.updateUser(user.id, {
           level: Math.max(user.level, lvl), blocked: false,
+          ...(user.caktoAccessMask != null ? {legacyLevel: Math.max(user.legacyLevel || 0,lvl)} : {}),
           ...(name ? { name } : {}), ...(phone ? { phone } : {})
         });
       }
@@ -173,7 +204,7 @@ async function handler(req, res) {
           store.listModules(), store.listLessons(), store.listProgress(user.id)
         ]);
         const done = new Set(progress.map(x => x.lessonId));
-        const visible = allModules.filter(m => admin || m.level <= user.level);
+        const visible = allModules.filter(m => admin || (user.caktoAccessMask == null ? m.level <= user.level : (m.level <= (user.legacyLevel || 0) || !!(user.caktoAccessMask & (1 << (m.level-1))))));
         const modules = await Promise.all(visible.map(async m => ({
           ...m,
           coverRaw: m.cover,
@@ -309,7 +340,7 @@ async function handler(req, res) {
       if (studentMatch && req.method === 'PUT') {
         const b = await jsonBody(req);
         const fields = {};
-        if (b.level) fields.level = Number(b.level);
+        if (b.level) { fields.level = Number(b.level); const target = await store.getUserById(studentMatch[1]); if(target?.caktoAccessMask != null) fields.legacyLevel = Number(b.level); }
         if (typeof b.blocked === 'boolean') fields.blocked = b.blocked;
         if (b.name) fields.name = b.name;
         let password = null;
