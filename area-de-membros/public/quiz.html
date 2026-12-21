@@ -39,12 +39,12 @@ button.with-picture{justify-content:flex-start;gap:12px;text-align:left;padding:
 const CONFIG={pixel:"2327705491416939",checkout:"https://pay.cakto.com.br/rkkbu7o",avatar:"/eliana.png",showIllustrations:new URLSearchParams(location.search).get("ilustracoes")==="1",vsl:{enabled:false,src:"",poster:""}};
 if(CONFIG.showIllustrations){const illustrations=new Image();illustrations.src='/quiz-illustracoes.png'}
 const intro=[
-"Oi, tudo bem? 😊 Quer voltar a se movimentar com mais leveza, sem precisar de academia?",
-"Se você quer ter mais disposição e cuidar do joelho e da coluna com pilates <strong>em pé em casa</strong>, tenho algo especial para você.",
-"Em <strong>poucos minutos por manhã</strong>, encostada na parede e sem descer no chão, você pode sentir a diferença ao longo de <strong>21 dias</strong>."
+"Oi, tudo bem? 👋",
+"Meu nome é Eliana e quero te ajudar a voltar a se movimentar com mais leveza, com o <strong>Pilates na Parede</strong>, em pé e no conforto de casa.",
+"Gostaria de fazer um teste gratuito para descobrir seu <strong>plano de 21 manhãs</strong>, pensado para o seu ritmo, com poucos minutos de pilates por dia?"
 ];
 const questions=[
-{html:"Pra eu preparar seu plano, me conta: <strong>qual a sua idade?</strong> 🌸",options:["18 a 29 anos","30 a 39 anos","40 a 49 anos","50 ou mais"]},
+{html:"Perfeito! Qual a sua idade? 🌸",options:["18 a 29 anos","30 a 39 anos","40 a 49 anos","50 ou mais"]},
 {html:"Legal, e qual é seu principal objetivo com o pilates?",options:["Destravar o corpo","Aliviar dores no joelho e na coluna","Ter mais disposição","Perder barriga","Melhorar o equilíbrio"]},
 {html:"Você já praticou Pilates antes?",options:["Sim, regularmente","Algumas vezes, sem frequência","Nunca fiz"]},
 {html:"E como está sua flexibilidade hoje?",options:["Sou flexível","Mais ou menos flexível","Não sou flexível"]},
@@ -120,9 +120,9 @@ async function vsl(){
 }
 async function begin(){
   record("opening");for(const message of intro)await say(message);
+  await choose(["✅ QUERO MEU PLANO!"]);record("quiz_start");track("QuizStart");
   for(let i=0;i<questions.length;i++){
     const q=questions[i];await say(q.html);
-    if(i===0){record("quiz_start");track("QuizStart")}
     record("question_shown",{question:i+1});
     const answer=q.number?await numberInput(q.number):await choose(q.options,q.pictures);
     answers.push(answer);record("answer",{question:i+1,answer});
@@ -144,7 +144,7 @@ async function begin(){
   await say("Que tal separar alguns minutinhos de cada manhã para cuidar de você? 💛");
   await choose(["SIM, EU ACEITO O DESAFIO!"]);record("commitment_2");
   await say("Uma academia hoje pode chegar a <strong>R$200 por mês</strong>.");
-  await say("Desafio Pilates Cristão\nDestrava 21\nBiblioteca de Movimentos na Parede\nMapa das 21 Manhãs\nManhãs com Deus");
+  await say("Desafio Pilates Cristão\nDestrava 21\nBiblioteca de Movimentos na Parede\nMapa das 21 Manhãs\nManhãs com Deus\n<strong>Mais de 10 horas</strong> de aulas em vídeo");
   await say("Aqui, você pode começar por <strong>R$19,90</strong>, pagamento único, acesso para sempre, sem assinatura.");
   await say("Você também tem <strong>30 dias de garantia</strong>. Se não perceber a mudança, devolvo o valor integral.");
   await say("Ah, e preparei um bônus extra para você, liberado após o pagamento. 🎁");
