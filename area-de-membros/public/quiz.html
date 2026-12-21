@@ -39,25 +39,25 @@ button.with-picture{justify-content:flex-start;gap:12px;text-align:left;padding:
 const CONFIG={pixel:"2327705491416939",checkout:"https://pay.cakto.com.br/rkkbu7o",avatar:"/eliana.png",showIllustrations:new URLSearchParams(location.search).get("ilustracoes")==="1",vsl:{enabled:false,src:"",poster:""}};
 if(CONFIG.showIllustrations){const illustrations=new Image();illustrations.src='/quiz-illustracoes.png'}
 const intro=[
-"🔥 Quer <strong>destravar o corpo</strong> sem precisar de <strong>academia</strong>? 🔥",
-"Se você quer voltar a se movimentar com <strong>disposição</strong>, aliviar o <strong>joelho</strong> e a <strong>coluna</strong> com pilates <strong>em pé em casa</strong>, tenho algo especial para você.",
-"Em <strong>poucos minutos por manhã</strong>, encostada na <strong>parede</strong>, sem descer no chão, você sente a diferença em <strong>21 dias</strong>."
+"🔥 Quer destravar o corpo sem precisar de academia? 🔥",
+"Se você quer voltar a se movimentar com disposição, aliviar o joelho e a coluna com pilates <strong>em pé em casa</strong>, tenho algo especial para você.",
+"Em <strong>poucos minutos por manhã</strong>, encostada na parede, sem descer no chão, você sente a diferença em <strong>21 dias</strong>."
 ];
 const questions=[
 {html:"👉 Antes de te mostrar como, me conta: <strong>qual a sua idade?</strong>",options:["18 a 29 anos","30 a 39 anos","40 a 49 anos","50 ou mais"]},
-{html:"<strong>Principal objetivo</strong> com o pilates?",options:["Destravar o corpo","Aliviar dores no joelho e na coluna","Ter mais disposição","Perder barriga","Melhorar o equilíbrio"]},
-{html:"<strong>Já praticou</strong> Pilates?",options:["Sim, regularmente","Algumas vezes, sem frequência","Nunca fiz"]},
-{html:"Qual seu nível de <strong>flexibilidade</strong>?",options:["Sou flexível","Mais ou menos flexível","Não sou flexível"]},
-{html:"Como você descreveria seu <strong>corpo hoje</strong>?",options:["Magra","Média","Um pouco acima do peso","Acima do peso"],pictures:[0,1,2,3]},
-{html:"E como você quer <strong>se sentir</strong>?",options:["Leve e solta","Forte","Com disposição","Confiante"],pictures:[4,5,6,7]},
-{html:"Há quanto tempo você se sentia <strong>bem no seu corpo</strong>?",options:["Há menos de um ano","1 a 2 anos atrás","Há mais de 3 anos","Não sei dizer"]},
-{html:"Qual região você quer <strong>cuidar primeiro</strong>?",options:["Barriga","Pernas","Coluna","Joelho"]},
-{html:"Quantas vezes você faz <strong>exercício</strong>?",options:["Quase todos os dias","Algumas vezes na semana","Algumas vezes por mês","Poucas vezes"]},
-{html:"Já estou terminando... Quantas <strong>horas você dorme</strong> por dia?",options:["Menos de 5h","5 a 6h","7 a 8h","Mais de 8h"]},
-{html:"Qual o <strong>principal motivo</strong> para cuidar do corpo agora?",options:["Sentir-se mais confiante","Mais saudável e com energia","Vestir melhor as roupas","Voltar a fazer as coisas sem travar","Outros"]},
-{html:"Qual a sua <strong>altura</strong>?",number:{unit:"cm",example:"165",min:50,max:260,step:1}},
-{html:"Qual o seu <strong>peso atual</strong>?",number:{unit:"kg",example:"60",min:20,max:500,step:0.1}},
-{html:"E o peso que você quer <strong>alcançar</strong>?",number:{unit:"kg",example:"55",min:20,max:500,step:0.1}}
+{html:"Principal objetivo com o pilates?",options:["Destravar o corpo","Aliviar dores no joelho e na coluna","Ter mais disposição","Perder barriga","Melhorar o equilíbrio"]},
+{html:"Já praticou Pilates?",options:["Sim, regularmente","Algumas vezes, sem frequência","Nunca fiz"]},
+{html:"Qual seu nível de flexibilidade?",options:["Sou flexível","Mais ou menos flexível","Não sou flexível"]},
+{html:"Como você descreveria seu corpo hoje?",options:["Magra","Média","Um pouco acima do peso","Acima do peso"],pictures:[0,1,2,3]},
+{html:"E como você quer se sentir?",options:["Leve e solta","Forte","Com disposição","Confiante"],pictures:[4,5,6,7]},
+{html:"Há quanto tempo você se sentia bem no seu corpo?",options:["Há menos de um ano","1 a 2 anos atrás","Há mais de 3 anos","Não sei dizer"]},
+{html:"Qual região você quer cuidar primeiro?",options:["Barriga","Pernas","Coluna","Joelho"]},
+{html:"Quantas vezes você faz exercício?",options:["Quase todos os dias","Algumas vezes na semana","Algumas vezes por mês","Poucas vezes"]},
+{html:"Já estou terminando... Quantas horas você dorme por dia?",options:["Menos de 5h","5 a 6h","7 a 8h","Mais de 8h"]},
+{html:"Qual o principal motivo para cuidar do corpo agora?",options:["Sentir-se mais confiante","Mais saudável e com energia","Vestir melhor as roupas","Voltar a fazer as coisas sem travar","Outros"]},
+{html:"Qual a sua altura?",number:{unit:"cm",example:"165",min:50,max:260,step:1}},
+{html:"Qual o seu peso atual?",number:{unit:"kg",example:"60",min:20,max:500,step:0.1}},
+{html:"E o peso que você quer alcançar?",number:{unit:"kg",example:"55",min:20,max:500,step:0.1}}
 ];
 const chat=document.getElementById("chat"),controls=document.getElementById("controls");
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -126,24 +126,24 @@ async function begin(){
     record("question_shown",{question:i+1});
     const answer=q.number?await numberInput(q.number):await choose(q.options,q.pictures);
     answers.push(answer);record("answer",{question:i+1,answer});
-    if(i===3)await say("Perfeito! Seu plano vai ser <strong>especial para o seu nível</strong>, todo <strong>em pé</strong>, com a <strong>parede de apoio</strong>.");
+    if(i===3)await say("Perfeito! Seu plano vai ser <strong>especial para o seu nível</strong>, todo em pé, com a parede de apoio.");
   }
   const start=new Date();start.setDate(start.getDate()+1);const end=new Date(start);end.setDate(end.getDate()+20);
   const format=d=>new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"}).format(d);
   const objective=questions[1].options[answers[1]],region=questions[7].options[answers[7]].toLowerCase();
-  await say("Pronto! Seu <strong>plano de Pilates na Parede</strong> para <strong>"+esc(objective)+"</strong> está pronto. ✅");
-  await say("São <strong>21 manhãs</strong>, poucos minutos por dia, começando <strong>amanhã</strong>.");
+  await say("Pronto! Seu <strong>plano de Pilates na Parede</strong> para "+esc(objective)+" está pronto. ✅");
+  await say("São <strong>21 manhãs</strong>, poucos minutos por dia, começando amanhã.");
   await say("De "+format(start)+" a "+format(end)+", sua primeira região de cuidado é "+esc(region)+".");
   timeline(format(start),format(end));record("result");track("QuizResult");
   await choose(["SIM, ESTOU PREPARADA!"]);record("commitment_1");
   await vsl();
   record("pitch");
-  await say("✅ Destravar o corpo\n✅ Aliviar <strong>joelho e coluna</strong>\n✅ Mais <strong>disposição</strong> e equilíbrio\n✅ Postura e flexibilidade\n✅ Feito <strong>em casa</strong>, em pé na parede\n✅ Sem descer no chão, sem academia, sem aparelhos\n✅ Cada manhã com <strong>versículo</strong> e <strong>oração</strong> já escrita");
+  await say("✅ Destravar o corpo\n✅ Aliviar joelho e coluna\n✅ Mais disposição e equilíbrio\n✅ Postura e flexibilidade\n✅ Feito em casa, em pé na parede\n✅ Sem descer no chão, sem academia, sem aparelhos\n✅ Cada manhã com versículo e oração já escrita");
   await choose(["SIM, EU ACEITO O DESAFIO!"]);record("commitment_2");
   await say("Uma academia hoje pode chegar a <strong>R$200 por mês</strong>.");
   await say("Desafio Pilates Cristão\nDestrava 21\nBiblioteca de Movimentos na Parede\nMapa das 21 Manhãs\nManhãs com Deus");
-  await say("Aqui você começa por apenas <strong>R$19,90</strong>, <strong>pagamento único</strong>, acesso <strong>para sempre</strong>, sem assinatura.");
-  await say("E você tem <strong>30 dias de garantia</strong>: se não perceber a mudança, devolvo <strong>cada centavo</strong>.");
+  await say("Aqui você começa por apenas <strong>R$19,90</strong>, pagamento único, acesso para sempre, sem assinatura.");
+  await say("E você tem <strong>30 dias de garantia</strong>: se não perceber a mudança, devolvo cada centavo.");
   await say("Bônus extra liberado após o pagamento.");
   const url=new URL(CONFIG.checkout);const utm=new URLSearchParams(location.search);
   for(const key of ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","sck"])if(utm.has(key))url.searchParams.set(key,utm.get(key));
