@@ -228,10 +228,11 @@ async function handler(req, res) {
       if (!user) return send(res, 401, { error: 'faça login' });
       const admin = user.role === 'admin';
 
-      const videoMatch = p.match(/^\/api\/video\/([a-f0-9-]{36})$/i);
-      if (videoMatch && (req.method === 'GET' || req.method === 'HEAD')) {
+      if (p === '/api/video' && (req.method === 'GET' || req.method === 'HEAD')) {
+        const lessonId = url.searchParams.get('lesson') || '';
+        if (!/^[a-f0-9-]{36}$/i.test(lessonId)) return send(res, 404, { error: 'aula não encontrada' });
         const [modules, lessons] = await Promise.all([store.listModules(), store.listLessons()]);
-        const lesson = lessons.find(l => l.id === videoMatch[1]);
+        const lesson = lessons.find(l => l.id === lessonId);
         const module = lesson && modules.find(m => m.id === lesson.moduleId);
         if (!lesson || !module || !canAccessModule(user, module) || !lesson.videoUrl || !lesson.videoUrl.startsWith('r2:')) {
           return send(res, 404, { error: 'aula não encontrada' });
@@ -255,7 +256,7 @@ async function handler(req, res) {
           lessons: await Promise.all(allLessons.filter(l => l.moduleId === m.id).map(async l => ({
             ...l,
             videoRaw: l.videoUrl, fileRaw: l.fileUrl,
-            videoUrl: l.videoUrl && l.videoUrl.startsWith('r2:') ? '/api/video/' + l.id : await resolveUrl(l.videoUrl),
+            videoUrl: l.videoUrl && l.videoUrl.startsWith('r2:') ? '/api/video?lesson=' + l.id : await resolveUrl(l.videoUrl),
             fileUrl: await resolveUrl(l.fileUrl),
             done: done.has(l.id)
           })))
