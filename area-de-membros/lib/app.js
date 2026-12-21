@@ -112,11 +112,14 @@ async function handler(req, res) {
     if (p === '/api/cakto-login' && req.method === 'GET') {
       const token = url.searchParams.get('token') || '';
       if (!/^[a-f0-9]{64}$/.test(token)) return send(res, 400, 'Link inválido.');
-      return send(res, 200, '<!doctype html><html lang="pt-BR"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Desafio Pilates Cristão</title><body style="font:20px system-ui;padding:32px;background:#fdf6ec"><form method="post"><input type="hidden" name="token" value="'+token+'"><button style="font:inherit;padding:16px;width:100%;background:#294d40;color:white;border:0;border-radius:10px">Entrar nas minhas aulas</button></form></body></html>', 'text/html; charset=utf-8');
+      return send(res, 200, '<!doctype html><html lang="pt-BR"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Desafio Pilates Cristão</title><body style="font:20px system-ui;padding:32px;background:#fdf6ec"><form method="post"><input type="hidden" name="token" value="'+token+'"><label>Crie uma senha para entrar novamente<input name="password" type="password" autocomplete="new-password" minlength="6" required style="display:block;font:inherit;width:100%;padding:12px;margin:12px 0"></label><button style="font:inherit;padding:16px;width:100%;background:#294d40;color:white;border:0;border-radius:10px">Entrar nas minhas aulas</button></form></body></html>', 'text/html; charset=utf-8');
     }
     if (p === '/api/cakto-login' && req.method === 'POST') {
-      const token = new URLSearchParams((await readBody(req,4096)).toString()).get('token');
-      const user = await cakto.redeemLogin(store, token);
+      const form = new URLSearchParams((await readBody(req,4096)).toString());
+      const password = form.get('password') || '';
+      if(password.length < 6 || password.length > 128) return send(res,400,'Escolha uma senha de 6 a 128 caracteres.');
+      const user = await cakto.redeemLogin(store, form.get('token'));
+      if(user) await store.updateUser(user.id,{password:hashPassword(password)});
       if (!user) return send(res, 401, 'Link inválido, usado ou expirado.');
       const session = crypto.randomBytes(32).toString('hex');
       await store.createSession(tokenHash(session),user.id,new Date(Date.now()+SESSION_DAYS*86400000).toISOString());
