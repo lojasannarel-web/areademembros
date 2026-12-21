@@ -1,5 +1,4 @@
 const crypto = require('crypto');
-const nodemailer = require('nodemailer');
 const PRODUCTS = new Map([
   ['4ecc5877-5fac-4da0-8981-3765159c7b04',1],
   ['59da3182-fde3-4769-9349-35eb5a4b36e7',2],
@@ -18,9 +17,9 @@ function verify(raw, headers, secret){
 function hash(token){return crypto.createHash('sha256').update(token).digest('hex')}
 async function sendLogin(store,user){
   if(user.login_sent || !user.active)return;
-  const from=process.env.PILATES_EMAIL_FROM || 'syber736@gmail.com';
-  const password=(process.env.PILATES_GMAIL_APP_PASSWORD || '').replace(/\s+/g,'');
-  if(!password)throw new Error('E-mail transacional não configurado.');
+  const scriptUrl=process.env.PILATES_MAIL_SCRIPT_URL;
+  const secret=process.env.PILATES_MAIL_SECRET;
+  if(!scriptUrl || !secret || !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(scriptUrl))throw new Error('Envio de e-mail não configurado.');
   const claimedAt=new Date().toISOString();
   const cutoff=new Date(Date.now()-5*60*1000).toISOString();
   const claimPath='/rest/v1/app_users?id=eq.'+encodeURIComponent(user.id)+'&cakto_login_sent=eq.false&or=(cakto_login_claimed_at.is.null,cakto_login_claimed_at.lt.'+encodeURIComponent(cutoff)+')';
@@ -32,8 +31,9 @@ async function sendLogin(store,user){
   await store.rest('POST','/rest/v1/cakto_login_tokens',{token_hash:hash(token),user_id:user.id,expires_at:expires});
   const url=new URL('/api/cakto-login',process.env.PUBLIC_URL || 'https://area-de-membros-pilates-cristao.vercel.app');
   url.searchParams.set('token',token);
-  const transport=nodemailer.createTransport({service:'gmail',auth:{user:from,pass:password},connectionTimeout:10000,greetingTimeout:10000,socketTimeout:12000});
-  await transport.sendMail({from:'Desafio Pilates Cristão <'+from+'>',to:user.email,subject:'Seu acesso ao Desafio Pilates Cristão',text:'Seu acesso está liberado. Para entrar nas suas aulas, abra este link: '+url.href});
+  const response=await fetch(scriptUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({secret,email:user.email,url:url.href}),signal:AbortSignal.timeout(18000)});
+  const result=await response.json();
+  if(!response.ok || result.ok!==true)throw new Error('Apps Script recusou o envio.');
   await store.rest('PATCH','/rest/v1/app_users?id=eq.'+encodeURIComponent(user.id),{cakto_login_sent:true,cakto_login_claimed_at:null});
   } catch(err){
     await store.rest('PATCH','/rest/v1/app_users?id=eq.'+encodeURIComponent(user.id)+'&cakto_login_claimed_at=eq.'+encodeURIComponent(claimedAt),{cakto_login_claimed_at:null});
