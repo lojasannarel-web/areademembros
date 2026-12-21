@@ -6,7 +6,8 @@ const PRODUCTS = new Map([
 ]);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const EVENTS = new Set(['opening','quiz_start','question_shown','answer','result','commitment_1','vsl_shown','vsl_play','pitch','commitment_2','offer_shown','checkout','exit']);
-const OPTIONS = [3,4,3,3,3,3,4,3];
+const QUIZ_OPTIONS = { 1: [3,4,3,3,3,3,4,3], 2: [4,5,3,3,4,4,4,4,4,4,5] };
+const NUMERIC_QUESTIONS = { 12: { min: 50, max: 260, integer: true }, 13: { min: 20, max: 500 }, 14: { min: 20, max: 500 } };
 function verify(raw, headers, secret){
   const ts = headers['x-cakto-timestamp'];
   const sig = headers['x-cakto-signature'];
@@ -69,12 +70,23 @@ async function handleEvent(store,req,raw,hashPassword){
 }
 async function recordQuiz(store,payload){
   if(store.mode!=='supabase')return false;
-  const {session,sequence,event,question,answer,stage}=payload;
-  if(!UUID.test(session||'')||!Number.isInteger(sequence)||sequence<1||sequence>999||!EVENTS.has(event))return false;
-  if(['question_shown','answer'].includes(event)&&(!Number.isInteger(question)||question<1||question>8))return false;
-  if(event==='answer'&&(!Number.isInteger(answer)||answer<0||answer>=OPTIONS[question-1]))return false;
-  if(event==='exit'&&!EVENTS.has(stage))return false;
-  await store.rest('POST','/rest/v1/quiz_events',{session,sequence,event,question:['question_shown','answer'].includes(event)?question:null,answer:event==='answer'?answer:null,stage:event==='exit'?stage:null},{Prefer:'resolution=ignore-duplicates'});
+  const {session,sequence,event,question,answer,stage,version=1}=payload;
+  if(![1,2].includes(version)||!UUID.test(session||'')||!Number.isInteger(sequence)||sequence<1||sequence>999||!EVENTS.has(event))return false;
+  const maxQuestion=version===2?14:8;
+  const isQuestion=event==='question_shown'||event==='answer';
+  if(isQuestion&&(!Number.isInteger(question)||question<1||question>maxQuestion))return false;
+  if(event==='answer'){
+    if(version===2&&question>=12){
+      const rule=NUMERIC_QUESTIONS[question];
+      if(!Number.isFinite(answer)||answer<rule.min||answer>rule.max||(rule.integer&&!Number.isInteger(answer)))return false;
+    }else if(!Number.isInteger(answer)||answer<0||answer>=QUIZ_OPTIONS[version][question-1])return false;
+  }
+  if(event==='exit'&&(!EVENTS.has(stage)||(question!=null&&(!Number.isInteger(question)||question<1||question>maxQuestion))))return false;
+  await store.rest('POST','/rest/v1/quiz_events',{
+    session,sequence,event,quiz_version:version,
+    question:isQuestion||event==='exit'?(question??null):null,
+    answer:event==='answer'?answer:null,stage:event==='exit'?stage:null
+  },{Prefer:'resolution=ignore-duplicates'});
   return true;
 }
 async function redeemLogin(store,token){
