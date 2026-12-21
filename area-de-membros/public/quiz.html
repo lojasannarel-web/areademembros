@@ -44,7 +44,7 @@ const intro=[
 "Gostaria de fazer um teste gratuito para descobrir seu <strong>plano de 21 manhãs</strong>, pensado para o seu ritmo, com poucos minutos de pilates por dia?"
 ];
 const questions=[
-{html:"Perfeito! Qual a sua idade? 🌸",options:["18 a 29 anos","30 a 39 anos","40 a 49 anos","50 ou mais"]},
+{html:"Perfeito! Qual a sua idade? 🌸",options:["40 a 49 anos","50 a 59 anos","60 a 69 anos","70 ou mais"]},
 {html:"Legal, e qual é seu principal objetivo com o pilates?",options:["Destravar o corpo","Aliviar dores no joelho e na coluna","Ter mais disposição","Perder barriga","Melhorar o equilíbrio"]},
 {html:"Você já praticou Pilates antes?",options:["Sim, regularmente","Algumas vezes, sem frequência","Nunca fiz"]},
 {html:"E como está sua flexibilidade hoje?",options:["Sou flexível","Mais ou menos flexível","Não sou flexível"]},
@@ -65,7 +65,7 @@ const session=crypto.randomUUID();let sequence=0,lastStage="opening",lastQuestio
 const scroll=()=>{chat.scrollTop=chat.scrollHeight};
 function record(event,extra={}){
   if(event!=="exit"){lastStage=event;if(extra.question)lastQuestion=extra.question;}
-  const payload={session,version:2,sequence:++sequence,event,...extra};
+  const payload={session,version:3,sequence:++sequence,event,...extra};
   if(location.hostname!=='area-de-membros-pilates-cristao.vercel.app')return;
   const data=JSON.stringify(payload);
   if(!navigator.sendBeacon || !navigator.sendBeacon("/api/quiz-events",new Blob([data],{type:"application/json"}))){
