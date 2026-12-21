@@ -37,6 +37,7 @@ button.with-picture{justify-content:flex-start;gap:12px;text-align:left;padding:
 </main>
 <script>
 const CONFIG={pixel:"2327705491416939",checkout:"https://pay.cakto.com.br/rkkbu7o",avatar:"/eliana.png",showIllustrations:new URLSearchParams(location.search).get("ilustracoes")==="1",vsl:{enabled:false,src:"",poster:""}};
+if(CONFIG.showIllustrations){const illustrations=new Image();illustrations.src='/quiz-illustracoes.png'}
 const intro=[
 "🔥 Quer <strong>destravar o corpo</strong> sem precisar de <strong>academia</strong>? 🔥",
 "Se você quer voltar a se movimentar com <strong>disposição</strong>, aliviar o <strong>joelho</strong> e a <strong>coluna</strong> com pilates <strong>em pé em casa</strong>, tenho algo especial para você.",
@@ -65,13 +66,14 @@ const scroll=()=>{chat.scrollTop=chat.scrollHeight};
 function record(event,extra={}){
   if(event!=="exit"){lastStage=event;if(extra.question)lastQuestion=extra.question;}
   const payload={session,version:2,sequence:++sequence,event,...extra};
+  if(location.hostname!=='area-de-membros-pilates-cristao.vercel.app')return;
   const data=JSON.stringify(payload);
   if(!navigator.sendBeacon || !navigator.sendBeacon("/api/quiz-events",new Blob([data],{type:"application/json"}))){
     fetch("/api/quiz-events",{method:"POST",headers:{"Content-Type":"application/json"},body:data,keepalive:true}).catch(()=>{});
   }
 }
 function track(event,standard=false,params={}){if(typeof window.fbq==="function")window.fbq(standard?"track":"trackCustom",event,params)}
-if(CONFIG.pixel){
+if(CONFIG.pixel&&location.hostname==='area-de-membros-pilates-cristao.vercel.app'){
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=true;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=true;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
   fbq("init",CONFIG.pixel);fbq("track","PageView");
 }
