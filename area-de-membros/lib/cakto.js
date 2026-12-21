@@ -1,4 +1,5 @@
 const crypto = require('crypto');
+const nodemailer = require('nodemailer');
 const PRODUCTS = new Map([
   ['4ecc5877-5fac-4da0-8981-3765159c7b04',1],
   ['59da3182-fde3-4769-9349-35eb5a4b36e7',2],
@@ -17,15 +18,16 @@ function verify(raw, headers, secret){
 function hash(token){return crypto.createHash('sha256').update(token).digest('hex')}
 async function sendLogin(store,user){
   if(user.login_sent || !user.active)return;
-  const key=process.env.RESEND_API_KEY, from=process.env.PILATES_EMAIL_FROM;
-  if(!key || !from)throw new Error('E-mail transacional não configurado.');
+  const from=process.env.PILATES_EMAIL_FROM || 'syber736@gmail.com';
+  const password=(process.env.PILATES_GMAIL_APP_PASSWORD || '').replace(/\s+/g,'');
+  if(!password)throw new Error('E-mail transacional não configurado.');
   const token=crypto.randomBytes(32).toString('hex');
   const expires=new Date(Date.now()+7*86400000).toISOString();
   await store.rest('POST','/rest/v1/cakto_login_tokens',{token_hash:hash(token),user_id:user.id,expires_at:expires});
   const url=new URL('/api/cakto-login',process.env.PUBLIC_URL || 'https://area-de-membros-pilates-cristao.vercel.app');
   url.searchParams.set('token',token);
-  const res=await fetch('https://api.resend.com/emails',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({from,to:[user.email],subject:'Seu acesso ao Desafio Pilates Cristão',text:'Seu acesso está liberado. Para entrar nas suas aulas, abra este link: '+url.href})});
-  if(!res.ok)throw new Error('Falha no envio de e-mail transacional.');
+  const transport=nodemailer.createTransport({service:'gmail',auth:{user:from,pass:password},connectionTimeout:10000,greetingTimeout:10000,socketTimeout:12000});
+  await transport.sendMail({from:'Desafio Pilates Cristão <'+from+'>',to:user.email,subject:'Seu acesso ao Desafio Pilates Cristão',text:'Seu acesso está liberado. Para entrar nas suas aulas, abra este link: '+url.href});
   await store.rest('PATCH','/rest/v1/app_users?id=eq.'+encodeURIComponent(user.id),{cakto_login_sent:true});
 }
 async function handleEvent(store,req,raw,hashPassword){
