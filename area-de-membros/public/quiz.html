@@ -39,9 +39,9 @@ button.with-picture{justify-content:flex-start;gap:12px;text-align:left;padding:
 const CONFIG={pixel:"2327705491416939",checkout:"https://pay.cakto.com.br/rkkbu7o",avatar:"/eliana.png",showIllustrations:new URLSearchParams(location.search).get("ilustracoes")==="1",vsl:{enabled:false,src:"",poster:""}};
 if(CONFIG.showIllustrations){const illustrations=new Image();illustrations.src='/quiz-illustracoes.png'}
 const intro=[
-"Oi, tudo bem? 👋",
-"Meu nome é Eliana e quero te ajudar a voltar a se movimentar com mais leveza, com o <strong>Pilates na Parede</strong>, em pé e no conforto de casa.",
-"Gostaria de fazer um teste gratuito para descobrir seu <strong>plano de 21 manhãs</strong>, pensado para o seu ritmo, com poucos minutos de pilates por dia?"
+"Oiê, tudo bem? 👋",
+"Meu nome é Eliana e quero te apresentar o <strong>Pilates na Parede para mulheres maduras...</strong>",
+"Gostaria de fazer <strong>GRATUITAMENTE</strong> um teste de Pilates na Parede para descobrir um plano personalizado que te ajude a destravar o corpo, aliviar joelho e coluna e ganhar mais disposição ao longo de <strong>21 manhãs</strong>? (CLIQUE NO BOTÃO ABAIXO)"
 ];
 const questions=[
 {html:"Perfeito! Qual a sua idade? 🌸",options:["40 a 49 anos","50 a 59 anos","60 a 69 anos","70 ou mais"]},
@@ -120,7 +120,7 @@ async function vsl(){
 }
 async function begin(){
   record("opening");for(const message of intro)await say(message);
-  await choose(["✅ QUERO MEU PLANO!"]);record("quiz_start");track("QuizStart");
+  await choose(["✅ EU QUERO!"]);record("quiz_start");track("QuizStart");
   for(let i=0;i<questions.length;i++){
     const q=questions[i];await say(q.html);
     record("question_shown",{question:i+1});
