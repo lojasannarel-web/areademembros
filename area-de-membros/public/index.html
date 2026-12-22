@@ -656,10 +656,20 @@ function ocultarTutorial(){ forcarTutorial=false; try{localStorage.setItem('pc-t
 function reverTutorial(){ forcarTutorial=true; secao='inicio'; render(); window.scrollTo({top:0,behavior:'auto'}); }
 
 /* Pop-up ao entrar: uma vez por visita, sem insistir com quem ja salvou */
-const forcarPopup=new URLSearchParams(location.search).get('popup')==='1';
-let popupAgendado=false,popupAberto=false,focoAntesPopup=null;
+let forcarPopup=new URLSearchParams(location.search).get('popup')==='1';
+let popupAgendado=false,popupAberto=false,popupJaMostrou=false,focoAntesPopup=null;
+function limparParametroPopup(){
+  try{
+    const url=new URL(location.href);
+    if(url.searchParams.has('popup')){
+      url.searchParams.delete('popup');
+      history.replaceState(history.state,'',url.pathname+url.search+url.hash);
+    }
+  }catch(e){}
+}
 function popupPodeMostrar(){
   if(!me||!content) return false;
+  if(popupJaMostrou) return false;
   if(me.role==='admin'&&abaAdmin!=='aluna') return false;
   if(forcarPopup) return true;
   if(forcarTutorial||appInstalado()) return false;
@@ -687,6 +697,9 @@ function fecharPopupSalvar(adiar=true,devolverFoco=true){
   const fundo=document.getElementById('popupSalvarFundo');
   if(fundo) fundo.remove();
   popupAberto=false;
+  popupJaMostrou=true;
+  forcarPopup=false;
+  limparParametroPopup();
   document.body.classList.remove('popup-aberto');
   registrarPopup(adiar);
   if(devolverFoco&&focoAntesPopup&&focoAntesPopup.isConnected) focoAntesPopup.focus({preventScroll:true});
@@ -701,6 +714,9 @@ function irSalvarPeloPopup(){
 function mostrarPopupSalvar(){
   if(popupAberto||document.getElementById('popupSalvarFundo')||!popupPodeMostrar()) return;
   popupAberto=true;
+  popupJaMostrou=true;
+  forcarPopup=false;
+  limparParametroPopup();
   focoAntesPopup=document.activeElement;
   registrarPopup(false);
   const fundo=document.createElement('div');
@@ -1125,7 +1141,7 @@ async function resetSenha(id){
 </script>
 <script>
 if('serviceWorker' in navigator){
-  window.addEventListener('load',()=>{ navigator.serviceWorker.register('/sw.js').catch(()=>{}); });
+  window.addEventListener('load',()=>{ navigator.serviceWorker.register('/sw.js').then((reg)=>reg.update()).catch(()=>{}); });
 }
 </script>
 </body>
