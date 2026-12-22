@@ -38,6 +38,46 @@ button.with-picture{justify-content:flex-start;gap:12px;text-align:left;padding:
 </main>
 <script>
 const CONFIG={pixel:"2327705491416939",checkout:"https://pay.cakto.com.br/rkkbu7o",avatar:"/eliana.png",showIllustrations:new URLSearchParams(location.search).get("ilustracoes")==="1",vsl:{enabled:false,src:"",poster:""}};
+
+const ATTRIBUTION_KEYS=["utm_source","utm_medium","utm_campaign","utm_term","utm_content","src","sck","fbclid"];
+const ATTRIBUTION_STORAGE="pilates-cristao:attribution:v1";
+const ATTRIBUTION_TTL=30*24*60*60*1000;
+function captureAttribution(search,storage,now=Date.now()){
+  const query=new URLSearchParams(search);
+  const current={};
+  for(const key of ATTRIBUTION_KEYS){
+    const value=query.get(key);
+    if(value)current[key]=value;
+  }
+  if(Object.keys(current).length){
+    try{storage?.setItem(ATTRIBUTION_STORAGE,JSON.stringify({savedAt:now,params:current}))}catch{}
+    return current;
+  }
+  try{
+    const saved=JSON.parse(storage?.getItem(ATTRIBUTION_STORAGE)||"null");
+    if(saved&&Number.isFinite(saved.savedAt)&&saved.savedAt<=now&&now-saved.savedAt<ATTRIBUTION_TTL){
+      const restored={};
+      for(const key of ATTRIBUTION_KEYS){
+        if(typeof saved.params?.[key]==="string"&&saved.params[key])restored[key]=saved.params[key];
+      }
+      return restored;
+    }
+    storage?.removeItem(ATTRIBUTION_STORAGE);
+  }catch{}
+  return {};
+}
+let attributionStorage;
+try{attributionStorage=window.localStorage}catch{}
+const attribution=captureAttribution(location.search,attributionStorage);
+function checkoutUrl(base,params,callback){
+  const url=new URL(base);
+  for(const key of ATTRIBUTION_KEYS){
+    if(params[key])url.searchParams.set(key,params[key]);
+  }
+  url.searchParams.set("callback",callback);
+  return url.href;
+}
+
 if(CONFIG.showIllustrations){const illustrations=new Image();illustrations.src='/quiz-illustracoes.png'}
 const intro=[
 "Oie, tudo bem? 👋",
@@ -182,11 +222,8 @@ async function begin(){
   await say("Aqui, você pode começar por <strong>R$19,90</strong>, pagamento único, acesso para sempre, sem assinatura.");
   await say("Você também tem <strong>30 dias de garantia</strong>. Se não perceber a mudança, devolvo o valor inteiro.");
   await say("Ah, e preparei um bônus extra para você, liberado após o pagamento. 🎁");
-  const url=new URL(CONFIG.checkout);const utm=new URLSearchParams(location.search);
-  for(const key of ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","sck"])if(utm.has(key))url.searchParams.set(key,utm.get(key));
-  url.searchParams.set("callback",session);
-  const purchase=document.createElement("a");purchase.className="purchase";purchase.href=url.href;purchase.textContent="QUERO COMEÇAR MINHAS 21 MANHÃS!";
-  purchase.addEventListener("click",()=>{record("checkout");track("InitiateCheckout",true,{value:19.90,currency:"BRL"})});
+  const purchase=document.createElement("a");purchase.className="purchase";purchase.href=checkoutUrl(CONFIG.checkout,attribution,session);purchase.textContent="QUERO COMEÇAR MINHAS 21 MANHÃS!";
+  purchase.addEventListener("click",()=>{record("checkout");track("QuizCheckoutClick",false,{value:19.90,currency:"BRL"})});
   controls.replaceChildren(purchase);record("offer_shown");scroll();
 }
 addEventListener("pagehide",()=>{if(lastStage!=="checkout")record("exit",{stage:lastStage,question:lastQuestion})});
