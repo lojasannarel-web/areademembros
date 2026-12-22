@@ -3,25 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Suas aulas e materiais do Desafio Pilates Cristão, para fazer em casa, em pé, encostada na parede.">
+<meta name="theme-color" content="#fbf3e7">
+<meta name="color-scheme" content="light">
 <title>Desafio Pilates Cristão, suas manhãs</title>
 <style>
 :root{
 --bg:#fbf3e7;--bg2:#f6e8d5;--surface:#fffdf9;--surface2:#fff7ec;
---ink:#33241a;--ink80:rgba(51,36,26,.8);--ink60:rgba(51,36,26,.62);
+--ink:#33241a;--ink80:rgba(51,36,26,.86);--ink60:rgba(51,36,26,.74);
 --line:rgba(143,90,43,.16);--accent:#b4552d;--accent2:#8f3f1f;--accentSoft:rgba(180,85,45,.09);
 --green:#4a6741;--greenSoft:#e9f1e4;--gold:#c08a45;--danger:#9c3324;--dangerSoft:#fde9e2;
 --shadow:0 12px 32px rgba(143,90,43,.13);--shadowSm:0 4px 16px rgba(143,90,43,.10);
 --r:24px;--rSm:16px}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:radial-gradient(900px 480px at 85% -80px,#f3ddba 0,transparent 60%),linear-gradient(180deg,var(--bg),#f8ecd9);color:var(--ink);font-size:18px;line-height:1.5;min-height:100vh}
+html{scroll-behavior:smooth;scroll-padding-top:96px;scroll-padding-bottom:140px}
+body{overflow-wrap:break-word;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:radial-gradient(900px 480px at 85% -80px,#f3ddba 0,transparent 60%),linear-gradient(180deg,var(--bg),#f8ecd9);color:var(--ink);font-size:18px;line-height:1.5;min-height:100vh}
+button,a,input,select,textarea{touch-action:manipulation}
 button{font-family:inherit;cursor:pointer}
+button:disabled{opacity:.65;cursor:wait}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.pular{position:fixed;left:16px;top:-80px;z-index:60;background:var(--ink);color:#fff;padding:14px 20px;border-radius:999px;font-weight:700;text-decoration:none;transition:top .15s}
+.pular:focus{top:16px}
+h1,h2,.card-capa h3{font-family:Georgia,"Times New Roman",serif;text-wrap:balance}
+@keyframes surgir{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.conteudo>*{animation:surgir .28s ease both}
 button:active{transform:scale(.985)}
-:focus-visible{outline:3px solid rgba(180,85,45,.45);outline-offset:2px}
+:focus-visible{outline:3px solid var(--accent2);outline-offset:3px}
 input,select,textarea{font-family:inherit;font-size:18px;padding:16px;border:1.5px solid var(--line);border-radius:var(--rSm);width:100%;background:#fff;color:var(--ink);min-height:56px;transition:border-color .15s,box-shadow .15s}
 textarea{min-height:0}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(180,85,45,.14)}
-.btn{background:linear-gradient(180deg,#c05f36,var(--accent));color:#fff;border:none;padding:16px 24px;border-radius:999px;font-size:19px;font-weight:700;width:100%;min-height:60px;box-shadow:0 10px 24px rgba(180,85,45,.32),inset 0 1px 0 rgba(255,255,255,.35);transition:filter .15s}
+.btn{background:linear-gradient(180deg,var(--accent),#9c4423);color:#fff;border:none;padding:16px 24px;border-radius:999px;font-size:19px;font-weight:700;width:100%;min-height:60px;box-shadow:0 10px 24px rgba(180,85,45,.32),inset 0 1px 0 rgba(255,255,255,.35);transition:filter .15s}
 .btn:hover{filter:brightness(1.05)}
 .btn2{background:var(--accentSoft);color:var(--accent2);border:1.5px solid rgba(180,85,45,.28);padding:12px 20px;border-radius:999px;font-size:17px;font-weight:700;min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .btn3{background:none;border:none;color:var(--ink60);font-size:16px;font-weight:600;padding:10px 12px;border-radius:12px;min-height:48px}
@@ -44,10 +55,10 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 .topo .espaco{flex:1}
 .topo .quem{color:var(--ink60);font-size:15px;font-weight:600}
 .conteudo{max-width:880px;margin:0 auto;padding:24px 16px 132px}
-.hero{position:relative;overflow:hidden;background:linear-gradient(140deg,#a44a26,#c96a3c 58%,#d98a4e);color:#fff;border-radius:32px;padding:32px 28px;margin-bottom:24px;box-shadow:0 18px 44px rgba(164,74,38,.34)}
+.hero{position:relative;overflow:hidden;background:linear-gradient(140deg,#8f3f1f,#a84a26 58%,#b85c33);color:#fff;border-radius:32px;padding:32px 28px;margin-bottom:24px;box-shadow:0 18px 44px rgba(164,74,38,.34)}
 .hero:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.14);right:-90px;top:-120px}
 .hero h1{font-size:32px;line-height:1.18;letter-spacing:-.015em;margin-bottom:8px;position:relative;z-index:1}
-.hero p{font-size:18px;color:rgba(255,255,255,.92);position:relative;z-index:1;max-width:34ch}
+.hero p{font-size:18px;color:#fff;position:relative;z-index:1;max-width:34ch}
 .progresso{background:rgba(255,255,255,.28);border-radius:999px;height:14px;margin-top:24px;overflow:hidden;position:relative;z-index:1}
 .progresso div{background:#fff;height:100%;border-radius:999px;transition:width .5s ease}
 .hero .pct{margin-top:10px;font-weight:800;font-size:16px;position:relative;z-index:1}
@@ -59,15 +70,15 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 .aula{display:flex;align-items:center;gap:16px;padding:16px 4px;border-top:1px solid var(--line)}
 .aula .check{width:44px;height:44px;flex:none;border-radius:50%;border:2.5px solid rgba(143,90,43,.35);background:#fff;font-size:20px;color:#fff;transition:background .15s,border-color .15s}
 .aula.feita .check{background:var(--green);border-color:var(--green)}
-.aula .titulo{flex:1;font-size:18px;font-weight:600}
+.aula .titulo{flex:1;min-width:0;font-size:18px;font-weight:600}
 .aula .titulo small{color:var(--ink60);font-weight:700;font-size:13px;letter-spacing:.07em;text-transform:uppercase}
 .aula.feita .titulo{color:var(--ink60)}
 .player{background:#1d130d;border-radius:20px;overflow:hidden;margin:16px 0;box-shadow:var(--shadowSm)}
 .player video,.player iframe{width:100%;aspect-ratio:16/9;display:block;border:none}
-.material{display:inline-block;margin-top:8px;color:var(--accent2);font-weight:700}
+.material{display:inline-flex;align-items:center;min-height:48px;margin-top:8px;color:var(--accent2);font-weight:700}
 .vazio{color:var(--ink60);padding:16px 0}
 .cadeado{width:44px;height:44px;flex:none;border-radius:50%;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:19px}
-.comprar{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;background:linear-gradient(180deg,#55764c,var(--green));color:#fff;padding:16px 24px;border-radius:999px;font-size:18px;font-weight:700;text-decoration:none;margin-top:16px;min-height:60px;box-shadow:0 10px 24px rgba(74,103,65,.30),inset 0 1px 0 rgba(255,255,255,.3)}
+.comprar{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;background:linear-gradient(180deg,#4a6741,#3d5736);color:#fff;padding:16px 24px;border-radius:999px;font-size:18px;font-weight:700;text-decoration:none;margin-top:16px;min-height:60px;box-shadow:0 10px 24px rgba(74,103,65,.30),inset 0 1px 0 rgba(255,255,255,.3)}
 /* Seções da aluna */
 .secao-titulo{font-size:30px;line-height:1.15;letter-spacing:-.015em;margin:8px 0 8px}
 .secao-sub{color:var(--ink60);margin-bottom:24px;font-size:18px}
@@ -98,13 +109,15 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 .dado{padding:16px 0;border-top:1px solid var(--line);font-weight:600}
 .dado small{display:block;color:var(--ink60);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px}
 .material-card{gap:16px}
-.material-icone{width:56px;height:56px;flex:none;border-radius:18px;background:var(--accentSoft);display:flex;align-items:center;justify-content:center;font-size:27px}
+.material-icone{width:60px;height:60px;flex:none;border-radius:20px;background:linear-gradient(150deg,#fdf0dd,#f6e0c2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:30px;position:relative}
+.material-icone .mini-cadeado{position:absolute;right:-6px;bottom:-6px;width:24px;height:24px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;border:2px solid var(--surface)}
+.modulo-icone{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.22);font-size:24px;margin-bottom:10px;position:relative;z-index:1}
 /* Admin */
 .abas{display:flex;gap:8px;margin-bottom:24px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .abas::-webkit-scrollbar{display:none}
 .aba{padding:12px 22px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-size:16px;font-weight:700;color:var(--ink80);min-height:52px;white-space:nowrap}
 .aba.ativa{background:var(--ink);color:#fff;border-color:var(--ink)}
-.cartao h3{font-size:21px;letter-spacing:-.01em;margin-bottom:16px}
+.cartao h2{font-size:23px;letter-spacing:-.01em;margin-bottom:16px}
 .linha{display:flex;gap:16px;flex-wrap:wrap}
 .linha>*{flex:1;min-width:170px}
 .acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
@@ -112,7 +125,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 .stat{background:var(--surface2);border:1px solid var(--line);border-radius:20px;padding:20px}
 .stat b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.02em;color:var(--accent2)}
 .stat span{color:var(--ink60);font-size:14px;font-weight:700}
-table{width:100%;border-collapse:collapse;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums}
+.stat b{font-variant-numeric:tabular-nums}
 th{text-align:left;padding:12px 10px;color:var(--ink60);font-size:13px;text-transform:uppercase;letter-spacing:.06em;border-bottom:2px solid var(--line)}
 td{text-align:left;padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
 tr:last-child td{border-bottom:none}
@@ -127,7 +141,7 @@ body{font-size:17px}
 table{font-size:15px}
 .aula{gap:12px}.aula .btn2{padding:10px 16px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}button:active,.card-modulo:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -145,28 +159,29 @@ async function api(path,opts={}){
 function videoHtml(url){
   if(!url) return '';
   const yt=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{6,})/);
-  if(yt) return `<div class="player"><iframe src="https://www.youtube.com/embed/${yt[1]}" allowfullscreen></iframe></div>`;
+  if(yt) return `<div class="player"><iframe title="Vídeo da aula" loading="lazy" src="https://www.youtube.com/embed/${yt[1]}" allowfullscreen></iframe></div>`;
   const vm=url.match(/vimeo\.com\/(\d+)/);
-  if(vm) return `<div class="player"><iframe src="https://player.vimeo.com/video/${vm[1]}" allowfullscreen></iframe></div>`;
+  if(vm) return `<div class="player"><iframe title="Vídeo da aula" loading="lazy" src="https://player.vimeo.com/video/${vm[1]}" allowfullscreen></iframe></div>`;
   return `<div class="player"><video controls playsinline preload="metadata" src="${esc(url)}"></video></div>`;
 }
 function telaLogin(msg){
   app.innerHTML=`<div class="login-wrap"><div class="login-card">
-    <img src="/kit.png" alt="Desafio Pilates Cristão">
+    <img src="/kit.png" alt="Desafio Pilates Cristão" width="920" height="575" fetchpriority="high">
     <div class="login-body">
       <span class="selo">Suas manhãs com Deus</span>
       <h1>Que bom te ver por aqui</h1>
       <p>Entra com seu e-mail e sua senha para ver suas aulas.</p>
-      ${msg?`<div class="erro">${esc(msg)}</div>`:''}
+      ${msg?`<div class="erro" role="alert">${esc(msg)}</div>`:''}
       <form id="formLogin">
-        <div class="campo"><label>Seu e-mail</label><input type="email" id="email" required autocomplete="email" placeholder="voce@exemplo.com"></div>
-        <div class="campo"><label>Sua senha</label><input type="password" id="senha" required autocomplete="current-password"></div>
-        <button class="btn" type="submit">Entrar nas minhas aulas</button>
+        <div class="campo"><label for="email">Seu e-mail</label><input type="email" id="email" name="email" required autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="voce@exemplo.com…"></div>
+        <div class="campo"><label for="senha">Sua senha</label><input type="password" id="senha" name="password" required autocomplete="current-password"></div>
+        <button class="btn" type="submit" id="btnEntrar">Entrar nas minhas aulas</button>
       </form>
       <p style="margin-top:18px;font-size:16px">Esqueceu a senha? Chama a gente no WhatsApp que a gente resolve juntas.</p>
     </div></div></div>`;
   document.getElementById('formLogin').onsubmit=async e=>{
     e.preventDefault();
+    const btn=document.getElementById('btnEntrar'); btn.disabled=true; btn.textContent='Entrando…';
     try{
       const d=await api('/api/login',{method:'POST',body:JSON.stringify({email:email.value,password:senha.value})});
       me=d.user; await carregar();
@@ -179,37 +194,79 @@ async function carregar(){
   render();
 }
 function topo(){
-  return `<div class="topo"><div class="marca"><span class="dot">✿</span>Desafio Pilates Cristão</div><div class="espaco"></div>
+  return `<a class="pular" href="#conteudo">Pular para o conteúdo</a><header class="topo"><div class="marca"><span class="dot" aria-hidden="true">✿</span>Desafio Pilates Cristão</div><div class="espaco"></div>
   <div class="quem">${esc(me.name)}${me.role==='admin'?' (admin)':''}</div>
-  ${me.role==='admin'?`<button class="btn2" onclick="abaAdmin=abaAdmin==='aluna'?'modulos':'aluna';render()">${abaAdmin==='aluna'?'Ver admin':'Ver como aluna'}</button>`:''}
-  <button class="btn3" onclick="sair()">Sair</button></div>`;
+  ${me.role==='admin'?`<button type="button" class="btn2" onclick="abaAdmin=abaAdmin==='aluna'?'modulos':'aluna';render()">${abaAdmin==='aluna'?'Ver admin':'Ver como aluna'}</button>`:''}
+  <button type="button" class="btn3" onclick="sair()">Sair</button></header>`;
 }
 async function sair(){ await api('/api/logout',{method:'POST'}); me=null; telaLogin(); }
 
-const CORES=['linear-gradient(140deg,#b4552d,#d07a45)','linear-gradient(140deg,#4a6741,#73915f)','linear-gradient(140deg,#8f5a2b,#c08a45)','linear-gradient(140deg,#7a4a5e,#a86a7d)','linear-gradient(140deg,#5d6b8a,#8795b5)','linear-gradient(140deg,#96613a,#c49a63)','linear-gradient(140deg,#516b57,#7d9b78)'];
+const CORES=['linear-gradient(140deg,#9c4423,#b4552d)','linear-gradient(140deg,#3d5736,#4a6741)','linear-gradient(140deg,#7c4c22,#8f5a2b)','linear-gradient(140deg,#633c4c,#7a4a5e)','linear-gradient(140deg,#46536e,#5d6b8a)','linear-gradient(140deg,#7d4f2d,#96613a)','linear-gradient(140deg,#425a48,#516b57)'];
+function iconeMaterial(titulo){
+  const t=(titulo||'').toLowerCase();
+  if(t.includes('destrava 21')||t.includes('desafio completo')) return '🌅';
+  if(t.includes('biblioteca')||t.includes('movimentos')) return '🤸‍♀️';
+  if(t.includes('mapa')) return '🗺️';
+  if(t.includes('manhãs com deus')||t.includes('manhas com deus')) return '☀️';
+  if(t.includes('aperta o play')) return '▶️';
+  if(t.includes('sos')) return '🛟';
+  if(t.includes('coluna')) return '🌿';
+  if(t.includes('pernas')) return '🦵';
+  if(t.includes('barriga')) return '🍃';
+  if(t.includes('365')||t.includes('devocional')||t.includes('mulheres da bíblia')||t.includes('mulheres da biblia')) return '📖';
+  if(t.includes('oraç')||t.includes('orac')||t.includes('família')||t.includes('familia')) return '🏡';
+  return '📄';
+}
+function iconeModulo(titulo){
+  const t=(titulo||'').toLowerCase();
+  if(t.includes('fundamento')||t.includes('progress')) return '🌱';
+  if(t.includes('21 dias')||t.includes('desafio')) return '🌅';
+  if(t.includes('mobilidade')||t.includes('equil')) return '🌀';
+  if(t.includes('abd')||t.includes('cintura')||t.includes('barriga')) return '🎯';
+  if(t.includes('perna')||t.includes('glúteo')||t.includes('gluteo')) return '🦵';
+  if(t.includes('fortalec')||t.includes('corpo todo')) return '💪';
+  if(t.includes('emagrec')) return '✨';
+  if(t.includes('coluna')||t.includes('costas')) return '🌿';
+  if(t.includes('joelho')) return '🛟';
+  if(t.includes('parede')) return '🧱';
+  if(t.includes('manhã')||t.includes('manha')) return '☀️';
+  return '🌸';
+}
 function modulosCurso(){ return content.modules.filter(m=>m.kind!=='material'); }
 function nivelTexto(n){ return n===1?'Liberado para você':n===2?'Complemento 1':'Complemento 2'; }
 function botaoComprar(nivel){
-  return (content.bumps||[]).filter(b=>b.level===nivel&&!b.owned).map(b=>`<a class="comprar" href="${esc(b.checkoutUrl)}" target="_blank" rel="noopener">Quero liberar: ${esc(b.name)} por ${esc(b.price)}</a>`).join('');
+  return (content.bumps||[]).filter(b=>b.level===nivel&&!b.owned).map(b=>`<a class="comprar" href="${esc(b.checkoutUrl)}" target="_blank" rel="noopener" aria-label="Quero liberar ${esc(b.name)} por ${esc(b.price)}, abre em nova guia">Quero liberar: ${esc(b.name)} por ${esc(b.price)}</a>`).join('');
 }
 function irPara(nova,moduloId){
   secao=nova;
   if(moduloId) modulosAbertos[moduloId]=true;
-  render(); window.scrollTo({top:0,behavior:'smooth'});
+  render();
+  const suave=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({top:0,behavior:suave?'smooth':'auto'});
+  const titulo=document.querySelector('.secao-titulo,.hero h1');
+  if(titulo){ titulo.setAttribute('tabindex','-1'); titulo.focus({preventScroll:true}); }
+}
+function alternarModulo(id){
+  modulosAbertos[id]=!modulosAbertos[id]; render();
+  const b=document.querySelector(`[data-modulo="${id}"]`); if(b) b.focus({preventScroll:true});
+}
+function alternarAula(id){
+  aulaAberta=aulaAberta===id?null:id; render();
+  const b=document.querySelector(`[data-aula="${id}"]`); if(b) b.focus({preventScroll:true});
 }
 function navInferior(){
   const ico={
-    inicio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>',
-    curso:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/></svg>',
-    materiais:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
-    perfil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
+    inicio:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>',
+    curso:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/></svg>',
+    materiais:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
+    perfil:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
   const itens=[['inicio','Início'],['curso','Curso'],['materiais','Materiais'],['perfil','Perfil']];
-  return `<nav class="nav-inferior" aria-label="Navegação principal">${itens.map(([id,nome])=>`<button class="${secao===id?'ativa':''}" onclick="irPara('${id}')" aria-current="${secao===id?'page':'false'}">${ico[id]}${nome}</button>`).join('')}</nav>`;
+  return `<nav class="nav-inferior" aria-label="Navegação principal">${itens.map(([id,nome])=>`<button type="button" class="${secao===id?'ativa':''}" onclick="irPara('${id}')"${secao===id?' aria-current="page"':''}>${ico[id]}${nome}</button>`).join('')}</nav>`;
 }
 function cardModulo(m,i){
   const feitas=m.lessons.filter(l=>l.done).length;
-  return `<button class="card-modulo" onclick="irPara('curso','${m.id}')">
-    <span class="card-capa" style="background:${CORES[i%CORES.length]}"><span class="num">Módulo ${i+1}${m.locked?' · 🔒':''}</span><h3>${esc(m.title)}</h3></span>
+  return `<button type="button" class="card-modulo" onclick="irPara('curso','${m.id}')">
+    <span class="card-capa" style="background:${CORES[i%CORES.length]}"><span class="modulo-icone" aria-hidden="true">${iconeModulo(m.title)}</span><span class="num">Módulo ${i+1}${m.locked?' · Ainda não liberado':''}</span><h3>${esc(m.title)}</h3></span>
     <span class="card-corpo"><p>${esc(m.description||'Aulas para fazer em pé, encostada na parede, no seu ritmo.')}</p>
     <span class="meta"><span class="pilula">${m.lessons.length} aulas</span><span class="pilula ${m.locked?'':'verde'}">${m.locked?'Ainda não liberado':feitas+' de '+m.lessons.length+' feitas'}</span><span class="abrir">Abrir ›</span></span></span>
   </button>`;
@@ -221,26 +278,26 @@ function telaInicio(){
   for(const m of mods){ if(m.locked) continue; const l=m.lessons.find(x=>!x.done&&!x.locked); if(l){proxima=l;moduloProxima=m;break;} }
   return `<div class="hero"><h1>Bom dia, ${esc(me.name.split(' ')[0])}</h1>
     <p>Um dia de cada vez, com Deus na frente. Você já fez ${content.doneLessons} de ${content.totalLessons} aulas.</p>
-    <div class="progresso"><div style="width:${pct}%"></div></div><div class="pct">${pct}% do seu curso feito. Continue, um dia de cada vez.</div></div>
+    <div class="progresso" role="progressbar" aria-label="Progresso do curso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div style="width:${pct}%"></div></div><div class="pct">${pct}% do seu curso feito. Continue, um dia de cada vez.</div></div>
     ${proxima?`<section class="continuar"><span class="pilula verde">Continue de onde parou</span>
       <h2>${esc(proxima.title)}</h2><p class="desc">${esc(moduloProxima.title)}</p>
-      <button class="btn" onclick="aulaAberta='${proxima.id}';irPara('curso','${moduloProxima.id}')">Assistir agora</button></section>`
-      :`<section class="continuar"><h2>Você concluiu suas aulas liberadas</h2><p class="desc">Pode rever quando quiser, no seu ritmo.</p><button class="btn" onclick="irPara('curso')">Ver o curso</button></section>`}
+      <button type="button" class="btn" onclick="aulaAberta='${proxima.id}';irPara('curso','${moduloProxima.id}')">▶️ Assistir agora</button></section>`
+      :`<section class="continuar"><h2>Você concluiu suas aulas liberadas</h2><p class="desc">Pode rever quando quiser, no seu ritmo.</p><button type="button" class="btn" onclick="irPara('curso')">Ver o curso</button></section>`}
     <h2 class="secao-titulo">Seu curso</h2><p class="secao-sub">Toque em um módulo para abrir e ver as aulas.</p>
-    <div class="grade">${mods.map(cardModulo).join('')}</div>
+    <div class="grade">${mods.length?mods.map(cardModulo).join(''):'<p class="vazio">Suas aulas chegam em breve.</p>'}</div>
     <section class="continuar" style="margin-top:24px"><h2>Seus materiais</h2>
       <p class="desc">Guias para baixar e guardar no celular, separados por complemento.</p>
-      <button class="btn2" onclick="irPara('materiais')">Ver materiais</button></section>`;
+      <button type="button" class="btn2" onclick="irPara('materiais')">📚 Ver materiais</button></section>`;
 }
 function telaCurso(){
   const mods=modulosCurso();
-  return `<h1 class="secao-titulo">Curso</h1><p class="secao-sub">Abra um módulo de cada vez e escolha sua aula de hoje.</p>
+  return `<h1 class="secao-titulo">Curso</h1><p class="secao-sub">Abra um módulo de cada vez e escolha sua aula de hoje.</p>${mods.length?'':'<p class="vazio">Suas aulas chegam em breve.</p>'}
   ${mods.map((m,i)=>{
     const aberto=!!modulosAbertos[m.id];
     const feitas=m.lessons.filter(l=>l.done).length;
     return `<section class="acordeao">
-      <button class="acordeao-cabeca" onclick="modulosAbertos['${m.id}']=!modulosAbertos['${m.id}'];render()" aria-expanded="${aberto}">
-        <span class="card-capa" style="background:${CORES[i%CORES.length]}"><span class="num">Módulo ${i+1}${m.locked?' · 🔒 Ainda não liberado':''}<span class="seta">${aberto?'⌃':'⌄'}</span></span><h3>${esc(m.title)}</h3></span>
+      <button type="button" class="acordeao-cabeca" data-modulo="${m.id}" onclick="alternarModulo('${m.id}')" aria-expanded="${aberto}">
+        <span class="card-capa" style="background:${CORES[i%CORES.length]}"><span class="modulo-icone" aria-hidden="true">${iconeModulo(m.title)}</span><span class="num">Módulo ${i+1}${m.locked?' · Ainda não liberado':''}<span class="seta" aria-hidden="true">${aberto?'⌃':'⌄'}</span></span><h3>${esc(m.title)}</h3></span>
       </button>
       ${aberto?`<div class="acordeao-corpo">
         <p class="desc" style="padding-top:14px">${esc(m.description||'')}</p>
@@ -248,11 +305,11 @@ function telaCurso(){
         ${m.locked?`<p class="desc" style="margin-top:14px">Este módulo faz parte de um complemento que você ainda não tem. Você pode liberar quando quiser.</p>${botaoComprar(m.level)}`:''}
         ${m.lessons.length?m.lessons.map((l,j)=>`<div>
           <div class="aula ${l.done?'feita':''}">
-            ${l.locked?'<span class="cadeado" aria-label="Aula travada">🔒</span>':`<button class="check" title="Marcar como feita" onclick="marcar('${l.id}',${!l.done})">${l.done?'✓':''}</button>`}
-            <div class="titulo"><small style="color:var(--suave);font-weight:bold">Aula ${j+1}</small><br>${esc(l.title)}</div>
-            ${l.locked?'':`<button class="btn2" onclick="aulaAberta=aulaAberta==='${l.id}'?null:'${l.id}';render()">${aulaAberta===l.id?'Fechar':'Assistir'}</button>`}
+            ${l.locked?'<span class="cadeado"><span aria-hidden="true">🔒</span><span class="sr-only">Aula travada</span></span>':`<button type="button" class="check" aria-pressed="${l.done}" aria-label="${l.done?'Desmarcar':'Marcar'} a aula ${esc(l.title)} como feita" onclick="marcar('${l.id}',${!l.done})"><span aria-hidden="true">${l.done?'✓':''}</span></button>`}
+            <div class="titulo"><small>Aula ${j+1}</small><br>${esc(l.title)}</div>
+            ${l.locked?'':`<button type="button" class="btn2" data-aula="${l.id}" aria-expanded="${aulaAberta===l.id}" onclick="alternarAula('${l.id}')">${aulaAberta===l.id?'Fechar':'▶️ Assistir'}</button>`}
           </div>
-          ${aulaAberta===l.id&&!l.locked?`<div style="padding:4px 6px 16px">${l.description?`<p>${esc(l.description)}</p>`:''}${videoHtml(l.videoUrl)}${l.fileUrl?`<a class="material" href="${esc(l.fileUrl)}" target="_blank" rel="noopener">Abrir material da aula</a>`:''}</div>`:''}
+          ${aulaAberta===l.id&&!l.locked?`<div style="padding:4px 6px 16px">${l.description?`<p>${esc(l.description)}</p>`:''}${videoHtml(l.videoUrl)}${l.fileUrl?`<a class="material" href="${esc(l.fileUrl)}" target="_blank" rel="noopener" aria-label="Abrir material da aula ${esc(l.title)}, em nova guia">📄 Abrir material da aula</a>`:''}</div>`:''}
         </div>`).join(''):'<p class="vazio">As aulas deste módulo chegam em breve.</p>'}
       </div>`:''}
     </section>`;
@@ -261,15 +318,15 @@ function telaCurso(){
 
 function telaMateriais(){
   const grupos=[1,2,3].map(nivel=>({nivel,itens:(content.materials||[]).filter(m=>m.level===nivel)})).filter(g=>g.itens.length);
-  return `<h1 class="secao-titulo">Materiais</h1><p class="secao-sub">Baixe e guarde no celular para ler com calma.</p>
+  return `<h1 class="secao-titulo">Materiais</h1><p class="secao-sub">Baixe e guarde no celular para ler com calma.</p>${grupos.length?'':'<p class="vazio">Seus materiais chegam em breve.</p>'}
   ${grupos.map(g=>`<section class="modulo">
     <span class="nivel">${g.nivel===1?'Liberado para você':g.nivel===2?'Complemento 1':'Complemento 2'}</span>
     <h2>${g.nivel===1?'Materiais do desafio':g.nivel===2?'Aperta o Play + SOS Joelho e Coluna':'Coluna, pernas, barriga e devocional'}</h2>
     ${g.itens.some(m=>m.locked)?`<p class="desc">Estes materiais fazem parte de um complemento que você ainda não tem.</p>${botaoComprar(g.nivel)}`:''}
     ${g.itens.map(mat=>`<div class="aula material-card">
-      <span class="material-icone">${mat.locked?'🔒':'📄'}</span>
+      <span class="material-icone"><span aria-hidden="true">${iconeMaterial(mat.title)}</span>${mat.locked?'<span class="mini-cadeado" aria-hidden="true">🔒</span><span class="sr-only">Material travado</span>':''}</span>
       <div class="titulo">${esc(mat.title)}</div>
-      ${mat.locked?'':`<a class="btn2" style="text-decoration:none" href="${esc(mat.url)}" target="_blank" rel="noopener">Abrir</a>`}
+      ${mat.locked?'':`<a class="btn2" style="text-decoration:none" href="${esc(mat.url)}" target="_blank" rel="noopener" aria-label="Abrir ${esc(mat.title)}, em nova guia">Abrir</a>`}
     </div>`).join('')}
   </section>`).join('')}`;
 }
@@ -282,112 +339,115 @@ function telaPerfil(){
     <div class="dado"><small>Aulas feitas</small>${content.doneLessons} de ${content.totalLessons}</div>
   </section>
   <section class="modulo"><h2>Trocar minha senha</h2><p class="desc">Escolha uma senha fácil de lembrar e guarde com carinho.</p>
-    <div id="senhaMsg"></div>
-    <div class="campo"><label>Senha atual</label><input type="password" id="senhaAtual" autocomplete="current-password"></div>
-    <div class="campo"><label>Nova senha</label><input type="password" id="senhaNova" autocomplete="new-password"></div>
-    <div class="campo"><label>Repita a nova senha</label><input type="password" id="senhaNova2" autocomplete="new-password"></div>
-    <button class="btn" onclick="trocarSenha()">Trocar senha</button></section>
+    <div id="senhaMsg" aria-live="polite"></div><form id="formSenha">
+    <div class="campo"><label for="senhaAtual">Senha atual</label><input type="password" id="senhaAtual" name="current-password" autocomplete="current-password" required></div>
+    <div class="campo"><label for="senhaNova">Nova senha</label><input type="password" id="senhaNova" name="new-password" autocomplete="new-password" required></div>
+    <div class="campo"><label for="senhaNova2">Repita a nova senha</label><input type="password" id="senhaNova2" name="new-password-confirm" autocomplete="new-password" required></div>
+    <button class="btn" type="submit" id="btnSenha">Trocar senha</button></form></section>
   <section class="modulo"><h2>Sair da conta</h2><p class="desc">Você pode entrar de novo quando quiser com seu e-mail e sua senha.</p>
-    <button class="btn2" onclick="sair()">Sair</button></section>`;
+    <button type="button" class="btn2" onclick="sair()">Sair</button></section>`;
 }
 function render(){
   if(me.role==='admin'&&abaAdmin!=='aluna') return renderAdmin();
   const tela=secao==='curso'?telaCurso():secao==='materiais'?telaMateriais():secao==='perfil'?telaPerfil():telaInicio();
-  app.innerHTML=topo()+`<div class="conteudo">${tela}</div>`+navInferior();
+  app.innerHTML=topo()+`<main class="conteudo" id="conteudo" tabindex="-1">${tela}</main>`+navInferior();
+  const fs=document.getElementById('formSenha');
+  if(fs) fs.onsubmit=e=>{e.preventDefault();trocarSenha();};
 }
 async function marcar(lessonId,done){ await api('/api/progress',{method:'POST',body:JSON.stringify({lessonId,done})}); await carregar(); }
 async function trocarSenha(){
-  if(senhaNova.value!==senhaNova2.value){ senhaMsg.innerHTML='<div class="erro">As duas novas senhas não estão iguais. Confere e tenta de novo.</div>'; return; }
+  if(senhaNova.value!==senhaNova2.value){ senhaMsg.innerHTML='<div class="erro" role="alert">As duas novas senhas não estão iguais. Confere e tenta de novo.</div>'; senhaNova2.focus(); return; }
+  const btn=document.getElementById('btnSenha'); if(btn){btn.disabled=true;btn.textContent='Trocando…';}
   try{ await api('/api/change-password',{method:'POST',body:JSON.stringify({current:senhaAtual.value,next:senhaNova.value})});
-    senhaMsg.innerHTML='<div class="ok">Senha trocada. Da próxima vez entra com a nova.</div>';
-  }catch(e){ senhaMsg.innerHTML=`<div class="erro">${esc(e.message)}</div>`; }
+    senhaMsg.innerHTML='<div class="ok" role="status">Senha trocada. Da próxima vez entra com a nova.</div>';
+  }catch(e){ senhaMsg.innerHTML=`<div class="erro" role="alert">${esc(e.message)}</div>`; }finally{ const b=document.getElementById('btnSenha'); if(b){b.disabled=false;b.textContent='Trocar senha';} }
 }
 /* ---------- Admin ---------- */
 let alunos=[], compras=null;
 async function renderAdmin(){
   if(abaAdmin==='alunas'){ const d=await api('/api/admin/students'); alunos=d.students; }
   if(abaAdmin==='bumps'){ compras=await api('/api/admin/bumps'); }
-  app.innerHTML=topo()+`<div class="conteudo">
+  app.innerHTML=topo()+`<main class="conteudo" id="conteudo" tabindex="-1">
     <div class="hero"><h1>Área de administração</h1><p>Módulos, aulas, alunas e compras, tudo organizado em um lugar só.</p></div>
     <div class="abas">
-      <button class="aba ${abaAdmin==='modulos'?'ativa':''}" onclick="abaAdmin='modulos';render()">Módulos e aulas</button>
-      <button class="aba ${abaAdmin==='alunas'?'ativa':''}" onclick="abaAdmin='alunas';render()">Alunas</button>
-      <button class="aba ${abaAdmin==='bumps'?'ativa':''}" onclick="abaAdmin='bumps';render()">Compras e bumps</button>
+      <button type="button" class="aba ${abaAdmin==='modulos'?'ativa':''}" aria-pressed="${abaAdmin==='modulos'}" onclick="abaAdmin='modulos';render()">Módulos e aulas</button>
+      <button type="button" class="aba ${abaAdmin==='alunas'?'ativa':''}" aria-pressed="${abaAdmin==='alunas'}" onclick="abaAdmin='alunas';render()">Alunas</button>
+      <button type="button" class="aba ${abaAdmin==='bumps'?'ativa':''}" aria-pressed="${abaAdmin==='bumps'}" onclick="abaAdmin='bumps';render()">Compras e bumps</button>
     </div>
-    <div id="adminMsg"></div>
+    <div id="adminMsg" aria-live="polite"></div>
     ${abaAdmin==='modulos'?adminModulos():abaAdmin==='bumps'?adminBumps():adminAlunas()}
-  </div>`;
+  </main>`;
 }
-function msgAdmin(t,ok){ document.getElementById('adminMsg').innerHTML=`<div class="${ok?'ok':'erro'}">${esc(t)}</div>`; }
+function msgAdmin(t,ok){ document.getElementById('adminMsg').innerHTML=`<div class="${ok?'ok':'erro'}" role="${ok?'status':'alert'}">${esc(t)}</div>`; }
 function adminModulos(){
-  return `<div class="cartao"><h3>Novo módulo</h3>
-    <div class="campo"><label>Título</label><input id="nmTitulo"></div>
-    <div class="campo"><label>Descrição</label><textarea id="nmDesc" rows="2"></textarea></div>
-    <div class="linha"><div class="campo"><label>Nível de acesso</label><select id="nmNivel">
+  return `<div class="cartao"><h2>Novo módulo</h3>
+    <div class="campo"><label for="nmTitulo">Título</label><input id="nmTitulo"></div>
+    <div class="campo"><label for="nmDesc">Descrição</label><textarea id="nmDesc" rows="2"></textarea></div>
+    <div class="linha"><div class="campo"><label for="nmNivel">Nível de acesso</label><select id="nmNivel">
       <option value="1">1, base R$9,90</option><option value="2">2, completo R$14,90</option><option value="3">3, pacote R$19,90</option></select></div>
-    <div class="campo"><label>Capa, subir imagem</label><input type="file" id="nmCapa" accept="image/*"></div></div>
-    <button class="btn" onclick="criarModulo()">Criar módulo</button></div>
+    <div class="campo"><label for="nmCapa">Capa, subir imagem</label><input type="file" id="nmCapa" accept="image/*"></div></div>
+    <button type="button" class="btn" onclick="criarModulo()">Criar módulo</button></div>
   ${content.modules.map(m=>`<div class="cartao">
     <span class="nivel">Nível ${m.level} · ordem ${m.order}</span>
-    <div class="campo"><label>Título do módulo</label><input id="mt-${m.id}" value="${esc(m.title)}"></div>
-    <div class="campo"><label>Descrição</label><textarea id="md-${m.id}" rows="2">${esc(m.description)}</textarea></div>
+    <div class="campo"><label for="mt-${m.id}">Título do módulo</label><input id="mt-${m.id}" value="${esc(m.title)}"></div>
+    <div class="campo"><label for="md-${m.id}">Descrição</label><textarea id="md-${m.id}" rows="2">${esc(m.description)}</textarea></div>
     <div class="linha">
-      <div class="campo"><label>Nível</label><select id="mn-${m.id}">${[1,2,3].map(n=>`<option value="${n}" ${m.level===n?'selected':''}>${n}</option>`).join('')}</select></div>
-      <div class="campo"><label>Ordem</label><input type="number" id="mo-${m.id}" value="${m.order}"></div>
-      <div class="campo"><label>Trocar capa</label><input type="file" id="mc-${m.id}" accept="image/*"></div>
+      <div class="campo"><label for="mn-${m.id}">Nível</label><select id="mn-${m.id}">${[1,2,3].map(n=>`<option value="${n}" ${m.level===n?'selected':''}>${n}</option>`).join('')}</select></div>
+      <div class="campo"><label for="mo-${m.id}">Ordem</label><input type="number" inputmode="numeric" id="mo-${m.id}" value="${m.order}"></div>
+      <div class="campo"><label for="mc-${m.id}">Trocar capa</label><input type="file" id="mc-${m.id}" accept="image/*"></div>
     </div>
-    <div class="acoes"><button class="btn2" onclick="salvarModulo('${m.id}')">Salvar módulo</button>
-    <button class="btn3" onclick="if(confirm('Apagar este módulo e as aulas dele?')) apagarModulo('${m.id}')">Apagar módulo</button></div>
+    <div class="acoes"><button type="button" class="btn2" onclick="salvarModulo('${m.id}')">Salvar módulo</button>
+    <button type="button" class="btn3" onclick="if(confirm('Apagar este módulo e as aulas dele?')) apagarModulo('${m.id}')">Apagar módulo</button></div>
     <h3 style="margin-top:24px">Aulas</h3>
     ${m.lessons.map(l=>`<div style="border-top:1px solid var(--areia);padding:16px 0">
-      <div class="campo"><label>Título da aula</label><input id="lt-${l.id}" value="${esc(l.title)}"></div>
-      <div class="campo"><label>Descrição</label><textarea id="ld-${l.id}" rows="2">${esc(l.description)}</textarea></div>
-      <div class="campo"><label>Vídeo, link do YouTube, Vimeo ou arquivo enviado</label><input id="lv-${l.id}" value="${esc(l.videoRaw)}"></div>
+      <div class="campo"><label for="lt-${l.id}">Título da aula</label><input id="lt-${l.id}" value="${esc(l.title)}"></div>
+      <div class="campo"><label for="ld-${l.id}">Descrição</label><textarea id="ld-${l.id}" rows="2">${esc(l.description)}</textarea></div>
+      <div class="campo"><label for="lv-${l.id}">Vídeo, link do YouTube, Vimeo ou arquivo enviado</label><input id="lv-${l.id}" value="${esc(l.videoRaw)}"></div>
       <div class="linha">
-        <div class="campo"><label>Subir vídeo</label><input type="file" id="luv-${l.id}" accept="video/*"></div>
-        <div class="campo"><label>Subir PDF ou material</label><input type="file" id="luf-${l.id}"></div>
-        <div class="campo"><label>Ordem</label><input type="number" id="lo-${l.id}" value="${l.order}"></div>
+        <div class="campo"><label for="luv-${l.id}">Subir vídeo</label><input type="file" id="luv-${l.id}" accept="video/*"></div>
+        <div class="campo"><label for="luf-${l.id}">Subir PDF ou material</label><input type="file" id="luf-${l.id}"></div>
+        <div class="campo"><label for="lo-${l.id}">Ordem</label><input type="number" inputmode="numeric" id="lo-${l.id}" value="${l.order}"></div>
       </div>
       ${l.fileUrl?`<p>Material atual: <a href="${esc(l.fileUrl)}" target="_blank">${esc(l.fileName||'arquivo')}</a></p>`:''}
-      <div class="acoes"><button class="btn2" onclick="salvarAula('${l.id}','${m.id}')">Salvar aula</button>
-      <button class="btn3" onclick="if(confirm('Apagar esta aula?')) apagarAula('${l.id}')">Apagar aula</button></div>
+      <div class="acoes"><button type="button" class="btn2" onclick="salvarAula('${l.id}','${m.id}')">Salvar aula</button>
+      <button type="button" class="btn3" onclick="if(confirm('Apagar esta aula?')) apagarAula('${l.id}')">Apagar aula</button></div>
     </div>`).join('')||'<p class="vazio">Nenhuma aula ainda.</p>'}
     <div style="border-top:2px dashed var(--areia);padding-top:18px;margin-top:10px">
       <h3>Nova aula neste módulo</h3>
-      <div class="campo"><label>Título</label><input id="nt-${m.id}"></div>
-      <div class="campo"><label>Descrição</label><textarea id="nd-${m.id}" rows="2"></textarea></div>
-      <div class="campo"><label>Link do vídeo</label><input id="nv-${m.id}" placeholder="YouTube, Vimeo ou deixe vazio e suba o arquivo"></div>
+      <div class="campo"><label for="nt-${m.id}">Título</label><input id="nt-${m.id}"></div>
+      <div class="campo"><label for="nd-${m.id}">Descrição</label><textarea id="nd-${m.id}" rows="2"></textarea></div>
+      <div class="campo"><label for="nv-${m.id}">Link do vídeo</label><input id="nv-${m.id}" placeholder="YouTube, Vimeo ou deixe vazio e suba o arquivo…"></div>
       <div class="linha">
-        <div class="campo"><label>Subir vídeo</label><input type="file" id="nuv-${m.id}" accept="video/*"></div>
-        <div class="campo"><label>Subir PDF ou material</label><input type="file" id="nuf-${m.id}"></div>
+        <div class="campo"><label for="nuv-${m.id}">Subir vídeo</label><input type="file" id="nuv-${m.id}" accept="video/*"></div>
+        <div class="campo"><label for="nuf-${m.id}">Subir PDF ou material</label><input type="file" id="nuf-${m.id}"></div>
       </div>
-      <button class="btn" onclick="criarAula('${m.id}')">Adicionar aula</button>
+      <button type="button" class="btn" onclick="criarAula('${m.id}')">Adicionar aula</button>
     </div>
   </div>`).join('')}`;
 }
 function adminBumps(){
-  if(!compras) return '<div class="cartao"><p class="vazio">Carregando compras...</p></div>';
-  return `<div class="cartao"><h3>Quem comprou cada produto</h3>
+  if(!compras) return '<div class="cartao"><p class="vazio">Carregando compras…</p></div>';
+  return `<div class="cartao"><h2>Quem comprou cada produto</h3>
     <div class="stats">${compras.summary.map(x=>`<div class="stat"><b>${x.paid}</b><span>${esc(x.product)}</span></div>`).join('')}</div>
-    <div style="overflow-x:auto;margin-top:16px"><table><tr><th>Data</th><th>Nome</th><th>E-mail</th><th>Produto</th><th>Valor</th><th>Situação</th><th>Nível na área</th></tr>
-    ${compras.orders.map(o=>`<tr><td>${esc(new Date(o.occurredAt).toLocaleDateString('pt-BR'))}</td><td>${esc(o.name)}</td><td>${esc(o.email)}</td><td>${esc(o.product)}</td><td>${o.amount!=null?'R$ '+Number(o.amount).toFixed(2).replace('.',','):''}</td><td>${o.status==='paid'?'Pago':o.status==='refunded'?'Reembolsado':'Chargeback'}</td><td>${o.accessLevel??'sem conta'}</td></tr>`).join('')||'<tr><td colspan="7">Nenhuma compra registrada ainda.</td></tr>'}
+    <div style="overflow-x:auto;margin-top:16px"><table><tr><th scope="col">Data</th><th scope="col">Nome</th><th scope="col">E-mail</th><th scope="col">Produto</th><th scope="col">Valor</th><th scope="col">Situação</th><th scope="col">Nível na área</th></tr>
+    ${compras.orders.map(o=>`<tr><td>${esc(new Intl.DateTimeFormat('pt-BR').format(new Date(o.occurredAt)))}</td><td>${esc(o.name)}</td><td>${esc(o.email)}</td><td>${esc(o.product)}</td><td>${o.amount!=null?new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(Number(o.amount)):''}</td><td>${o.status==='paid'?'Pago':o.status==='refunded'?'Reembolsado':'Chargeback'}</td><td>${o.accessLevel??'sem conta'}</td></tr>`).join('')||'<tr><td colspan="7">Nenhuma compra registrada ainda.</td></tr>'}
     </table></div></div>`;
 }
 function adminAlunas(){
-  return `<div class="cartao"><h3>Criar aluna manualmente</h3>
-    <div class="linha"><div class="campo"><label>Nome</label><input id="naNome"></div>
-    <div class="campo"><label>E-mail</label><input id="naEmail" type="email"></div></div>
-    <div class="linha"><div class="campo"><label>WhatsApp</label><input id="naFone"></div>
-    <div class="campo"><label>Nível</label><select id="naNivel"><option value="1">1, base</option><option value="2">2, completo</option><option value="3">3, pacote</option></select></div></div>
-    <button class="btn" onclick="criarAluna()">Criar aluna e gerar senha</button>
+  return `<div class="cartao"><h2>Criar aluna manualmente</h3>
+    <div class="linha"><div class="campo"><label for="naNome">Nome</label><input id="naNome" name="name" autocomplete="off"></div>
+    <div class="campo"><label for="naEmail">E-mail</label><input id="naEmail" type="email" name="email" autocomplete="off" autocapitalize="none" spellcheck="false"></div></div>
+    <div class="linha"><div class="campo"><label for="naFone">WhatsApp</label><input id="naFone" type="tel" name="phone" autocomplete="off" inputmode="tel"></div>
+    <div class="campo"><label for="naNivel">Nível</label><select id="naNivel"><option value="1">1, base</option><option value="2">2, completo</option><option value="3">3, pacote</option></select></div></div>
+    <button type="button" class="btn" onclick="criarAluna()">Criar aluna e gerar senha</button>
     <div id="novaSenha"></div></div>
-  <div class="cartao"><h3>Alunas (${alunos.length})</h3>
-    <div style="overflow-x:auto"><table><tr><th>Nome</th><th>E-mail</th><th>Nível</th><th>Aulas feitas</th><th>Situação</th><th>Ações</th></tr>
+  <div class="cartao"><h2>Alunas (${alunos.length})</h3>
+    <div style="overflow-x:auto"><table><tr><th scope="col">Nome</th><th scope="col">E-mail</th><th scope="col">Nível</th><th scope="col">Aulas feitas</th><th scope="col">Situação</th><th scope="col">Ações</th></tr>
     ${alunos.map(a=>`<tr><td>${esc(a.name)}</td><td>${esc(a.email)}</td>
-      <td><select onchange="mudarAluna('${a.id}',{level:this.value})">${[1,2,3].map(n=>`<option value="${n}" ${a.level===n?'selected':''}>${n}</option>`).join('')}</select></td>
+      <td><select aria-label="Nível de ${esc(a.name)}" onchange="mudarAluna('${a.id}',{level:this.value})">${[1,2,3].map(n=>`<option value="${n}" ${a.level===n?'selected':''}>${n}</option>`).join('')}</select></td>
       <td>${a.doneLessons}</td><td>${a.blocked?'Pausada':'Ativa'}</td>
-      <td><button class="btn3" onclick="mudarAluna('${a.id}',{blocked:${!a.blocked}})">${a.blocked?'Liberar':'Pausar'}</button>
-      <button class="btn3" onclick="resetSenha('${a.id}')">Nova senha</button></td></tr>`).join('')}
+      <td><button type="button" class="btn3" onclick="mudarAluna('${a.id}',{blocked:${!a.blocked}})">${a.blocked?'Liberar':'Pausar'}</button>
+      <button type="button" class="btn3" onclick="resetSenha('${a.id}')">Nova senha</button></td></tr>`).join('')}
     </table></div><div id="resetMsg"></div></div>`;
 }
 async function subirArquivo(input){
@@ -444,13 +504,13 @@ async function criarAluna(){
   try{
     const d=await api('/api/admin/students',{method:'POST',body:JSON.stringify({name:naNome.value,email:naEmail.value,phone:naFone.value,level:naNivel.value})});
     await renderAdmin();
-    document.getElementById('novaSenha').innerHTML=`<div class="ok">Aluna criada. Login: ${esc(d.student.email)} · Senha: <strong>${esc(d.password)}</strong>. Manda para ela no WhatsApp.</div>`;
+    document.getElementById('novaSenha').innerHTML=`<div class="ok" role="status">Aluna criada. Login: ${esc(d.student.email)} · Senha: <strong>${esc(d.password)}</strong>. Manda para ela no WhatsApp.</div>`;
   }catch(e){ msgAdmin(e.message); }
 }
 async function mudarAluna(id,changes){ await api('/api/admin/students/'+id,{method:'PUT',body:JSON.stringify(changes)}); await renderAdmin(); }
 async function resetSenha(id){
   const d=await api('/api/admin/students/'+id,{method:'PUT',body:JSON.stringify({resetPassword:true})});
-  document.getElementById('resetMsg').innerHTML=`<div class="ok">Nova senha de ${esc(d.student.email)}: <strong>${esc(d.password)}</strong></div>`;
+  document.getElementById('resetMsg').innerHTML=`<div class="ok" role="status">Nova senha de ${esc(d.student.email)}: <strong>${esc(d.password)}</strong></div>`;
 }
 (async()=>{
   try{ const d=await api('/api/me'); me=d.user; await carregar(); }
