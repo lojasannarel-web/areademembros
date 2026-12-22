@@ -5,99 +5,129 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Desafio Pilates Cristão, suas manhãs</title>
 <style>
-:root{--terra:#b4552d;--terra2:#8f3f1f;--creme:#fdf6ec;--areia:#f3e4cf;--verde:#4a6741;--texto:#3b2a20;--suave:#7a6555;--branco:#fff;--raio:18px}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Georgia,'Times New Roman',serif;background:var(--creme);color:var(--texto);font-size:19px;line-height:1.55}
+:root{
+--bg:#fbf3e7;--bg2:#f6e8d5;--surface:#fffdf9;--surface2:#fff7ec;
+--ink:#33241a;--ink80:rgba(51,36,26,.8);--ink60:rgba(51,36,26,.62);
+--line:rgba(143,90,43,.16);--accent:#b4552d;--accent2:#8f3f1f;--accentSoft:rgba(180,85,45,.09);
+--green:#4a6741;--greenSoft:#e9f1e4;--gold:#c08a45;--danger:#9c3324;--dangerSoft:#fde9e2;
+--shadow:0 12px 32px rgba(143,90,43,.13);--shadowSm:0 4px 16px rgba(143,90,43,.10);
+--r:24px;--rSm:16px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:radial-gradient(900px 480px at 85% -80px,#f3ddba 0,transparent 60%),linear-gradient(180deg,var(--bg),#f8ecd9);color:var(--ink);font-size:18px;line-height:1.5;min-height:100vh}
 button{font-family:inherit;cursor:pointer}
-input,select,textarea{font-family:inherit;font-size:18px;padding:13px 15px;border:2px solid var(--areia);border-radius:12px;width:100%;background:var(--branco);color:var(--texto)}
-input:focus,select:focus,textarea:focus{outline:3px solid #e8b48c;border-color:var(--terra)}
-.btn{background:var(--terra);color:#fff;border:none;padding:15px 26px;border-radius:999px;font-size:19px;font-weight:bold;width:100%}
-.btn:hover{background:var(--terra2)}
-.btn2{background:var(--branco);color:var(--terra);border:2px solid var(--terra);padding:11px 20px;border-radius:999px;font-size:17px;font-weight:bold}
-.btn3{background:none;border:none;color:var(--suave);font-size:16px;text-decoration:underline;padding:8px}
-.erro{background:#fde8e0;color:#8f2f1f;padding:13px;border-radius:12px;margin-bottom:14px}
-.ok{background:#e6f0e2;color:var(--verde);padding:13px;border-radius:12px;margin-bottom:14px}
+button:active{transform:scale(.985)}
+:focus-visible{outline:3px solid rgba(180,85,45,.45);outline-offset:2px}
+input,select,textarea{font-family:inherit;font-size:18px;padding:16px;border:1.5px solid var(--line);border-radius:var(--rSm);width:100%;background:#fff;color:var(--ink);min-height:56px;transition:border-color .15s,box-shadow .15s}
+textarea{min-height:0}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(180,85,45,.14)}
+.btn{background:linear-gradient(180deg,#c05f36,var(--accent));color:#fff;border:none;padding:16px 24px;border-radius:999px;font-size:19px;font-weight:700;width:100%;min-height:60px;box-shadow:0 10px 24px rgba(180,85,45,.32),inset 0 1px 0 rgba(255,255,255,.35);transition:filter .15s}
+.btn:hover{filter:brightness(1.05)}
+.btn2{background:var(--accentSoft);color:var(--accent2);border:1.5px solid rgba(180,85,45,.28);padding:12px 20px;border-radius:999px;font-size:17px;font-weight:700;min-height:52px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn3{background:none;border:none;color:var(--ink60);font-size:16px;font-weight:600;padding:10px 12px;border-radius:12px;min-height:48px}
+.erro{background:var(--dangerSoft);color:var(--danger);padding:16px;border-radius:var(--rSm);margin-bottom:16px;font-weight:600}
+.ok{background:var(--greenSoft);color:var(--green);padding:16px;border-radius:var(--rSm);margin-bottom:16px;font-weight:600}
 /* Login */
-.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(160deg,#fdf6ec,#f3e4cf)}
-.login-card{background:var(--branco);border-radius:24px;max-width:460px;width:100%;overflow:hidden;box-shadow:0 18px 50px rgba(120,70,30,.18)}
-.login-card img{width:100%;display:block}
-.login-body{padding:30px 30px 34px}
-.login-body h1{font-size:29px;line-height:1.25;margin-bottom:8px}
-.login-body p{color:var(--suave);margin-bottom:22px}
+.login-wrap{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 16px;background:radial-gradient(700px 420px at 50% -60px,#f0d3a8 0,transparent 65%),linear-gradient(165deg,#fdf6ec,#f3e2c8)}
+.login-card{background:var(--surface);border:1px solid var(--line);border-radius:32px;max-width:460px;width:100%;overflow:hidden;box-shadow:0 24px 64px rgba(143,90,43,.22)}
+.login-card img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover}
+.login-body{padding:32px 28px 36px}
+.login-body .selo{display:inline-block;background:var(--accentSoft);color:var(--accent2);font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin-bottom:16px}
+.login-body h1{font-size:30px;line-height:1.2;letter-spacing:-.01em;margin-bottom:8px}
+.login-body p{color:var(--ink60);margin-bottom:24px}
 .campo{margin-bottom:16px}
-.campo label{display:block;font-weight:bold;margin-bottom:6px;font-size:17px}
+.campo label{display:block;font-weight:700;margin-bottom:8px;font-size:16px;color:var(--ink80)}
 /* App */
-.topo{background:var(--branco);border-bottom:2px solid var(--areia);padding:16px 20px;display:flex;align-items:center;gap:14px;position:sticky;top:0;z-index:5}
-.topo .marca{font-size:21px;font-weight:bold;color:var(--terra2)}
+.topo{background:rgba(255,253,249,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:12px 20px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:30}
+.topo .marca{font-size:19px;font-weight:800;color:var(--accent2);letter-spacing:-.01em;display:flex;align-items:center;gap:10px}
+.topo .marca .dot{width:34px;height:34px;border-radius:12px;background:linear-gradient(140deg,var(--accent),#d07a45);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:var(--shadowSm)}
 .topo .espaco{flex:1}
-.topo .quem{color:var(--suave);font-size:16px}
-.conteudo{max-width:880px;margin:0 auto;padding:26px 18px 70px}
-.hero{background:linear-gradient(140deg,var(--terra),#d07a45);color:#fff;border-radius:24px;padding:30px;margin-bottom:28px}
-.hero h1{font-size:31px;line-height:1.25;margin-bottom:8px}
-.hero p{font-size:19px;opacity:.95}
-.progresso{background:rgba(255,255,255,.28);border-radius:999px;height:16px;margin-top:18px;overflow:hidden}
-.progresso div{background:#fff;height:100%;border-radius:999px;transition:width .4s}
-.modulo{background:var(--branco);border-radius:var(--raio);padding:24px;margin-bottom:22px;box-shadow:0 6px 22px rgba(120,70,30,.08)}
-.modulo img.capa{width:100%;border-radius:14px;margin-bottom:16px}
-.modulo h2{font-size:25px;margin-bottom:6px}
-.modulo .desc{color:var(--suave);margin-bottom:16px}
-.nivel{display:inline-block;background:var(--areia);color:var(--terra2);font-size:14px;font-weight:bold;padding:4px 12px;border-radius:999px;margin-bottom:10px}
-.aula{display:flex;align-items:center;gap:14px;padding:15px 6px;border-top:1px solid var(--areia)}
-.aula .check{width:34px;height:34px;flex:none;border-radius:50%;border:3px solid var(--areia);background:#fff;font-size:18px;color:#fff}
-.aula.feita .check{background:var(--verde);border-color:var(--verde)}
-.aula .titulo{flex:1;font-size:19px}
-.aula.feita .titulo{color:var(--suave)}
-.player{background:#000;border-radius:16px;overflow:hidden;margin:14px 0}
+.topo .quem{color:var(--ink60);font-size:15px;font-weight:600}
+.conteudo{max-width:880px;margin:0 auto;padding:24px 16px 132px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(140deg,#a44a26,#c96a3c 58%,#d98a4e);color:#fff;border-radius:32px;padding:32px 28px;margin-bottom:24px;box-shadow:0 18px 44px rgba(164,74,38,.34)}
+.hero:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:rgba(255,255,255,.14);right:-90px;top:-120px}
+.hero h1{font-size:32px;line-height:1.18;letter-spacing:-.015em;margin-bottom:8px;position:relative;z-index:1}
+.hero p{font-size:18px;color:rgba(255,255,255,.92);position:relative;z-index:1;max-width:34ch}
+.progresso{background:rgba(255,255,255,.28);border-radius:999px;height:14px;margin-top:24px;overflow:hidden;position:relative;z-index:1}
+.progresso div{background:#fff;height:100%;border-radius:999px;transition:width .5s ease}
+.hero .pct{margin-top:10px;font-weight:800;font-size:16px;position:relative;z-index:1}
+.modulo,.cartao,.continuar{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px;margin-bottom:16px;box-shadow:var(--shadowSm)}
+.modulo img.capa{width:100%;border-radius:var(--rSm);margin-bottom:16px}
+.modulo h2,.continuar h2{font-size:24px;line-height:1.25;letter-spacing:-.01em;margin-bottom:8px}
+.desc{color:var(--ink60);margin-bottom:16px}
+.nivel{display:inline-block;background:var(--accentSoft);color:var(--accent2);font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px;margin-bottom:12px}
+.aula{display:flex;align-items:center;gap:16px;padding:16px 4px;border-top:1px solid var(--line)}
+.aula .check{width:44px;height:44px;flex:none;border-radius:50%;border:2.5px solid rgba(143,90,43,.35);background:#fff;font-size:20px;color:#fff;transition:background .15s,border-color .15s}
+.aula.feita .check{background:var(--green);border-color:var(--green)}
+.aula .titulo{flex:1;font-size:18px;font-weight:600}
+.aula .titulo small{color:var(--ink60);font-weight:700;font-size:13px;letter-spacing:.07em;text-transform:uppercase}
+.aula.feita .titulo{color:var(--ink60)}
+.player{background:#1d130d;border-radius:20px;overflow:hidden;margin:16px 0;box-shadow:var(--shadowSm)}
 .player video,.player iframe{width:100%;aspect-ratio:16/9;display:block;border:none}
-.material{display:inline-block;margin-top:10px;color:var(--terra);font-weight:bold}
-.vazio{color:var(--suave);font-style:italic;padding:10px 0}
-.modulo.travado{opacity:.92}.cadeado{font-size:22px}.comprar{display:block;text-align:center;background:var(--verde);color:#fff;padding:15px 26px;border-radius:999px;font-size:19px;font-weight:bold;text-decoration:none;margin-top:14px}
-/* Admin */
-.abas{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
-.aba{padding:11px 22px;border-radius:999px;border:2px solid var(--areia);background:#fff;font-size:17px;font-weight:bold}
-.aba.ativa{background:var(--terra);color:#fff;border-color:var(--terra)}
-.cartao{background:var(--branco);border-radius:var(--raio);padding:24px;margin-bottom:20px;box-shadow:0 6px 22px rgba(120,70,30,.08)}
-.cartao h3{font-size:22px;margin-bottom:14px}
-.linha{display:flex;gap:12px;flex-wrap:wrap}
-.linha>*{flex:1;min-width:160px}
-.acoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-table{width:100%;border-collapse:collapse;font-size:17px}
-th,td{text-align:left;padding:11px 8px;border-bottom:1px solid var(--areia)}
-@media(max-width:640px){body{font-size:18px}.hero h1{font-size:26px}.topo .quem{display:none}table{font-size:15px}}
-
-/* Navegação da aluna */
-.conteudo{padding-bottom:120px}
-.secao-titulo{font-size:30px;line-height:1.2;margin:4px 0 6px}
-.secao-sub{color:var(--suave);margin-bottom:22px;font-size:19px}
-.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card-modulo{background:var(--branco);border-radius:22px;overflow:hidden;box-shadow:0 8px 26px rgba(120,70,30,.10);text-align:left;border:none;width:100%;padding:0;color:var(--texto)}
-.card-capa{min-height:118px;padding:20px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
-.card-capa .num{font-size:15px;font-weight:bold;letter-spacing:.08em;text-transform:uppercase;opacity:.92}
-.card-capa h3{font-size:25px;line-height:1.2}
-.card-corpo{padding:18px 20px 20px}
-.card-corpo p{color:var(--suave);font-size:17px;margin-bottom:12px}
+.material{display:inline-block;margin-top:8px;color:var(--accent2);font-weight:700}
+.vazio{color:var(--ink60);padding:16px 0}
+.cadeado{width:44px;height:44px;flex:none;border-radius:50%;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:19px}
+.comprar{display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;background:linear-gradient(180deg,#55764c,var(--green));color:#fff;padding:16px 24px;border-radius:999px;font-size:18px;font-weight:700;text-decoration:none;margin-top:16px;min-height:60px;box-shadow:0 10px 24px rgba(74,103,65,.30),inset 0 1px 0 rgba(255,255,255,.3)}
+/* Seções da aluna */
+.secao-titulo{font-size:30px;line-height:1.15;letter-spacing:-.015em;margin:8px 0 8px}
+.secao-sub{color:var(--ink60);margin-bottom:24px;font-size:18px}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card-modulo{background:var(--surface);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:var(--shadowSm);text-align:left;width:100%;padding:0;color:var(--ink);display:block;transition:transform .15s,box-shadow .15s}
+.card-modulo:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.card-capa{min-height:128px;padding:24px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;position:relative;overflow:hidden}
+.card-capa:after{content:"";position:absolute;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.15);right:-60px;top:-80px}
+.card-capa .num{font-size:13px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:rgba(255,255,255,.92);position:relative;z-index:1}
+.card-capa h3{font-size:24px;line-height:1.2;letter-spacing:-.01em;position:relative;z-index:1}
+.card-corpo{padding:20px 24px 24px;display:block}
+.card-corpo p{color:var(--ink60);font-size:16px;margin-bottom:16px}
 .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.pilula{display:inline-block;background:var(--areia);color:var(--terra2);font-size:15px;font-weight:bold;padding:5px 12px;border-radius:999px}
-.pilula.verde{background:#e6f0e2;color:var(--verde)}
-.abrir{color:var(--terra);font-weight:bold;font-size:18px}
-.acordeao{background:var(--branco);border-radius:22px;margin-bottom:16px;overflow:hidden;box-shadow:0 8px 26px rgba(120,70,30,.08)}
-.acordeao-cabeca{width:100%;border:none;background:none;text-align:left;padding:0;color:var(--texto)}
-.acordeao-cabeca .card-capa{min-height:104px}
-.acordeao-corpo{padding:8px 20px 20px}
-.seta{float:right;font-size:28px;line-height:1}
-.nav-inferior{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.97);border-top:2px solid var(--areia);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 28px rgba(120,70,30,.12)}
-.nav-inferior button{border:none;background:none;color:var(--suave);font-size:16px;font-weight:bold;padding:8px 2px;border-radius:16px;min-height:62px}
-.nav-inferior button .icone{display:block;font-size:27px;line-height:1.1}
-.nav-inferior button.ativa{background:#f7e7d7;color:var(--terra2)}
-.continuar{background:var(--branco);border-radius:22px;padding:24px;margin-bottom:24px;box-shadow:0 8px 26px rgba(120,70,30,.10)}
-.continuar h2{font-size:26px;margin-bottom:6px}
-.perfil-cabeca{display:flex;gap:16px;align-items:center}
-.avatar{width:72px;height:72px;flex:none;border-radius:50%;background:linear-gradient(140deg,var(--terra),#d07a45);color:#fff;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:bold}
-.dado{padding:14px 0;border-top:1px solid var(--areia)}
-.dado small{display:block;color:var(--suave);font-size:15px;font-weight:bold;text-transform:uppercase;letter-spacing:.06em}
-.material-card{display:flex;gap:16px;align-items:center}
-.material-icone{width:58px;height:58px;flex:none;border-radius:16px;background:#f7e7d7;display:flex;align-items:center;justify-content:center;font-size:30px}
-@media(max-width:640px){.conteudo{padding:20px 14px 122px}.grade{grid-template-columns:1fr}.topo{padding:13px 14px}.topo .marca{font-size:19px}}
+.pilula{display:inline-block;background:var(--bg2);color:var(--accent2);font-size:14px;font-weight:700;padding:6px 14px;border-radius:999px}
+.pilula.verde{background:var(--greenSoft);color:var(--green)}
+.abrir{color:var(--accent);font-weight:800;font-size:17px;margin-left:auto}
+.acordeao{background:var(--surface);border:1px solid var(--line);border-radius:28px;margin-bottom:16px;overflow:hidden;box-shadow:var(--shadowSm)}
+.acordeao-cabeca{width:100%;border:none;background:none;text-align:left;padding:0;color:var(--ink);display:block}
+.acordeao-cabeca .card-capa{min-height:112px}
+.acordeao-corpo{padding:8px 24px 24px}
+.seta{float:right;font-size:26px;line-height:1}
+.nav-inferior{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;max-width:560px;margin:0 auto;background:rgba(255,253,249,.94);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:28px;display:grid;grid-template-columns:repeat(4,1fr);padding:8px;box-shadow:0 18px 44px rgba(143,90,43,.22)}
+.nav-inferior button{border:none;background:none;color:var(--ink60);font-size:15px;font-weight:700;padding:8px 2px;border-radius:20px;min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:background .15s,color .15s}
+.nav-inferior button svg{width:26px;height:26px}
+.nav-inferior button.ativa{background:var(--accentSoft);color:var(--accent2)}
+.perfil-cabeca{display:flex;gap:16px;align-items:center;margin-bottom:8px}
+.avatar{width:76px;height:76px;flex:none;border-radius:50%;background:linear-gradient(140deg,var(--accent),#d98a4e);color:#fff;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;box-shadow:var(--shadowSm)}
+.dado{padding:16px 0;border-top:1px solid var(--line);font-weight:600}
+.dado small{display:block;color:var(--ink60);font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px}
+.material-card{gap:16px}
+.material-icone{width:56px;height:56px;flex:none;border-radius:18px;background:var(--accentSoft);display:flex;align-items:center;justify-content:center;font-size:27px}
+/* Admin */
+.abas{display:flex;gap:8px;margin-bottom:24px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.abas::-webkit-scrollbar{display:none}
+.aba{padding:12px 22px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-size:16px;font-weight:700;color:var(--ink80);min-height:52px;white-space:nowrap}
+.aba.ativa{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cartao h3{font-size:21px;letter-spacing:-.01em;margin-bottom:16px}
+.linha{display:flex;gap:16px;flex-wrap:wrap}
+.linha>*{flex:1;min-width:170px}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;align-items:center}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.stat{background:var(--surface2);border:1px solid var(--line);border-radius:20px;padding:20px}
+.stat b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.02em;color:var(--accent2)}
+.stat span{color:var(--ink60);font-size:14px;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{text-align:left;padding:12px 10px;color:var(--ink60);font-size:13px;text-transform:uppercase;letter-spacing:.06em;border-bottom:2px solid var(--line)}
+td{text-align:left;padding:14px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+td select{min-height:48px;padding:8px 12px;width:auto}
+@media(max-width:640px){
+body{font-size:17px}
+.conteudo{padding:20px 14px 128px}
+.hero{padding:28px 24px}.hero h1{font-size:28px}
+.grade{grid-template-columns:1fr}
+.topo{padding:10px 14px}.topo .quem{display:none}.topo .marca{font-size:17px}
+.secao-titulo{font-size:27px}
+table{font-size:15px}
+.aula{gap:12px}.aula .btn2{padding:10px 16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -124,6 +154,7 @@ function telaLogin(msg){
   app.innerHTML=`<div class="login-wrap"><div class="login-card">
     <img src="/kit.png" alt="Desafio Pilates Cristão">
     <div class="login-body">
+      <span class="selo">Suas manhãs com Deus</span>
       <h1>Que bom te ver por aqui</h1>
       <p>Entra com seu e-mail e sua senha para ver suas aulas.</p>
       ${msg?`<div class="erro">${esc(msg)}</div>`:''}
@@ -148,7 +179,7 @@ async function carregar(){
   render();
 }
 function topo(){
-  return `<div class="topo"><div class="marca">Desafio Pilates Cristão</div><div class="espaco"></div>
+  return `<div class="topo"><div class="marca"><span class="dot">✿</span>Desafio Pilates Cristão</div><div class="espaco"></div>
   <div class="quem">${esc(me.name)}${me.role==='admin'?' (admin)':''}</div>
   ${me.role==='admin'?`<button class="btn2" onclick="abaAdmin=abaAdmin==='aluna'?'modulos':'aluna';render()">${abaAdmin==='aluna'?'Ver admin':'Ver como aluna'}</button>`:''}
   <button class="btn3" onclick="sair()">Sair</button></div>`;
@@ -167,8 +198,13 @@ function irPara(nova,moduloId){
   render(); window.scrollTo({top:0,behavior:'smooth'});
 }
 function navInferior(){
-  const itens=[['inicio','⌂','Início'],['curso','▶','Curso'],['materiais','▤','Materiais'],['perfil','○','Perfil']];
-  return `<nav class="nav-inferior" aria-label="Navegação principal">${itens.map(([id,icone,nome])=>`<button class="${secao===id?'ativa':''}" onclick="irPara('${id}')"><span class="icone">${icone}</span>${nome}</button>`).join('')}</nav>`;
+  const ico={
+    inicio:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>',
+    curso:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/></svg>',
+    materiais:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
+    perfil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
+  const itens=[['inicio','Início'],['curso','Curso'],['materiais','Materiais'],['perfil','Perfil']];
+  return `<nav class="nav-inferior" aria-label="Navegação principal">${itens.map(([id,nome])=>`<button class="${secao===id?'ativa':''}" onclick="irPara('${id}')" aria-current="${secao===id?'page':'false'}">${ico[id]}${nome}</button>`).join('')}</nav>`;
 }
 function cardModulo(m,i){
   const feitas=m.lessons.filter(l=>l.done).length;
@@ -185,7 +221,7 @@ function telaInicio(){
   for(const m of mods){ if(m.locked) continue; const l=m.lessons.find(x=>!x.done&&!x.locked); if(l){proxima=l;moduloProxima=m;break;} }
   return `<div class="hero"><h1>Bom dia, ${esc(me.name.split(' ')[0])}</h1>
     <p>Um dia de cada vez, com Deus na frente. Você já fez ${content.doneLessons} de ${content.totalLessons} aulas.</p>
-    <div class="progresso"><div style="width:${pct}%"></div></div></div>
+    <div class="progresso"><div style="width:${pct}%"></div></div><div class="pct">${pct}% do seu curso feito. Continue, um dia de cada vez.</div></div>
     ${proxima?`<section class="continuar"><span class="pilula verde">Continue de onde parou</span>
       <h2>${esc(proxima.title)}</h2><p class="desc">${esc(moduloProxima.title)}</p>
       <button class="btn" onclick="aulaAberta='${proxima.id}';irPara('curso','${moduloProxima.id}')">Assistir agora</button></section>`
@@ -212,7 +248,7 @@ function telaCurso(){
         ${m.locked?`<p class="desc" style="margin-top:14px">Este módulo faz parte de um complemento que você ainda não tem. Você pode liberar quando quiser.</p>${botaoComprar(m.level)}`:''}
         ${m.lessons.length?m.lessons.map((l,j)=>`<div>
           <div class="aula ${l.done?'feita':''}">
-            ${l.locked?'<span class="cadeado">🔒</span>':`<button class="check" title="Marcar como feita" onclick="marcar('${l.id}',${!l.done})">${l.done?'✓':''}</button>`}
+            ${l.locked?'<span class="cadeado" aria-label="Aula travada">🔒</span>':`<button class="check" title="Marcar como feita" onclick="marcar('${l.id}',${!l.done})">${l.done?'✓':''}</button>`}
             <div class="titulo"><small style="color:var(--suave);font-weight:bold">Aula ${j+1}</small><br>${esc(l.title)}</div>
             ${l.locked?'':`<button class="btn2" onclick="aulaAberta=aulaAberta==='${l.id}'?null:'${l.id}';render()">${aulaAberta===l.id?'Fechar':'Assistir'}</button>`}
           </div>
@@ -272,7 +308,7 @@ async function renderAdmin(){
   if(abaAdmin==='alunas'){ const d=await api('/api/admin/students'); alunos=d.students; }
   if(abaAdmin==='bumps'){ compras=await api('/api/admin/bumps'); }
   app.innerHTML=topo()+`<div class="conteudo">
-    <div class="hero"><h1>Área de administração</h1><p>Cuida dos módulos, das aulas e das alunas por aqui.</p></div>
+    <div class="hero"><h1>Área de administração</h1><p>Módulos, aulas, alunas e compras, tudo organizado em um lugar só.</p></div>
     <div class="abas">
       <button class="aba ${abaAdmin==='modulos'?'ativa':''}" onclick="abaAdmin='modulos';render()">Módulos e aulas</button>
       <button class="aba ${abaAdmin==='alunas'?'ativa':''}" onclick="abaAdmin='alunas';render()">Alunas</button>
@@ -332,7 +368,7 @@ function adminModulos(){
 function adminBumps(){
   if(!compras) return '<div class="cartao"><p class="vazio">Carregando compras...</p></div>';
   return `<div class="cartao"><h3>Quem comprou cada produto</h3>
-    ${compras.summary.map(x=>`<p><strong>${esc(x.product)}</strong>: ${x.paid} compra(s) paga(s)</p>`).join('')}
+    <div class="stats">${compras.summary.map(x=>`<div class="stat"><b>${x.paid}</b><span>${esc(x.product)}</span></div>`).join('')}</div>
     <div style="overflow-x:auto;margin-top:16px"><table><tr><th>Data</th><th>Nome</th><th>E-mail</th><th>Produto</th><th>Valor</th><th>Situação</th><th>Nível na área</th></tr>
     ${compras.orders.map(o=>`<tr><td>${esc(new Date(o.occurredAt).toLocaleDateString('pt-BR'))}</td><td>${esc(o.name)}</td><td>${esc(o.email)}</td><td>${esc(o.product)}</td><td>${o.amount!=null?'R$ '+Number(o.amount).toFixed(2).replace('.',','):''}</td><td>${o.status==='paid'?'Pago':o.status==='refunded'?'Reembolsado':'Chargeback'}</td><td>${o.accessLevel??'sem conta'}</td></tr>`).join('')||'<tr><td colspan="7">Nenhuma compra registrada ainda.</td></tr>'}
     </table></div></div>`;
