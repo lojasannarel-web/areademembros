@@ -300,8 +300,10 @@ async function handler(req, res) {
         const done = new Set(progress.map(x => x.lessonId));
         const modules = await Promise.all(allModules.map(async m => {
           const locked = !canAccessModule(user, m);
+          const rawLessons = allLessons.filter(l => l.moduleId === m.id);
+          const kind = (rawLessons.length && rawLessons.every(l => !l.videoUrl && l.fileUrl)) || /pdf|materiais/i.test(m.title || '') ? 'material' : 'curso';
           return {
-            ...m, locked,
+            ...m, locked, kind,
             coverRaw: admin ? m.cover : '',
             cover: await resolveUrl(m.cover),
             lessons: await Promise.all(allLessons.filter(l => l.moduleId === m.id).map(async l => locked ? {
@@ -316,7 +318,7 @@ async function handler(req, res) {
             }))
           };
         }));
-        const all = modules.filter(m => !m.locked).flatMap(m => m.lessons);
+        const all = modules.filter(m => !m.locked && m.kind !== 'material').flatMap(m => m.lessons);
         const materials = MATERIALS.map(mat => ({
           level: mat.level, title: mat.title, locked: !canAccessLevel(user, mat.level),
           url: canAccessLevel(user, mat.level) ? '/api/material?key=' + encodeURIComponent(mat.key) : ''
