@@ -387,6 +387,21 @@ html,body{overflow-x:clip}
 .chrome-icone .pontos3 i{width:6px;height:6px;background:#202124}
 .status{padding:0 24px 5px}
 .safari-baixo{padding-left:22px;padding-right:22px}
+
+/* Pop-up ao entrar: guardar o app para nao perder o acesso */
+body.popup-aberto{overflow:hidden}
+.popup-fundo{position:fixed;inset:0;z-index:90;background:rgba(51,36,26,.56);backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:20px;animation:popup-fundo .25s ease both}
+.popup-salvar{width:min(440px,100%);max-height:calc(100dvh - 40px);overflow:auto;background-color:var(--surface);background-image:radial-gradient(rgba(143,90,43,.13) 1px,transparent 1.4px);background-size:18px 18px;border:1.5px solid var(--line);border-radius:28px 46px 28px 46px;padding:30px 26px 24px;text-align:center;box-shadow:8px 10px 0 rgba(143,90,43,.16),0 26px 64px rgba(51,36,26,.34);animation:popup-subir .34s cubic-bezier(.2,.9,.25,1.15) both}
+.popup-flor{width:104px;height:104px;border-radius:29px;display:block;margin:0 auto;box-shadow:0 12px 28px rgba(180,85,45,.28);border:1px solid rgba(143,90,43,.18)}
+.popup-salvar h2{font-size:32px;line-height:1.14;margin:20px 0 12px}
+.popup-salvar p{font-size:19px;line-height:1.52;color:var(--ink80)}
+.popup-salvar .popup-tempo{margin-top:14px;font-size:17px;font-weight:800;color:var(--green)}
+.popup-acoes{display:grid;gap:12px;margin-top:24px}
+.popup-acoes .btn{min-height:68px;font-size:20px}
+.popup-acoes .btn2{width:100%;min-height:60px;font-size:18px;background:rgba(255,253,249,.82)}
+@keyframes popup-fundo{from{opacity:0}to{opacity:1}}
+@keyframes popup-subir{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+@media(max-width:640px){.popup-fundo{align-items:flex-end;padding:14px}.popup-salvar{max-height:calc(100dvh - 28px);padding:26px 20px 20px;border-radius:26px 40px 26px 40px}.popup-flor{width:92px;height:92px;border-radius:26px}.popup-salvar h2{font-size:29px}.popup-salvar p{font-size:18px}}
 </style>
 </head>
 <body>
@@ -539,6 +554,82 @@ function tutorialEstado(){
 function marcarSalvo(){ forcarTutorial=false; try{localStorage.setItem('pc-app-salvo','1');}catch(e){} render(); }
 function ocultarTutorial(){ forcarTutorial=false; try{localStorage.setItem('pc-tutorial-oculto','1');}catch(e){} render(); }
 function reverTutorial(){ forcarTutorial=true; secao='inicio'; render(); window.scrollTo({top:0,behavior:'auto'}); }
+
+/* Pop-up ao entrar: uma vez por visita, sem insistir com quem ja salvou */
+const forcarPopup=new URLSearchParams(location.search).get('popup')==='1';
+let popupAgendado=false,popupAberto=false,focoAntesPopup=null;
+function popupPodeMostrar(){
+  if(!me||!content) return false;
+  if(me.role==='admin'&&abaAdmin!=='aluna') return false;
+  if(forcarPopup) return true;
+  if(forcarTutorial||appInstalado()) return false;
+  try{
+    if(localStorage.getItem('pc-app-salvo')==='1') return false;
+    if(localStorage.getItem('pc-tutorial-oculto')==='1') return false;
+    if(sessionStorage.getItem('pc-popup-salvar-visto')==='1') return false;
+    const adiado=Number(localStorage.getItem('pc-popup-salvar-adiado')||0);
+    if(adiado&&Date.now()-adiado<3*24*60*60*1000) return false;
+  }catch(e){}
+  return true;
+}
+function registrarPopup(adiar){
+  try{
+    sessionStorage.setItem('pc-popup-salvar-visto','1');
+    if(adiar) localStorage.setItem('pc-popup-salvar-adiado',String(Date.now()));
+  }catch(e){}
+}
+function agendarPopupSalvar(){
+  if(popupAgendado||popupAberto||!popupPodeMostrar()) return;
+  popupAgendado=true;
+  setTimeout(()=>{ popupAgendado=false; mostrarPopupSalvar(); },700);
+}
+function fecharPopupSalvar(adiar=true,devolverFoco=true){
+  const fundo=document.getElementById('popupSalvarFundo');
+  if(fundo) fundo.remove();
+  popupAberto=false;
+  document.body.classList.remove('popup-aberto');
+  registrarPopup(adiar);
+  if(devolverFoco&&focoAntesPopup&&focoAntesPopup.isConnected) focoAntesPopup.focus({preventScroll:true});
+  focoAntesPopup=null;
+}
+function irSalvarPeloPopup(){
+  fecharPopupSalvar(true,false);
+  reverTutorial();
+  const titulo=document.querySelector('.tutorial h2');
+  if(titulo){ titulo.setAttribute('tabindex','-1'); titulo.focus({preventScroll:true}); }
+}
+function mostrarPopupSalvar(){
+  if(popupAberto||document.getElementById('popupSalvarFundo')||!popupPodeMostrar()) return;
+  popupAberto=true;
+  focoAntesPopup=document.activeElement;
+  registrarPopup(false);
+  const fundo=document.createElement('div');
+  fundo.id='popupSalvarFundo';
+  fundo.className='popup-fundo';
+  fundo.innerHTML=`<section class="popup-salvar" role="dialog" aria-modal="true" aria-labelledby="popupSalvarTitulo" aria-describedby="popupSalvarTexto">
+    <img class="popup-flor" src="/api/icon?size=192&v=2" alt="" width="104" height="104">
+    <h2 id="popupSalvarTitulo">Guarde o que você comprou</h2>
+    <p id="popupSalvarTexto">Salve o Pilates Cristão na tela do seu celular. Assim você não perde o acesso e toda manhã entra tocando na flor 🌺, sem caçar link no WhatsApp.</p>
+    <p class="popup-tempo">Leva menos de um minuto e eu te mostro passo a passo.</p>
+    <div class="popup-acoes">
+      <button type="button" class="btn" id="popupSalvarBotao" onclick="irSalvarPeloPopup()">Salvar no meu celular</button>
+      <button type="button" class="btn2" onclick="fecharPopupSalvar()">Agora não</button>
+    </div>
+  </section>`;
+  fundo.addEventListener('click',e=>{ if(e.target===fundo) fecharPopupSalvar(); });
+  fundo.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){ e.preventDefault(); fecharPopupSalvar(); return; }
+    if(e.key!=='Tab') return;
+    const botoes=[...fundo.querySelectorAll('button')];
+    if(!botoes.length) return;
+    const primeiro=botoes[0],ultimo=botoes[botoes.length-1];
+    if(e.shiftKey&&document.activeElement===primeiro){ e.preventDefault(); ultimo.focus(); }
+    else if(!e.shiftKey&&document.activeElement===ultimo){ e.preventDefault(); primeiro.focus(); }
+  });
+  document.body.appendChild(fundo);
+  document.body.classList.add('popup-aberto');
+  document.getElementById('popupSalvarBotao').focus({preventScroll:true});
+}
 async function instalarApp(){
   if(!conviteInstalar) return;
   conviteInstalar.prompt();
@@ -547,7 +638,7 @@ async function instalarApp(){
   if(escolha&&escolha.outcome==='accepted') marcarSalvo(); else render();
 }
 window.addEventListener('beforeinstallprompt',(e)=>{ e.preventDefault(); conviteInstalar=e; if(secao==='inicio') render(); });
-window.addEventListener('appinstalled',()=>{ conviteInstalar=null; marcarSalvo(); });
+window.addEventListener('appinstalled',()=>{ conviteInstalar=null; if(popupAberto) fecharPopupSalvar(false,false); marcarSalvo(); });
 let platTutorial=null;
 function escolherPlat(p){ platTutorial=p; render(); }
 function foneTutorial(plat){
@@ -765,6 +856,7 @@ function render(){
   if(me.role==='admin'&&abaAdmin!=='aluna') return renderAdmin();
   const tela=secao==='curso'?telaCurso():secao==='materiais'?telaMateriais():secao==='perfil'?telaPerfil():telaInicio();
   app.innerHTML=topo()+`<main class="conteudo" id="conteudo" tabindex="-1">${tela}</main>`+navInferior();
+  agendarPopupSalvar();
   const fs=document.getElementById('formSenha');
   if(fs) fs.onsubmit=e=>{e.preventDefault();trocarSenha();};
 }
