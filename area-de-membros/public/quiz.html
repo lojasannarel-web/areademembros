@@ -23,7 +23,8 @@ button.with-picture{justify-content:flex-start;gap:12px;text-align:left;padding:
 .choice-picture{width:55px;height:55px;flex:0 0 55px;border-radius:8px;background-image:url('/quiz-illustracoes.png');background-size:400% 200%;background-repeat:no-repeat}
 .number-form{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px}.number-field{min-width:0;background:#f8fafc;border:1px solid #cbd4df;border-radius:12px;padding:0 10px;display:flex;align-items:center;gap:6px}.number-field input{border:none;background:transparent;color:var(--ink);font:600 19px system-ui;width:100%;min-width:0;padding:13px 0}.number-field span{color:var(--muted);font-size:15px}
 .number-field input:focus{outline:none}.number-field:focus-within{outline:3px solid #6d85ad}.number-form button{min-height:50px}.number-error{font-size:14px;color:#8d2937;margin:6px 0 0;grid-column:1/-1}
-.timeline{width:100%;max-width:calc(100% - 40px);border-radius:16px;background:#fff;border:1px solid var(--border);box-shadow:var(--shadow);padding:13px 14px 15px;flex:none;margin-left:40px}.timeline h2{font-size:16px;margin:0 0 13px;font-weight:650}.timeline-dots{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{aspect-ratio:1;border-radius:5px;min-width:0;background:#d8e5f2;display:grid;place-items:center;font-size:11px;color:#3c5065}.day:nth-child(n+8){background:#b5cce4}.day:nth-child(n+15){background:#899eb8;color:#202d40}.timeline-dates{display:flex;justify-content:space-between;font-size:12px;color:#647386;margin-top:9px}
+.plan-loading{width:100%;max-width:calc(100% - 40px);margin-left:40px;background:#fff;border:1px solid var(--border);border-radius:16px 16px 16px 5px;box-shadow:var(--shadow);padding:16px;flex:none}.plan-loading p{margin:0 0 12px;font-weight:700;font-size:17px}.plan-bar{height:10px;border-radius:99px;background:#e3e9f0;overflow:hidden}.plan-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#7fa6c9,#2f7d5b);animation:planfill 6s linear forwards}@keyframes planfill{to{width:100%}}.plan-dots{display:flex;gap:6px;margin-top:12px}.plan-dots i{width:8px;height:8px;border-radius:50%;background:#7d8490;animation:dot 1s infinite alternate}.plan-dots i:nth-child(2){animation-delay:.14s}.plan-dots i:nth-child(3){animation-delay:.28s}
+.projection{width:100%;max-width:calc(100% - 40px);margin-left:40px;background:linear-gradient(180deg,#fff,#fbfcfe);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:16px 16px 13px;flex:none}.projection h2{font-size:18px;line-height:1.3;margin:0 0 4px;font-weight:800}.projection .sub{color:var(--muted);font-size:14px;line-height:1.4;margin:0 0 10px}.projection svg{width:100%;height:auto;display:block}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;font-weight:700;margin-top:8px}.legend span{display:flex;align-items:center;gap:7px}.legend i{width:22px;height:4px;border-radius:99px;display:inline-block}.projection .dates{display:flex;justify-content:space-between;color:#647386;font-size:13px;margin-top:8px}.projection .goal{margin:11px 0 0;background:#eef6f1;border:1px solid #d7eadf;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.4}
 .vsl{width:100%;max-width:calc(100% - 40px);margin-left:40px;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#252a33;flex:none}.vsl video{width:100%;height:100%;object-fit:contain;display:block}[hidden]{display:none!important}
 @media(max-width:560px){main{width:100%;height:100dvh;border:0;border-radius:0;box-shadow:none}#chat{padding:14px 13px 16px}#controls{padding-left:17px;padding-right:17px}}
 @media(max-width:365px){body{font-size:16px}button,.purchase{font-size:16px}.bubble{padding:11px 12px}}
@@ -44,12 +45,12 @@ const intro=[
 "Gostaria de receber <strong>GRATUITAMENTE</strong> um plano personalizado de Pilates Cristão na Parede que <strong>destrava seu corpo, alivia seu joelho e sua coluna e te devolve a disposição em apenas 21 dias</strong>? (CLIQUE NO BOTÃO ABAIXO)"
 ];
 const questions=[
-{html:"Legal, e qual é seu principal objetivo com o pilates?",options:["Destravar o corpo","Aliviar o joelho e a coluna","Ter mais disposição","Perder barriga","Melhorar o equilíbrio"]},
+{html:"Legal, e qual é seu principal objetivo com o pilates?",options:["Destravar o corpo","Aliviar o joelho e a coluna","Ter mais disposição","Perder barriga","Melhorar a saúde"]},
 {html:"Perfeito! Qual a sua idade? 🌸",options:["40 a 49 anos","50 a 59 anos","60 a 69 anos","70 ou mais"]},
 {html:"Você já praticou Pilates antes?",options:["Sim, regularmente","Algumas vezes, sem frequência","Nunca fiz"]},
 {html:"E como está sua flexibilidade hoje?",options:["Sou flexível","Mais ou menos flexível","Não sou flexível"]},
 {html:"Me conta, como você descreveria seu corpo hoje?",options:["Magra","Média","Um pouco acima do peso","Acima do peso"],pictures:[0,1,2,3]},
-{html:"E como você gostaria de se sentir? 😊",options:["Leve e solta","Forte","Com disposição","Confiante"],pictures:[4,5,6,7]},
+{html:"E como você gostaria de se sentir? 😊",options:["Leve e solta","Forte e firme","Com mais disposição","Mais confiante"],pictures:[4,5,6,7]},
 {html:"Há quanto tempo você se sentia bem com seu corpo?",options:["Há menos de um ano","1 a 2 anos atrás","Há mais de 3 anos","Não sei dizer"]},
 {html:"Qual região do corpo você gostaria de cuidar primeiro?",options:["Barriga","Pernas","Coluna","Joelho"]},
 {html:"E com que frequência você faz exercício?",options:["Quase todos os dias","Algumas vezes na semana","Algumas vezes por mês","Poucas vezes"]},
@@ -107,11 +108,43 @@ function numberInput(spec){
     controls.replaceChildren(form);scroll();
   });
 }
-function timeline(start,end){
-  const box=document.createElement("section");box.className="timeline";box.setAttribute("aria-label","Calendário das 21 manhãs");
-  const title=document.createElement("h2");title.textContent="Suas 21 manhãs";const dots=document.createElement("div");dots.className="timeline-dots";
-  for(let i=1;i<=21;i++){const point=document.createElement("span");point.className="day";point.textContent=i;dots.append(point)}
-  const dates=document.createElement("div");dates.className="timeline-dates";for(const date of [start,end]){const label=document.createElement("span");label.textContent=date;dates.append(label)}box.append(title,dots,dates);chat.append(box);scroll();
+async function buildingPlan(){
+  const box=document.createElement("section");box.className="plan-loading";box.setAttribute("role","status");box.setAttribute("aria-label","Montando seu plano personalizado");
+  box.innerHTML="<p>Montando seu plano personalizado...</p><div class=\"plan-bar\"><i></i></div><div class=\"plan-dots\" aria-hidden=\"true\"><i></i><i></i><i></i></div>";
+  chat.append(box);scroll();record("building_plan");
+  await new Promise(resolve=>setTimeout(resolve,6000));
+  box.remove();scroll();
+}
+function projectionChart(objective,region,start,end){
+  const box=document.createElement("section");box.className="projection";box.setAttribute("aria-label","Projeção de disposição e confiança nas 21 manhãs");
+  box.innerHTML=`
+    <h2>Sua evolução nas 21 manhãs</h2>
+    <p class="sub">Plano personalizado para <strong>${esc(objective.toLowerCase())}</strong>, começando por <strong>${esc(region)}</strong>.</p>
+    <svg viewBox="0 0 340 215" role="img" aria-label="Gráfico subindo em disposição e confiança do dia 1 ao dia 21">
+      <defs>
+        <linearGradient id="fillDisp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7d5b" stop-opacity=".28"/><stop offset="1" stop-color="#2f7d5b" stop-opacity="0"/></linearGradient>
+        <linearGradient id="fillConf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fa6c9" stop-opacity=".30"/><stop offset="1" stop-color="#7fa6c9" stop-opacity="0"/></linearGradient>
+      </defs>
+      <g stroke="#e3e9f0" stroke-width="1"><path d="M38 28H322"/><path d="M38 72H322"/><path d="M38 116H322"/><path d="M38 160H322"/></g>
+      <path d="M38 160 C110 150 150 122 205 92 C250 68 290 48 322 34 L322 160 Z" fill="url(#fillConf)"/>
+      <path d="M38 166 C105 158 145 132 200 100 C248 72 288 50 322 38 L322 166 Z" fill="url(#fillDisp)"/>
+      <path d="M38 160 C110 150 150 122 205 92 C250 68 290 48 322 34" fill="none" stroke="#7fa6c9" stroke-width="4" stroke-linecap="round"/>
+      <path d="M38 166 C105 158 145 132 200 100 C248 72 288 50 322 38" fill="none" stroke="#2f7d5b" stroke-width="4" stroke-linecap="round"/>
+      <g fill="#fff" stroke-width="3">
+        <circle cx="38" cy="166" r="6" stroke="#2f7d5b"/><circle cx="132" cy="137" r="6" stroke="#2f7d5b"/><circle cx="228" cy="84" r="6" stroke="#2f7d5b"/><circle cx="322" cy="38" r="7" stroke="#2f7d5b"/>
+        <circle cx="38" cy="160" r="6" stroke="#7fa6c9"/><circle cx="132" cy="128" r="6" stroke="#7fa6c9"/><circle cx="228" cy="78" r="6" stroke="#7fa6c9"/><circle cx="322" cy="34" r="7" stroke="#7fa6c9"/>
+      </g>
+      <g font-size="13" font-weight="700" fill="#4b5563" text-anchor="middle">
+        <text x="38" y="188">Dia 1</text><text x="132" y="188">Dia 7</text><text x="228" y="188">Dia 14</text><text x="316" y="188">Dia 21</text>
+      </g>
+      <text x="322" y="20" font-size="14" font-weight="800" fill="#2f7d5b" text-anchor="end">mais disposição</text>
+      <text x="38" y="205" font-size="13" fill="#737a85">começando no seu ritmo</text>
+      <text x="322" y="205" font-size="13" font-weight="700" fill="#4b6f96" text-anchor="end">mais confiança</text>
+    </svg>
+    <div class="legend"><span><i style="background:#2f7d5b"></i>Disposição</span><span><i style="background:#7fa6c9"></i>Confiança</span></div>
+    <p class="goal">De <strong>${esc(start)}</strong> a <strong>${esc(end)}</strong>, poucos minutos por manhã, em pé na parede, cuidando primeiro de <strong>${esc(region)}</strong>.</p>
+    <div class="dates"><span>${esc(start)}</span><span>${esc(end)}</span></div>`;
+  chat.append(box);scroll();
 }
 async function vsl(){
   const block=document.createElement("section");block.className="vsl";block.hidden=!CONFIG.vsl.enabled||!CONFIG.vsl.src;const video=document.createElement("video");video.controls=true;video.playsInline=true;video.preload="none";block.append(video);chat.append(block);
@@ -131,10 +164,11 @@ async function begin(){
   const start=new Date();start.setDate(start.getDate()+1);const end=new Date(start);end.setDate(end.getDate()+20);
   const format=d=>new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"}).format(d);
   const objective=questions[0].options[answers[0]],region=questions[7].options[answers[7]].toLowerCase();
+  await buildingPlan();
   await say("Prontinho! 😊 Seu <strong>plano de Pilates na Parede</strong> está pronto, pensando no que você quer: "+esc(objective)+".");
   await say("São <strong>21 manhãs</strong>, poucos minutos por dia, começando amanhã.");
   await say("De "+format(start)+" a "+format(end)+", vamos começar cuidando da região que você escolheu: "+esc(region)+".");
-  timeline(format(start),format(end));record("result");track("QuizResult");
+  projectionChart(objective,region,format(start),format(end));record("result");track("QuizResult");
   await say("Você se sente preparada para começar, no seu ritmo?");
   await choose(["SIM, ESTOU PREPARADA!"]);record("commitment_1");
   await vsl();
