@@ -79,14 +79,9 @@ function checkoutUrl(base,params,callback){
 }
 
 if(CONFIG.showIllustrations){const illustrations=new Image();illustrations.src='/quiz-illustracoes.png'}
-const intro=[
-"Oie, tudo bem? 👋",
-"Meu nome é Eliana e sou especialista em <strong>Pilates de Parede há mais de 8 anos</strong>...",
-"Gostaria de receber <strong>GRATUITAMENTE</strong> um plano personalizado de Pilates Cristão na Parede que <strong>destrava seu corpo, alivia seu joelho e sua coluna e te devolve a disposição em apenas 21 dias</strong>? (CLIQUE NO BOTÃO ABAIXO)"
-];
 const questions=[
+{html:"Qual a sua idade? 🌸",options:["40 a 49 anos","50 a 59 anos","60 a 69 anos","70 ou mais"]},
 {html:"Legal, e qual é seu principal objetivo com o pilates?",options:["Destravar o corpo","Aliviar o joelho e a coluna","Ter mais disposição","Perder barriga","Melhorar a saúde"]},
-{html:"Perfeito! Qual a sua idade? 🌸",options:["40 a 49 anos","50 a 59 anos","60 a 69 anos","70 ou mais"]},
 {html:"Você já praticou Pilates antes?",options:["Sim, regularmente","Algumas vezes, sem frequência","Nunca fiz"]},
 {html:"E como está sua flexibilidade hoje?",options:["Sou flexível","Mais ou menos flexível","Não sou flexível"]},
 {html:"Me conta, como você descreveria seu corpo hoje?",options:["Magra","Média","Um pouco acima do peso","Acima do peso"],pictures:[0,1,2,3]},
@@ -192,18 +187,20 @@ async function vsl(){
   video.src=CONFIG.vsl.src;video.poster=CONFIG.vsl.poster;video.addEventListener("play",()=>record("vsl_play"),{once:true});record("vsl_shown");scroll();await new Promise(resolve=>video.addEventListener("ended",resolve,{once:true}));
 }
 async function begin(){
-  record("opening");for(const message of intro)await say(message);
-  await choose(["✅ EU QUERO!"]);record("quiz_start");track("QuizStart");
+  record("opening");
   for(let i=0;i<questions.length;i++){
-    const q=questions[i];await say(q.html);
-    record("question_shown",{question:i===0?2:i===1?1:i+1});
+    const q=questions[i];
+    if(i===0){const {bubble}=makeRow();bubble.innerHTML=q.html;scroll()}
+    else await say(q.html);
+    record("question_shown",{question:i+1});
     const answer=q.number?await numberInput(q.number):await choose(q.options,q.pictures);
-    answers.push(answer);record("answer",{question:i===0?2:i===1?1:i+1,answer});
+    if(i===0){record("quiz_start");track("QuizStart")}
+    answers.push(answer);record("answer",{question:i+1,answer});
     if(i===3)await say("Não se preocupe, vamos preparar um plano <strong>especial para o seu nível</strong>, em pé, com a parede de apoio. 🌷");
   }
   const start=new Date();start.setDate(start.getDate()+1);const end=new Date(start);end.setDate(end.getDate()+20);
   const format=d=>new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"}).format(d);
-  const objective=questions[0].options[answers[0]],region=questions[7].options[answers[7]].toLowerCase();
+  const objective=questions[1].options[answers[1]],region=questions[7].options[answers[7]].toLowerCase();
   await buildingPlan();
   await say("Prontinho! 😊 Seu <strong>plano de Pilates na Parede</strong> está pronto, pensando no que você quer: "+esc(objective)+".");
   await say("São <strong>21 manhãs</strong>, poucos minutos por dia, começando amanhã.");
