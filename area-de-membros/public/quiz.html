@@ -180,7 +180,7 @@ async function begin(){
   await say("Uma academia hoje pode chegar a <strong>R$200 por mês</strong>.");
   await say("✅ Desafio Pilates Cristão\n✅ Destrava 21\n✅ Biblioteca de Movimentos na Parede\n✅ Mapa das 21 Manhãs\n✅ Manhãs com Deus\n✅ <strong>Mais de 10 horas</strong> de aulas em vídeo");
   await say("Aqui, você pode começar por <strong>R$19,90</strong>, pagamento único, acesso para sempre, sem assinatura.");
-  await say("Você também tem <strong>30 dias de garantia</strong>. Se não perceber a mudança, devolvo o valor integral.");
+  await say("Você também tem <strong>30 dias de garantia</strong>. Se não perceber a mudança, devolvo o valor inteiro.");
   await say("Ah, e preparei um bônus extra para você, liberado após o pagamento. 🎁");
   const url=new URL(CONFIG.checkout);const utm=new URLSearchParams(location.search);
   for(const key of ["utm_source","utm_medium","utm_campaign","utm_term","utm_content","sck"])if(utm.has(key))url.searchParams.set(key,utm.get(key));
