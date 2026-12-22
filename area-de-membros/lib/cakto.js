@@ -1,5 +1,7 @@
 const crypto = require('crypto');
+const TEST_PRODUCT_ID = 'f66304cf-ed1d-46a1-9a1a-8dac1403d020';
 const PRODUCTS = new Map([
+  [TEST_PRODUCT_ID,1],
   ['4ecc5877-5fac-4da0-8981-3765159c7b04',1],
   ['59da3182-fde3-4769-9349-35eb5a4b36e7',2],
   ['47ae2243-eb84-4039-be2f-d92eb9c6e3a6',3]
@@ -43,13 +45,17 @@ async function sendLogin(store,user){
 }
 async function handleEvent(store,req,raw,hashPassword){
   if(store.mode!=='supabase')return {status:503,body:{error:'banco indisponível'}};
-  if(!verify(raw,req.headers,process.env.CAKTO_WEBHOOK_SECRET))return {status:401,body:{error:'assinatura inválida'}};
+  const productionSignature=verify(raw,req.headers,process.env.CAKTO_WEBHOOK_SECRET);
+  const testSignature=verify(raw,req.headers,process.env.CAKTO_TEST_WEBHOOK_SECRET);
+  if(!productionSignature && !testSignature)return {status:401,body:{error:'assinatura inválida'}};
   let event;try{event=JSON.parse(raw.toString('utf8'))}catch{return {status:400,body:{error:'JSON inválido'}}}
   const status={purchase_approved:'paid',refund:'refunded',chargeback:'chargedback'}[event.event];
   if(!status)return {status:200,body:{ok:true,ignored:true}};
   const data=Array.isArray(event.data)?event.data:[event.data];let processed=0;
   for(const d of data){
-    const level=PRODUCTS.get(d?.product?.id);
+    const productId=d?.product?.id;
+    if(productId===TEST_PRODUCT_ID ? !testSignature : !productionSignature)continue;
+    const level=PRODUCTS.get(productId);
     if(!level)continue;
     const email=String(d.customer?.email||'').trim().toLowerCase();
     if(!UUID.test(d.id||'')||!/^\S+@\S+\.\S+$/.test(email)||!d.refId || !d.status || (status==='paid' && d.status!=='paid')) return {status:400,body:{error:'pedido inválido'}};
