@@ -51,6 +51,7 @@ input:focus,select:focus,textarea:focus{outline:3px solid #e8b48c;border-color:v
 .player video,.player iframe{width:100%;aspect-ratio:16/9;display:block;border:none}
 .material{display:inline-block;margin-top:10px;color:var(--terra);font-weight:bold}
 .vazio{color:var(--suave);font-style:italic;padding:10px 0}
+.modulo.travado{opacity:.92}.cadeado{font-size:22px}.comprar{display:block;text-align:center;background:var(--verde);color:#fff;padding:15px 26px;border-radius:999px;font-size:19px;font-weight:bold;text-decoration:none;margin-top:14px}
 /* Admin */
 .abas{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap}
 .aba{padding:11px 22px;border-radius:999px;border:2px solid var(--areia);background:#fff;font-size:17px;font-weight:bold}
@@ -126,19 +127,23 @@ function render(){
     <div class="hero"><h1>Bom dia, ${esc(me.name.split(' ')[0])}</h1>
     <p>Um dia de cada vez, com Deus na frente. Você já fez ${content.doneLessons} de ${content.totalLessons} aulas.</p>
     <div class="progresso"><div style="width:${pct}%"></div></div></div>
-    ${content.modules.map(m=>`<section class="modulo">
+    ${content.modules.map(m=>`<section class="modulo ${m.locked?'travado':''}">
       ${m.cover?`<img class="capa" src="${esc(m.cover)}" alt="">`:''}
-      <span class="nivel">${m.level===1?'Para todas as alunas':m.level===2?'Nível completo':'Pacote completo'}</span>
+      <span class="nivel">${m.locked?'🔒 Ainda não liberado':m.level===1?'Para todas as alunas':m.level===2?'Nível completo':'Pacote completo'}</span>
       <h2>${esc(m.title)}</h2><p class="desc">${esc(m.description)}</p>
+      ${m.locked?`<p class="desc">Este conteúdo faz parte de um complemento que você ainda não tem.</p>${(content.bumps||[]).filter(b=>b.level===m.level&&!b.owned).map(b=>`<a class="comprar" href="${esc(b.checkoutUrl)}" target="_blank" rel="noopener">Quero liberar: ${esc(b.name)} por ${esc(b.price)}</a>`).join('')}`:''}
       ${m.lessons.length?m.lessons.map(l=>`<div>
         <div class="aula ${l.done?'feita':''}">
-          <button class="check" title="Marcar como feita" onclick="marcar('${l.id}',${!l.done})">${l.done?'✓':''}</button>
+          ${l.locked?'<span class="cadeado">🔒</span>':`<button class="check" title="Marcar como feita" onclick="marcar('${l.id}',${!l.done})">${l.done?'✓':''}</button>`}
           <div class="titulo">${esc(l.title)}</div>
-          <button class="btn2" onclick="aulaAberta=aulaAberta==='${l.id}'?null:'${l.id}';render()">${aulaAberta===l.id?'Fechar':'Assistir'}</button>
+          ${l.locked?'':`<button class="btn2" onclick="aulaAberta=aulaAberta==='${l.id}'?null:'${l.id}';render()">${aulaAberta===l.id?'Fechar':'Assistir'}</button>`}
         </div>
         ${aulaAberta===l.id?`<div style="padding:4px 6px 16px">${l.description?`<p>${esc(l.description)}</p>`:''}${videoHtml(l.videoUrl)}${l.fileUrl?`<a class="material" href="${esc(l.fileUrl)}" target="_blank">Abrir material: ${esc(l.fileName||'arquivo')}</a>`:''}</div>`:''}
       </div>`).join(''):'<p class="vazio">As aulas deste módulo chegam em breve.</p>'}
     </section>`).join('')}
+    <section class="modulo"><h2>Meus materiais em PDF</h2><p class="desc">Baixa e guarda no celular para ler com calma.</p>
+      ${(content.materials||[]).map(mat=>`<div class="aula">${mat.locked?'<span class="cadeado">🔒</span>':'<span class="cadeado">📄</span>'}<div class="titulo">${esc(mat.title)}</div>${mat.locked?(content.bumps||[]).filter(b=>b.level===mat.level&&!b.owned).map(b=>`<a class="btn2" style="text-decoration:none" href="${esc(b.checkoutUrl)}" target="_blank" rel="noopener">Liberar por ${esc(b.price)}</a>`).join(''):`<a class="btn2" style="text-decoration:none" href="${esc(mat.url)}" target="_blank" rel="noopener">Abrir PDF</a>`}</div>`).join('')}
+    </section>
     <section class="modulo"><h2>Trocar minha senha</h2><p class="desc">Escolhe uma senha fácil de lembrar e guarda com carinho.</p>
       <div id="senhaMsg"></div>
       <div class="campo"><label>Senha atual</label><input type="password" id="senhaAtual"></div>
@@ -153,17 +158,19 @@ async function trocarSenha(){
   }catch(e){ senhaMsg.innerHTML=`<div class="erro">${esc(e.message)}</div>`; }
 }
 /* ---------- Admin ---------- */
-let alunos=[];
+let alunos=[], compras=null;
 async function renderAdmin(){
   if(abaAdmin==='alunas'){ const d=await api('/api/admin/students'); alunos=d.students; }
+  if(abaAdmin==='bumps'){ compras=await api('/api/admin/bumps'); }
   app.innerHTML=topo()+`<div class="conteudo">
     <div class="hero"><h1>Área de administração</h1><p>Cuida dos módulos, das aulas e das alunas por aqui.</p></div>
     <div class="abas">
       <button class="aba ${abaAdmin==='modulos'?'ativa':''}" onclick="abaAdmin='modulos';render()">Módulos e aulas</button>
       <button class="aba ${abaAdmin==='alunas'?'ativa':''}" onclick="abaAdmin='alunas';render()">Alunas</button>
+      <button class="aba ${abaAdmin==='bumps'?'ativa':''}" onclick="abaAdmin='bumps';render()">Compras e bumps</button>
     </div>
     <div id="adminMsg"></div>
-    ${abaAdmin==='modulos'?adminModulos():adminAlunas()}
+    ${abaAdmin==='modulos'?adminModulos():abaAdmin==='bumps'?adminBumps():adminAlunas()}
   </div>`;
 }
 function msgAdmin(t,ok){ document.getElementById('adminMsg').innerHTML=`<div class="${ok?'ok':'erro'}">${esc(t)}</div>`; }
@@ -212,6 +219,14 @@ function adminModulos(){
       <button class="btn" onclick="criarAula('${m.id}')">Adicionar aula</button>
     </div>
   </div>`).join('')}`;
+}
+function adminBumps(){
+  if(!compras) return '<div class="cartao"><p class="vazio">Carregando compras...</p></div>';
+  return `<div class="cartao"><h3>Quem comprou cada produto</h3>
+    ${compras.summary.map(x=>`<p><strong>${esc(x.product)}</strong>: ${x.paid} compra(s) paga(s)</p>`).join('')}
+    <div style="overflow-x:auto;margin-top:16px"><table><tr><th>Data</th><th>Nome</th><th>E-mail</th><th>Produto</th><th>Valor</th><th>Situação</th><th>Nível na área</th></tr>
+    ${compras.orders.map(o=>`<tr><td>${esc(new Date(o.occurredAt).toLocaleDateString('pt-BR'))}</td><td>${esc(o.name)}</td><td>${esc(o.email)}</td><td>${esc(o.product)}</td><td>${o.amount!=null?'R$ '+Number(o.amount).toFixed(2).replace('.',','):''}</td><td>${o.status==='paid'?'Pago':o.status==='refunded'?'Reembolsado':'Chargeback'}</td><td>${o.accessLevel??'sem conta'}</td></tr>`).join('')||'<tr><td colspan="7">Nenhuma compra registrada ainda.</td></tr>'}
+    </table></div></div>`;
 }
 function adminAlunas(){
   return `<div class="cartao"><h3>Criar aluna manualmente</h3>

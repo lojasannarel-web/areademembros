@@ -45,7 +45,7 @@ class SupabaseStore {
   table(name) { return '/rest/v1/' + name; }
 
   userFromRow(r) {
-    return r && { id: r.id, name: r.name, email: r.email, password: r.password_hash, role: r.role, level: r.level, blocked: r.blocked, phone: r.phone || '', createdAt: r.created_at };
+    return r && { id: r.id, name: r.name, email: r.email, password: r.password_hash, role: r.role, level: r.level, blocked: r.blocked, phone: r.phone || '', createdAt: r.created_at, caktoAccessMask: r.cakto_access_mask ?? null, legacyLevel: r.legacy_level ?? null };
   }
   userToRow(u) {
     return { id: u.id, name: u.name, email: u.email, password_hash: u.password, role: u.role, level: u.level, blocked: !!u.blocked, phone: u.phone || '' };
@@ -140,6 +140,10 @@ class SupabaseStore {
   async deleteLesson(id) {
     await this.rest('DELETE', this.table('lessons') + '?id=eq.' + encodeURIComponent(id));
   }
+  async listOrders() {
+    const rows = await this.rest('GET', this.table('cakto_orders') + '?select=email,product_level,status,amount,occurred_at&order=occurred_at.desc&limit=500');
+    return rows.map(r => ({ email: r.email, level: r.product_level, status: r.status, amount: r.amount, occurredAt: r.occurred_at }));
+  }
   async listProgress(userId) {
     const q = userId ? '?user_id=eq.' + encodeURIComponent(userId) + '&select=*' : '?select=*';
     const rows = await this.rest('GET', this.table('progress') + q);
@@ -229,6 +233,7 @@ class LocalStore {
   async deleteLesson(id) {
     this.db.lessons = this.db.lessons.filter(l => l.id !== id); this.save();
   }
+  async listOrders() { return []; }
   async listProgress(userId) {
     return userId ? this.db.progress.filter(x => x.userId === userId) : this.db.progress;
   }

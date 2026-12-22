@@ -106,6 +106,33 @@ function signR2Download(key, method = 'GET') {
   const signature = hmac(signingKey, ['AWS4-HMAC-SHA256', date, scope, hash].join('\n')).toString('hex');
   return 'https://' + host + objectPath + '?' + query + '&X-Amz-Signature=' + signature;
 }
+const BUMP_CHECKOUTS = {
+  2: process.env.BUMP1_CHECKOUT_URL || 'https://pay.cakto.com.br/362fuy6_1519374?sck=pagina-de-vendas',
+  3: process.env.BUMP2_CHECKOUT_URL || 'https://pay.cakto.com.br/t8wyrbn_1519375?sck=pagina-de-vendas'
+};
+const BUMP_INFO = {
+  2: { name: 'Aperta o Play + SOS Joelho e Coluna', price: 'R$9,90' },
+  3: { name: 'Destrava Coluna + Pernas Firmes + Barriga Leve', price: 'R$14,90' }
+};
+// PDFs dos produtos no R2 privado, chave pdfs/<arquivo>. Download só pela rota autenticada.
+const MATERIALS = [
+  { level: 1, title: 'Destrava 21, Desafio Completo', key: 'pdfs/01-Destrava-21-Desafio-Completo.pdf' },
+  { level: 1, title: 'Biblioteca de Movimentos na Parede', key: 'pdfs/02-Biblioteca-de-Movimentos-na-Parede.pdf' },
+  { level: 1, title: 'Mapa das 21 Manhãs', key: 'pdfs/03-Mapa-das-21-Manhãs.pdf' },
+  { level: 1, title: 'Manhãs com Deus', key: 'pdfs/04-Manhãs-com-Deus.pdf' },
+  { level: 2, title: 'Aperta o Play', key: 'pdfs/05-Aperta-o-Play.pdf' },
+  { level: 2, title: 'SOS Joelho e Coluna', key: 'pdfs/06-SOS-Joelho-e-Coluna.pdf' },
+  { level: 3, title: 'Destrava Coluna em 30 Dias', key: 'pdfs/07-Destrava-Coluna-em-30-Dias.pdf' },
+  { level: 3, title: 'Pernas Firmes', key: 'pdfs/08-Pernas-Firmes.pdf' },
+  { level: 3, title: 'Barriga Leve', key: 'pdfs/09-Barriga-Leve.pdf' },
+  { level: 3, title: '365 Manhãs com as Mulheres da Bíblia', key: 'pdfs/10-365-Manhas-com-as-Mulheres-da-Biblia.pdf' },
+  { level: 3, title: '30 Dias de Oração pela Família', key: 'pdfs/11-30-Dias-de-Oracao-pela-Familia.pdf' }
+];
+function canAccessLevel(user, level) {
+  return user.role === 'admin' || (user.caktoAccessMask == null
+    ? level <= user.level
+    : level <= (user.legacyLevel || 0) || !!(user.caktoAccessMask & (1 << (level - 1))));
+}
 function canAccessModule(user, module) {
   return user.role === 'admin' || (user.caktoAccessMask == null
     ? module.level <= user.level
@@ -243,26 +270,63 @@ async function handler(req, res) {
         return res.end();
       }
 
+      if ((p === '/api/file' || p === '/api/material') && (req.method === 'GET' || req.method === 'HEAD')) {
+        let key = '';
+        if (p === '/api/material') {
+          const mat = MATERIALS.find(x => x.key === (url.searchParams.get('key') || ''));
+          if (!mat || !canAccessLevel(user, mat.level)) return send(res, 404, { error: 'material não encontrado' });
+          key = mat.key;
+        } else {
+          const lessonId = url.searchParams.get('lesson') || '';
+          if (!/^[a-f0-9-]{36}$/i.test(lessonId)) return send(res, 404, { error: 'material não encontrado' });
+          const [modules, lessons] = await Promise.all([store.listModules(), store.listLessons()]);
+          const lesson = lessons.find(l => l.id === lessonId);
+          const module = lesson && modules.find(m => m.id === lesson.moduleId);
+          if (!lesson || !module || !canAccessModule(user, module) || !lesson.fileUrl || !lesson.fileUrl.startsWith('r2:')) {
+            return send(res, 404, { error: 'material não encontrado' });
+          }
+          key = lesson.fileUrl.slice(3);
+        }
+        const signed = signR2Download(key, req.method);
+        if (!signed) return send(res, 503, { error: 'material indisponível' });
+        res.writeHead(307, { Location: signed, 'Cache-Control': 'private, no-store', 'Referrer-Policy': 'no-referrer' });
+        return res.end();
+      }
+
       if (p === '/api/content' && req.method === 'GET') {
         const [allModules, allLessons, progress] = await Promise.all([
           store.listModules(), store.listLessons(), store.listProgress(user.id)
         ]);
         const done = new Set(progress.map(x => x.lessonId));
-        const visible = allModules.filter(m => canAccessModule(user, m));
-        const modules = await Promise.all(visible.map(async m => ({
-          ...m,
-          coverRaw: m.cover,
-          cover: await resolveUrl(m.cover),
-          lessons: await Promise.all(allLessons.filter(l => l.moduleId === m.id).map(async l => ({
-            ...l,
-            videoRaw: l.videoUrl, fileRaw: l.fileUrl,
-            videoUrl: l.videoUrl && l.videoUrl.startsWith('r2:') ? '/api/video?lesson=' + l.id : await resolveUrl(l.videoUrl),
-            fileUrl: await resolveUrl(l.fileUrl),
-            done: done.has(l.id)
-          })))
-        })));
-        const all = modules.flatMap(m => m.lessons);
-        return send(res, 200, { user: publicUser(user), modules, totalLessons: all.length, doneLessons: all.filter(l => l.done).length });
+        const modules = await Promise.all(allModules.map(async m => {
+          const locked = !canAccessModule(user, m);
+          return {
+            ...m, locked,
+            coverRaw: admin ? m.cover : '',
+            cover: await resolveUrl(m.cover),
+            lessons: await Promise.all(allLessons.filter(l => l.moduleId === m.id).map(async l => locked ? {
+              id: l.id, moduleId: l.moduleId, title: l.title, description: '', order: l.order,
+              videoUrl: '', fileUrl: '', fileName: '', videoRaw: '', fileRaw: '', done: false, locked: true
+            } : {
+              ...l,
+              videoRaw: admin ? l.videoUrl : '', fileRaw: admin ? l.fileUrl : '',
+              videoUrl: l.videoUrl && l.videoUrl.startsWith('r2:') ? '/api/video?lesson=' + l.id : await resolveUrl(l.videoUrl),
+              fileUrl: l.fileUrl && l.fileUrl.startsWith('r2:') ? '/api/file?lesson=' + l.id : await resolveUrl(l.fileUrl),
+              done: done.has(l.id)
+            }))
+          };
+        }));
+        const all = modules.filter(m => !m.locked).flatMap(m => m.lessons);
+        const materials = MATERIALS.map(mat => ({
+          level: mat.level, title: mat.title, locked: !canAccessLevel(user, mat.level),
+          url: canAccessLevel(user, mat.level) ? '/api/material?key=' + encodeURIComponent(mat.key) : ''
+        }));
+        const bumps = [2, 3].map(level => ({
+          level, name: BUMP_INFO[level].name, price: BUMP_INFO[level].price,
+          owned: canAccessLevel(user, level),
+          checkoutUrl: BUMP_CHECKOUTS[level] + (BUMP_CHECKOUTS[level].includes('?') ? '&' : '?') + 'email=' + encodeURIComponent(user.email)
+        }));
+        return send(res, 200, { user: publicUser(user), modules, materials, bumps, totalLessons: all.length, doneLessons: all.filter(l => l.done).length });
       }
       if (p === '/api/progress' && req.method === 'POST') {
         const { lessonId, done } = await jsonBody(req);
@@ -353,6 +417,22 @@ async function handler(req, res) {
         const body = await readBody(req, 300 * 1024 * 1024);
         fs.writeFileSync(path.join(store.uploadsDir, objectPath), body);
         return send(res, 200, { ok: true, url: '/uploads/' + objectPath });
+      }
+      // Admin: quem comprou cada bump
+      if (p === '/api/admin/bumps' && req.method === 'GET') {
+        const [orders, students] = await Promise.all([store.listOrders(), store.listStudents()]);
+        const byEmail = new Map(students.map(u => [u.email, u]));
+        const rows = orders.map(o => ({
+          email: o.email, name: byEmail.get(o.email)?.name || '', level: o.level,
+          product: o.level === 1 ? 'Desafio Pilates Cristão' : BUMP_INFO[o.level].name,
+          status: o.status, amount: o.amount, occurredAt: o.occurredAt,
+          accessLevel: byEmail.get(o.email)?.level ?? null
+        }));
+        const summary = [1, 2, 3].map(level => ({
+          level, product: level === 1 ? 'Desafio Pilates Cristão' : BUMP_INFO[level].name,
+          paid: rows.filter(r => r.level === level && r.status === 'paid').length
+        }));
+        return send(res, 200, { orders: rows, summary });
       }
       // Admin: alunas
       if (p === '/api/admin/students' && req.method === 'GET') {
