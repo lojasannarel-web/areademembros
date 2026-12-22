@@ -2,6 +2,9 @@ const crypto = require('crypto');
 const TEST_PRODUCT_ID = 'f66304cf-ed1d-46a1-9a1a-8dac1403d020';
 const PRODUCTS = new Map([
   [TEST_PRODUCT_ID,1],
+  ['e26d6a91-7fe8-4eb8-9008-5a3fd4a1245b',1],
+  ['1c398125-9e41-4d0a-96d9-11068a8ced7e',4],
+  ['7af686e8-ceec-4d97-b894-5e15c46542d0',5],
   ['4ecc5877-5fac-4da0-8981-3765159c7b04',1],
   ['59da3182-fde3-4769-9349-35eb5a4b36e7',2],
   ['47ae2243-eb84-4039-be2f-d92eb9c6e3a6',3]
@@ -76,7 +79,7 @@ async function handleEvent(store,req,raw,hashPassword){
 }
 async function recordQuiz(store,payload){
   if(store.mode!=='supabase')return false;
-  const {session,sequence,event,question,answer,stage,version=1}=payload;
+  const {session,sequence,event,question,answer,stage,offer,version=1}=payload;
   if(![1,2,3].includes(version)||!UUID.test(session||'')||!Number.isInteger(sequence)||sequence<1||sequence>999||!EVENTS.has(event))return false;
   const maxQuestion=version>=2?14:8;
   const isQuestion=event==='question_shown'||event==='answer';
@@ -87,11 +90,12 @@ async function recordQuiz(store,payload){
       if(!Number.isFinite(answer)||answer<rule.min||answer>rule.max||(rule.integer&&!Number.isInteger(answer)))return false;
     }else if(!Number.isInteger(answer)||answer<0||answer>=QUIZ_OPTIONS[version][question-1])return false;
   }
+  if(offer!=null&&(event!=='checkout'||!['basic','complete'].includes(offer)))return false;
   if(event==='exit'&&(!EVENTS.has(stage)||(question!=null&&(!Number.isInteger(question)||question<1||question>maxQuestion))))return false;
   await store.rest('POST','/rest/v1/quiz_events',{
     session,sequence,event,quiz_version:version,
     question:isQuestion||event==='exit'?(question??null):null,
-    answer:event==='answer'?answer:null,stage:event==='exit'?stage:null
+    answer:event==='answer'?answer:null,stage:event==='exit'?stage:null,offer:event==='checkout'?(offer??null):null
   },{Prefer:'resolution=ignore-duplicates'});
   return true;
 }
