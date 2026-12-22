@@ -530,10 +530,10 @@ function telaLogin(msg){
     <div class="login-body">
       <span class="selo">Suas manhãs com Deus</span>
       <h1>Que bom te ver por aqui</h1>
-      <p>Entra com seu e-mail e sua senha para ver suas aulas.</p>
+      <p>Entra com seu Gmail e sua senha para ver suas aulas. Seu acesso fica guardado no seu Gmail.</p>
       ${msg?`<div class="erro" role="alert">${esc(msg)}</div>`:''}
       <form id="formLogin">
-        <div class="campo"><label for="email">Seu e-mail</label><input type="email" id="email" name="email" required autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="voce@exemplo.com…"></div>
+        <div class="campo"><label for="email">Seu Gmail</label><input type="email" id="email" name="email" required autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="voce@gmail.com…"></div>
         <div class="campo"><label for="senha">Sua senha</label><input type="password" id="senha" name="password" required autocomplete="current-password"></div>
         <button class="btn" type="submit" id="btnEntrar">Entrar nas minhas aulas</button>
       </form>
@@ -709,7 +709,7 @@ function mostrarPopupSalvar(){
   fundo.innerHTML=`<section class="popup-salvar" role="dialog" aria-modal="true" aria-labelledby="popupSalvarTitulo" aria-describedby="popupSalvarTexto">
     <img class="popup-flor" src="/api/icon?size=192&v=2" alt="" width="104" height="104">
     <h2 id="popupSalvarTitulo">Guarde o que você comprou</h2>
-    <p id="popupSalvarTexto">Salve o Pilates Cristão na tela do seu celular. Assim você não perde o acesso e toda manhã entra tocando na flor 🌺, sem caçar link no WhatsApp.</p>
+    <p id="popupSalvarTexto">Seu acesso fica guardado no seu Gmail. Se perder o link, entra de novo com seu Gmail e sua senha. Salvando o app, você não perde o que comprou e toda manhã entra tocando na flor 🌺, sem caçar link no WhatsApp.</p>
     <p class="popup-tempo">Leva menos de um minuto e eu te mostro passo a passo.</p>
     <div class="popup-acoes">
       <button type="button" class="btn" id="popupSalvarBotao" onclick="irSalvarPeloPopup()">Salvar no meu celular</button>
@@ -941,7 +941,7 @@ function telaPerfil(){
     <div class="dado"><small>Seu acesso</small>${me.level>=3?'Desafio completo, com os dois complementos':me.level===2?'Desafio com o complemento 1':'Desafio Pilates Cristão'}</div>
     <div class="dado"><small>Aulas feitas</small>${content.doneLessons} de ${content.totalLessons}</div>
   </section>
-  <section class="modulo"><h2>App na tela do celular</h2><p class="desc">Guarde o Pilates Cristão na tela do seu celular e abra toda manhã com um toque, sem procurar link.</p>
+  <section class="modulo"><h2>App na tela do celular</h2><p class="desc">Seu acesso fica guardado no seu Gmail. Com o app salvo, você abre toda manhã tocando na flor, sem procurar link.</p>
     <button type="button" class="btn" onclick="reverTutorial()">Ver como salvar no celular</button></section>
   <section class="modulo"><h2>Trocar minha senha</h2><p class="desc">Escolha uma senha fácil de lembrar e guarde com carinho.</p>
     <div id="senhaMsg" aria-live="polite"></div><form id="formSenha">
@@ -949,7 +949,7 @@ function telaPerfil(){
     <div class="campo"><label for="senhaNova">Nova senha</label><input type="password" id="senhaNova" name="new-password" autocomplete="new-password" required></div>
     <div class="campo"><label for="senhaNova2">Repita a nova senha</label><input type="password" id="senhaNova2" name="new-password-confirm" autocomplete="new-password" required></div>
     <button class="btn" type="submit" id="btnSenha">Trocar senha</button></form></section>
-  <section class="modulo"><h2>Sair da conta</h2><p class="desc">Você pode entrar de novo quando quiser com seu e-mail e sua senha.</p>
+  <section class="modulo"><h2>Sair da conta</h2><p class="desc">Você pode entrar de novo quando quiser com seu Gmail e sua senha.</p>
     <button type="button" class="btn2" onclick="sair()">Sair</button></section>`;
 }
 function render(){
