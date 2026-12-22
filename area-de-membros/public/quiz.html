@@ -79,8 +79,13 @@ function checkoutUrl(base,params,callback){
 }
 
 if(CONFIG.showIllustrations){const illustrations=new Image();illustrations.src='/quiz-illustracoes.png'}
+const intro=[
+"🔥 Quer <strong>destravar o corpo</strong> sem precisar de <strong>academia</strong>? 🔥",
+"Se você quer voltar a se movimentar com <strong>disposição</strong>, aliviar o <strong>joelho</strong> e a <strong>coluna</strong> com pilates <strong>em pé em casa</strong>, tenho algo especial para você.",
+"Em <strong>poucos minutos por manhã</strong>, encostada na <strong>parede</strong>, sem descer no chão, você sente a diferença em <strong>21 dias</strong>."
+];
 const questions=[
-{html:"Qual a sua idade? 🌸",options:["40 a 49 anos","50 a 59 anos","60 a 69 anos","70 ou mais"]},
+{html:"👉 Antes de te mostrar como, me conta: <strong>qual a sua idade?</strong>",options:["40 a 49 anos","50 a 59 anos","60 a 69 anos","70 ou mais"]},
 {html:"Legal, e qual é seu principal objetivo com o pilates?",options:["Destravar o corpo","Aliviar o joelho e a coluna","Ter mais disposição","Perder barriga","Melhorar a saúde"]},
 {html:"Você já praticou Pilates antes?",options:["Sim, regularmente","Algumas vezes, sem frequência","Nunca fiz"]},
 {html:"E como está sua flexibilidade hoje?",options:["Sou flexível","Mais ou menos flexível","Não sou flexível"]},
@@ -187,11 +192,9 @@ async function vsl(){
   video.src=CONFIG.vsl.src;video.poster=CONFIG.vsl.poster;video.addEventListener("play",()=>record("vsl_play"),{once:true});record("vsl_shown");scroll();await new Promise(resolve=>video.addEventListener("ended",resolve,{once:true}));
 }
 async function begin(){
-  record("opening");
+  record("opening");for(const message of intro)await say(message);
   for(let i=0;i<questions.length;i++){
-    const q=questions[i];
-    if(i===0){const {bubble}=makeRow();bubble.innerHTML=q.html;scroll()}
-    else await say(q.html);
+    const q=questions[i];await say(q.html);
     record("question_shown",{question:i+1});
     const answer=q.number?await numberInput(q.number):await choose(q.options,q.pictures);
     if(i===0){record("quiz_start");track("QuizStart")}
