@@ -78,7 +78,7 @@ details{background:var(--paper);border:1px solid var(--line);border-radius:16px;
 summary{font-weight:850;cursor:pointer;font-size:19px}
 .guarantee{background:#eef6ef;border:2px dashed var(--green);border-radius:20px;padding:20px;text-align:center;margin:16px 0}
 .graph{background:linear-gradient(180deg,#fffdf8,#fff7ea);border:1px solid var(--line);border-radius:20px 20px 20px 7px;padding:14px 10px 10px;margin:12px 0 2px;overflow:hidden;box-shadow:inset 0 1px 0 #fff}.graph svg{display:block;width:100%;height:auto}.graph .area{opacity:0}.graph .line{stroke-dasharray:430;stroke-dashoffset:430}.graph .dot{transform-box:fill-box;transform-origin:center;transform:scale(0)}.graph .fade{opacity:0}.screen.on .graph .area{animation:graphArea 1.1s ease .55s forwards}.screen.on .graph .line{animation:graphDraw 1.7s cubic-bezier(.22,.8,.25,1) .15s forwards}.screen.on .graph .dot{animation:graphDot .45s cubic-bezier(.2,1.6,.4,1) forwards}.screen.on .graph .d1{animation-delay:.25s}.screen.on .graph .d2{animation-delay:.72s}.screen.on .graph .d3{animation-delay:1.18s}.screen.on .graph .d4{animation-delay:1.62s}.screen.on .graph .fade{animation:graphFade .7s ease 1.35s forwards}@keyframes graphDraw{to{stroke-dashoffset:0}}@keyframes graphArea{to{opacity:1}}@keyframes graphDot{to{transform:scale(1)}}@keyframes graphFade{to{opacity:1}}.graph-note{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:750;color:var(--muted);padding:2px 4px 0}.milestones{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.milestone{background:#fff;border:1px solid var(--line);border-radius:15px;padding:11px 12px}.milestone b{display:block;color:var(--terra2);font-size:15px}.milestone span{font-size:16px;font-weight:700;line-height:1.3;display:block}.legend span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 11px 6px 8px}.legend small{color:var(--muted);font-size:13px;font-weight:800}@media(prefers-reduced-motion:reduce){.graph .area,.graph .fade{opacity:1!important;animation:none!important}.graph .line{stroke-dashoffset:0!important;animation:none!important}.graph .dot{transform:scale(1)!important;animation:none!important}}
-footer{color:var(--muted);font-size:14px;text-align:center;padding:28px 0 130px}
+.value-list{list-style:none;padding:0;margin:14px 0 0}.value-list li{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px dashed var(--line)}.value-list li:first-child{border-top:0}.value-list .name{font-weight:800;line-height:1.35}.value-list .desc{display:block;color:var(--muted);font-size:15px;font-weight:650;margin-top:2px}.value-price{text-align:right;white-space:nowrap}.value-price s{display:block;color:#9a8069;font-weight:750}.value-price b{color:var(--green);font-size:18px}.value-price .paid{color:var(--terra2)}.bonus-tag{display:inline-block;background:#eef6ef;color:var(--green2);border:1px solid #bcd8c3;border-radius:99px;padding:2px 8px;font-size:12px;font-weight:900;letter-spacing:.3px;margin-left:5px;vertical-align:2px}.value-total{background:#fff7ea;border:2px dashed var(--gold);border-radius:16px;padding:14px;margin-top:14px;text-align:center}.value-total s{color:#9a8069;font-weight:850}.value-total strong{color:var(--terra2);font-size:24px}.discount{display:inline-block;background:var(--terra);color:#fff;border-radius:99px;padding:3px 9px;font-size:13px;font-weight:900;margin-left:6px}footer{color:var(--muted);font-size:14px;text-align:center;padding:28px 0 130px}
 @media(max-width:380px){h1{font-size:30px}.hero-img img{height:300px}.vsl img{height:390px}}
 </style>
 </head>
@@ -266,24 +266,33 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:28px 0 130px}
 <div class="item"><img src="/eliana.png" alt="Eliana guiando as aulas"><div><h3>Aulas guiadas passo a passo</h3><p>Leve, em pé, com apoio.</p></div></div>
 </div>
 <div class="card"><h3>Na oferta Básica você recebe:</h3>
-<ul class="check">
-<li>✅ <strong>Desafio Pilates Cristão</strong></li>
-<li>✅ <strong>Destrava 21</strong></li>
-<li>✅ <strong>Biblioteca de Movimentos na Parede</strong></li>
-<li>✅ <strong>Mapa das 21 Manhãs</strong></li>
-<li>✅ <strong>Manhãs com Deus</strong></li>
-<li>✅ <strong>Mais de 10 horas</strong> de aulas em vídeo</li>
-<li>✅ Acesso para sempre, sem assinatura</li>
-</ul></div>
-<div class="card"><h3>Na oferta Completa, tudo isso e mais:</h3>
-<ul class="check">
-<li>✅ <strong>Aperta o Play</strong>, 21 áudios</li>
-<li>✅ <strong>SOS Joelho e Coluna</strong></li>
-<li>✅ <strong>Destrava Coluna em 30 Dias</strong></li>
-<li>✅ <strong>Pernas Firmes</strong> e <strong>Barriga Leve</strong></li>
-<li>✅ <strong>365 Dias de Devocional</strong> com as Mulheres da Bíblia</li>
-<li>✅ <strong>Orações pela Família</strong></li>
-</ul></div>
+<p><strong>O produto principal tem preço. Todo o resto vai de bônus, de graça hoje.</strong></p>
+<ul class="value-list">
+<li><span class="name">🌅 Desafio Pilates Cristão<span class="desc">Produto principal, suas 21 manhãs na parede</span></span><span class="value-price"><s>De R$97,00</s><b class="paid">Por R$19,90</b><span class="discount">79% OFF</span></span></li>
+<li><span class="name">🎁 Destrava 21 <span class="bonus-tag">BÔNUS GRÁTIS</span></span><span class="value-price"><s>R$47,00</s><b>GRÁTIS</b></span></li>
+<li><span class="name">🎁 Biblioteca de Movimentos na Parede <span class="bonus-tag">BÔNUS GRÁTIS</span></span><span class="value-price"><s>R$39,00</s><b>GRÁTIS</b></span></li>
+<li><span class="name">🎁 Mapa das 21 Manhãs <span class="bonus-tag">BÔNUS GRÁTIS</span></span><span class="value-price"><s>R$29,00</s><b>GRÁTIS</b></span></li>
+<li><span class="name">🎁 Manhãs com Deus <span class="bonus-tag">BÔNUS GRÁTIS</span></span><span class="value-price"><s>R$39,00</s><b>GRÁTIS</b></span></li>
+<li><span class="name">🎁 Mais de 10 horas de aulas em vídeo <span class="bonus-tag">BÔNUS GRÁTIS</span><span class="desc">45 aulas para assistir no celular</span></span><span class="value-price"><s>R$97,00</s><b>GRÁTIS</b></span></li>
+<li><span class="name">♾️ Acesso para sempre<span class="desc">Sem assinatura, sem pagar todo mês</span></span><span class="value-price"><b>INCLUÍDO</b></span></li>
+</ul>
+<div class="value-total">Tudo isso vale <s>R$348,00</s><br>Hoje você paga só <strong>R$19,90</strong> uma vez.</div>
+</div>
+<div class="card"><h3>Na oferta Completa, tudo isso e mais bônus grátis:</h3>
+<p><strong>Você continua pagando só pelo produto principal. Estes também vão de graça hoje.</strong></p>
+<ul class="value-list">
+<li><span class="name">🌅 Desafio Pilates Cristão<span class="desc">Produto principal, suas 21 manhãs na parede</span></span><span class="value-price"><s>De R$97,00</s><b class="paid">Por R$24,90</b><span class="discount">74% OFF</span></span></li>
+<li><span class="name">🎁 Todos os bônus da Básica <span class="bonus-tag">BÔNUS GRÁTIS</span><span class="desc">Destrava 21, Biblioteca, Mapa, Manhãs com Deus e aulas</span></span><span class="value-price"><s>R$251,00</s><b>GRÁTIS</b></span></li>
+<li><span class="name">🎁 Aperta o Play, 21 áudios <span class="bonus-tag">BÔNUS GRÁTIS</span></span><span class="value-price"><s>R$47,00</s><b>GRÁTIS</b></span></li>
+<li><span class="name">🎁 SOS Joelho e Coluna <span class="bonus-tag">BÔNUS GRÁTIS</span></span><span class="value-price"><s>R$39,00</s><b>GRÁTIS</b></span></li>
+<li><span class="name">🎁 Destrava Coluna em 30 Dias <span class="bonus-tag">BÔNUS GRÁTIS</span></span><span class="value-price"><s>R$47,00</s><b>GRÁTIS</b></span></li>
+<li><span class="name">🎁 Pernas Firmes <span class="bonus-tag">BÔNUS GRÁTIS</span></span><span class="value-price"><s>R$37,00</s><b>GRÁTIS</b></span></li>
+<li><span class="name">🎁 Barriga Leve <span class="bonus-tag">BÔNUS GRÁTIS</span></span><span class="value-price"><s>R$37,00</s><b>GRÁTIS</b></span></li>
+<li><span class="name">🎁 365 Dias de Devocional <span class="bonus-tag">BÔNUS GRÁTIS</span><span class="desc">Com as Mulheres da Bíblia</span></span><span class="value-price"><s>R$49,00</s><b>GRÁTIS</b></span></li>
+<li><span class="name">🎁 Orações pela Família <span class="bonus-tag">BÔNUS GRÁTIS</span></span><span class="value-price"><s>R$39,00</s><b>GRÁTIS</b></span></li>
+</ul>
+<div class="value-total">Tudo isso vale <s>R$643,00</s><br>Hoje você paga só <strong>R$24,90</strong> uma vez.</div>
+</div>
 </section>
 
 <!-- 7 CARD DA OFERTA -->
@@ -295,7 +304,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:28px 0 130px}
 <span class="seal">⭐ MAIS ESCOLHIDA</span>
 <h3>Oferta Completa</h3>
 <p>Tudo da Básica, e muito mais.</p>
-<div class="price">R$24,90 <small>pagamento único</small></div>
+<p><s>Valor total R$643,00</s> <span class="discount">96% OFF</span></p><div class="price">R$24,90 <small>pagamento único</small></div>
 <p><strong>Só R$5 a mais</strong> que a Básica, por tudo isso.</p>
 <a class="btn" id="buy-complete" href="https://pay.cakto.com.br/34oka5e">QUERO A COMPLETA 👉</a>
 <p class="micro">Pix ou cartão. Acesso liberado no seu Gmail.</p>
@@ -304,7 +313,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:28px 0 130px}
 <article class="offer">
 <h3>Oferta Básica</h3>
 <p>21 manhãs + aulas + materiais.</p>
-<div class="price">R$19,90 <small>pagamento único</small></div>
+<p><s>Valor total R$348,00</s> <span class="discount">94% OFF</span></p><div class="price">R$19,90 <small>pagamento único</small></div>
 <a class="btn green" id="buy-basic" href="https://pay.cakto.com.br/9mkb4h3">QUERO A BÁSICA 👉</a>
 <p class="micro">Pix ou cartão. Acesso liberado no seu Gmail.</p>
 </article>
