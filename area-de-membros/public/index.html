@@ -777,7 +777,7 @@ function adminModulos(){
     <div class="campo"><label for="nmTitulo">Título</label><input id="nmTitulo"></div>
     <div class="campo"><label for="nmDesc">Descrição</label><textarea id="nmDesc" rows="2"></textarea></div>
     <div class="linha"><div class="campo"><label for="nmNivel">Nível de acesso</label><select id="nmNivel">
-      <option value="1">1, base R$9,90</option><option value="2">2, completo R$14,90</option><option value="3">3, pacote R$19,90</option></select></div>
+      <option value="1">1, desafio R$19,90</option><option value="2">2, desafio + complemento 1, mais R$9,90</option><option value="3">3, tudo, mais R$14,90</option></select></div>
     <div class="campo"><label for="nmCapa">Capa, subir imagem</label><input type="file" id="nmCapa" accept="image/*"></div></div>
     <button type="button" class="btn" onclick="criarModulo()">Criar módulo</button></div>
   ${content.modules.map(m=>`<div class="cartao">
@@ -831,7 +831,7 @@ function adminAlunas(){
     <div class="linha"><div class="campo"><label for="naNome">Nome</label><input id="naNome" name="name" autocomplete="off"></div>
     <div class="campo"><label for="naEmail">E-mail</label><input id="naEmail" type="email" name="email" autocomplete="off" autocapitalize="none" spellcheck="false"></div></div>
     <div class="linha"><div class="campo"><label for="naFone">WhatsApp</label><input id="naFone" type="tel" name="phone" autocomplete="off" inputmode="tel"></div>
-    <div class="campo"><label for="naNivel">Nível</label><select id="naNivel"><option value="1">1, base</option><option value="2">2, completo</option><option value="3">3, pacote</option></select></div></div>
+    <div class="campo"><label for="naNivel">Nível</label><select id="naNivel"><option value="1">1, desafio R$19,90</option><option value="2">2, desafio + complemento 1, mais R$9,90</option><option value="3">3, tudo, mais R$14,90</option></select></div></div>
     <button type="button" class="btn" onclick="criarAluna()">Criar aluna e gerar senha</button>
     <div id="novaSenha"></div></div>
   <div class="cartao"><h2>Alunas (${alunos.length})</h3>
