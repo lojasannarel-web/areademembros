@@ -150,57 +150,92 @@ table{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}button:active,.card-modulo:hover{transform:none}}
 
-/* Tutorial animado: celular desenhado, loop de 9s, um passo por vez */
-.tutorial{background:var(--surface);border:1px solid var(--line);border-radius:32px;padding:28px 22px;margin-bottom:24px;box-shadow:var(--shadow)}
-.tutorial h2{font-size:27px;line-height:1.2;margin-bottom:8px}
-.tutorial .sub{color:var(--ink60);font-size:18px;margin-bottom:20px}
-.tutorial-grade{display:flex;gap:24px;align-items:center;flex-wrap:wrap;justify-content:center}
-.fone{width:210px;flex:none;background:#2b1c12;border-radius:38px;padding:10px;box-shadow:0 22px 48px rgba(90,45,20,.35)}
-.fone-tela{position:relative;background:linear-gradient(180deg,#fdf6ec,#f6e8d5);border-radius:30px;height:400px;overflow:hidden}
-.fone-notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:74px;height:18px;background:#2b1c12;border-radius:999px;z-index:5}
-.cena{position:absolute;inset:0;padding:44px 16px 16px;opacity:0}
-.cena-1{animation:cena1 9s ease-in-out infinite}
-.cena-2{animation:cena2 9s ease-in-out infinite}
-.cena-3{animation:cena3 9s ease-in-out infinite;background:linear-gradient(165deg,#f3ddba,#e9c493)}
-@keyframes cena1{0%,30%{opacity:1}36%,94%{opacity:0}100%{opacity:1}}
-@keyframes cena2{0%,33%{opacity:0}40%,63%{opacity:1}69%,100%{opacity:0}}
-@keyframes cena3{0%,66%{opacity:0}73%,94%{opacity:1}100%{opacity:0}}
-.barra-navegador{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:13px;color:var(--ink60);display:flex;justify-content:space-between;align-items:center}
-.mini-hero{background:linear-gradient(140deg,#8f3f1f,#b85c33);color:#fff;border-radius:20px;padding:18px 16px;margin-top:16px;font-family:Georgia,serif;font-size:19px;line-height:1.25}
-.mini-linha{height:12px;border-radius:999px;background:rgba(143,90,43,.18);margin-top:14px}
-.mini-linha.curta{width:62%}
-.alvo{position:relative;display:inline-flex;align-items:center;justify-content:center}
-.toque{position:absolute;width:46px;height:46px;border-radius:50%;border:3px solid var(--accent);opacity:0;pointer-events:none}
-.cena-1 .toque{animation:toque1 9s ease-out infinite}
-.cena-2 .toque{animation:toque2 9s ease-out infinite}
-@keyframes toque1{0%,12%{opacity:0;transform:scale(.4)}18%{opacity:1}26%{opacity:0;transform:scale(1.25)}100%{opacity:0}}
-@keyframes toque2{0%,45%{opacity:0;transform:scale(.4)}51%{opacity:1}59%{opacity:0;transform:scale(1.25)}100%{opacity:0}}
-.folha-menu{position:absolute;left:10px;right:10px;bottom:12px;background:#fff;border-radius:24px;padding:14px;box-shadow:0 14px 34px rgba(90,45,20,.25)}
-.folha-menu .item{display:flex;gap:10px;align-items:center;padding:12px 10px;border-radius:14px;font-size:15px;font-weight:600;color:var(--ink80)}
-.folha-menu .item.destaque{background:var(--accentSoft);color:var(--accent2)}
-.grade-apps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 10px;margin-top:8px;text-align:center}
-.app-icone{width:52px;height:52px;margin:0 auto 5px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:25px;background:rgba(255,255,255,.55)}
-.app-nome{font-size:11px;font-weight:700;color:#5b3a22;line-height:1.15}
-.app-novo{animation:nascer 9s cubic-bezier(.2,1.4,.4,1) infinite}
-.app-novo .app-icone{background:linear-gradient(140deg,#8f3f1f,#b85c33);box-shadow:0 10px 22px rgba(143,63,31,.45)}
-@keyframes nascer{0%,70%{transform:scale(.3);opacity:0}78%,94%{transform:scale(1);opacity:1}100%{transform:scale(.3);opacity:0}}
-.passos{flex:1;min-width:250px;list-style:none;display:grid;gap:12px}
-.passos li{display:flex;gap:14px;align-items:flex-start;background:var(--surface2);border:1.5px solid var(--line);border-radius:20px;padding:16px;font-size:18px;line-height:1.4}
-.passos .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px}
-.passos li:nth-child(1){animation:passo1 9s ease-in-out infinite}
-.passos li:nth-child(2){animation:passo2 9s ease-in-out infinite}
-.passos li:nth-child(3){animation:passo3 9s ease-in-out infinite}
-@keyframes passo1{0%,30%{border-color:var(--accent);background:var(--accentSoft)}36%,100%{border-color:var(--line);background:var(--surface2)}}
-@keyframes passo2{0%,33%{border-color:var(--line);background:var(--surface2)}40%,63%{border-color:var(--accent);background:var(--accentSoft)}69%,100%{border-color:var(--line);background:var(--surface2)}}
-@keyframes passo3{0%,66%{border-color:var(--line);background:var(--surface2)}73%,94%{border-color:var(--accent);background:var(--accentSoft)}100%{border-color:var(--line);background:var(--surface2)}}
-.tutorial-acoes{display:grid;gap:12px;margin-top:22px}
+
+/* Tutorial: ensina onde o dedo toca, loop de 12s, 4 cenas, pausa em cada uma */
+.conteudo{padding-bottom:176px}
+.tutorial{background:var(--surface);border:1.5px solid var(--line);border-radius:18px 40px 18px 40px;padding:28px 22px 24px;margin-bottom:28px;box-shadow:6px 8px 0 rgba(143,90,43,.14)}
+.tutorial h2{font-size:29px;line-height:1.18;margin-bottom:10px}
+.tutorial .sub{color:var(--ink80);font-size:19px;line-height:1.45;margin-bottom:18px}
+.qual-celular{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+.qual-celular span{font-weight:800;font-size:17px}
+.qual-celular button{flex:1;min-width:130px;min-height:56px;border-radius:14px;border:2px solid rgba(143,90,43,.35);background:#fff;font-size:18px;font-weight:800;color:var(--ink80)}
+.qual-celular button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.tutorial-grade{display:flex;gap:26px;align-items:flex-start;flex-wrap:wrap;justify-content:center}
+.fone-col{flex:none;text-align:center}
+.fone{width:238px;background:#2b1c12;border-radius:40px;padding:10px;box-shadow:0 22px 48px rgba(90,45,20,.35);margin:0 auto}
+.fone-tela{position:relative;background:#fdf6ec;border-radius:32px;height:452px;overflow:hidden;text-align:left}
+.fone-notch{position:absolute;top:7px;left:50%;transform:translateX(-50%);width:76px;height:18px;background:#2b1c12;border-radius:999px;z-index:9}
+.fone-legenda{margin-top:12px;font-size:16px;font-weight:700;color:var(--ink60)}
+.cena{position:absolute;inset:0;padding:36px 14px 14px;opacity:0;pointer-events:none}
+.cena-1{animation:cena1 12s ease-in-out infinite}
+.cena-2{animation:cena2 12s ease-in-out infinite}
+.cena-3{animation:cena3 12s ease-in-out infinite}
+.cena-4{animation:cena4 12s ease-in-out infinite;background:#f3ddba}
+@keyframes cena1{0%,21%{opacity:1}25%,96%{opacity:0}100%{opacity:1}}
+@keyframes cena2{0%,24%{opacity:0}28%,46%{opacity:1}50%,100%{opacity:0}}
+@keyframes cena3{0%,49%{opacity:0}53%,71%{opacity:1}75%,100%{opacity:0}}
+@keyframes cena4{0%,74%{opacity:0}78%,96%{opacity:1}100%{opacity:0}}
+.status{display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:var(--ink60);padding:0 4px 8px}
+.barra-topo{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 8px 8px 14px;font-size:13px;color:var(--ink60);display:flex;justify-content:space-between;align-items:center}
+.pontinhos{position:relative;width:44px;height:44px;flex:none;border-radius:50%;background:var(--accentSoft);color:var(--ink);font-size:26px;font-weight:900;display:flex;align-items:center;justify-content:center;line-height:1}
+.mini-area{margin-top:16px}
+.mini-hero{background:#9c4423;color:#fff;border-radius:18px;padding:18px 16px;font-family:Georgia,serif;font-size:21px;line-height:1.25}
+.mini-botao{margin-top:14px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;font-size:16px;font-weight:800;color:var(--accent2);text-align:center}
+.mini-salvar{position:relative;margin-top:14px;background:var(--green);color:#fff;border-radius:14px;padding:17px 10px;font-size:18px;font-weight:900;text-align:center}
+.barra-baixo{position:absolute;left:12px;right:12px;bottom:12px;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;font-size:20px;color:var(--ink60)}
+.compartilhar{position:relative;width:52px;height:52px;border-radius:50%;background:var(--accentSoft);color:var(--accent2);display:flex;align-items:center;justify-content:center}
+.compartilhar svg{width:27px;height:27px}
+.dedo{position:absolute;right:-14px;bottom:-14px;width:52px;height:52px;border-radius:50%;background:rgba(180,85,45,.28);border:3px solid var(--accent);z-index:6}
+.dedo:after{content:"";position:absolute;inset:15px;border-radius:50%;background:var(--accent)}
+.cena-1 .dedo{animation:dedo1 12s ease-in-out infinite}
+.cena-2 .dedo{animation:dedo2 12s ease-in-out infinite}
+.cena-3 .dedo{animation:dedo3 12s ease-in-out infinite}
+@keyframes dedo1{0%,7%{transform:scale(1.35);opacity:0}11%{transform:scale(.82);opacity:1}15%,21%{transform:scale(1.15);opacity:1}25%,100%{opacity:0}}
+@keyframes dedo2{0%,32%{transform:scale(1.35);opacity:0}36%{transform:scale(.82);opacity:1}40%,46%{transform:scale(1.15);opacity:1}50%,100%{opacity:0}}
+@keyframes dedo3{0%,57%{transform:scale(1.35);opacity:0}61%{transform:scale(.82);opacity:1}65%,71%{transform:scale(1.15);opacity:1}75%,100%{opacity:0}}
+.toque-aqui{position:absolute;z-index:7;background:var(--ink);color:#fff;font-size:14px;font-weight:900;padding:7px 11px;border-radius:999px;white-space:nowrap}
+.folha-menu{position:absolute;left:10px;right:10px;bottom:12px;background:#fff;border-radius:24px;padding:12px;box-shadow:0 14px 34px rgba(90,45,20,.28);animation:folha 12s ease-out infinite}
+@keyframes folha{0%,25%{transform:translateY(46px)}31%,100%{transform:none}}
+.folha-menu .item{position:relative;display:flex;gap:10px;align-items:center;padding:15px 12px;border-radius:14px;font-size:16px;font-weight:700;color:var(--ink60);line-height:1.25}
+.folha-menu .item.destaque{background:#fde9d8;border:2.5px solid var(--accent);color:var(--ink);font-size:17px;font-weight:900}
+.folha-menu .item .sinal{font-size:21px;font-weight:900;color:var(--accent2);flex:none}
+.veu{position:absolute;inset:0;background:rgba(51,36,26,.38)}
+.caixa-confirma{position:absolute;left:16px;right:16px;top:128px;background:#fff;border-radius:24px;padding:20px 16px 16px;box-shadow:0 16px 36px rgba(90,45,20,.3);text-align:center}
+.caixa-confirma .icone-app{width:62px;height:62px;margin:0 auto 10px;border-radius:17px;background:#9c4423;color:#fff;font-size:31px;display:flex;align-items:center;justify-content:center}
+.caixa-confirma b{font-size:18px;line-height:1.3;display:block}
+.caixa-confirma p{color:var(--ink60);font-size:15px;margin:7px 0 16px;line-height:1.35}
+.confirma-botoes{display:flex;gap:10px}
+.confirma-botoes span{flex:1;padding:14px 6px;border-radius:13px;font-size:16px;font-weight:800;background:var(--bg2);color:var(--ink60)}
+.confirma-botoes .sim{position:relative;background:var(--green);color:#fff;font-size:17px}
+.grade-apps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 8px;margin-top:16px;text-align:center}
+.app-icone{width:56px;height:56px;margin:0 auto 6px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:27px;background:#fffdf9;box-shadow:0 3px 0 rgba(143,90,43,.18)}
+.app-nome{font-size:12px;font-weight:800;color:#5b3a22;line-height:1.15}
+.app-novo{animation:nascer 12s cubic-bezier(.2,1.4,.4,1) infinite}
+.app-novo .app-nome{font-size:13px;color:var(--ink)}
+@keyframes nascer{0%,76%{transform:scale(.3);opacity:0}82%,96%{transform:scale(1);opacity:1}100%{transform:scale(.3);opacity:0}}
+.pronto-faixa{margin-top:22px;background:#fffdf9;border-radius:16px;padding:14px;text-align:center;font-size:17px;font-weight:900;color:var(--green)}
+.passos{flex:1;min-width:258px;list-style:none;display:grid;gap:12px}
+.passos li{display:flex;gap:14px;align-items:flex-start;background:var(--surface2);border:2px solid var(--line);border-radius:14px 22px 14px 22px;padding:17px;font-size:19px;line-height:1.42;color:var(--ink80)}
+.passos .n{flex:none;width:40px;height:40px;border-radius:50%;background:var(--green);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:19px}
+.passos li:nth-child(1){animation:passo1 12s ease-in-out infinite}
+.passos li:nth-child(2){animation:passo2 12s ease-in-out infinite}
+.passos li:nth-child(3){animation:passo3 12s ease-in-out infinite}
+.passos li:nth-child(4){animation:passo4 12s ease-in-out infinite}
+@keyframes passo1{0%,21%{border-color:var(--accent);background:#fde9d8;color:var(--ink)}25%,100%{border-color:var(--line);background:var(--surface2)}}
+@keyframes passo2{0%,24%{border-color:var(--line);background:var(--surface2)}28%,46%{border-color:var(--accent);background:#fde9d8;color:var(--ink)}50%,100%{border-color:var(--line);background:var(--surface2)}}
+@keyframes passo3{0%,49%{border-color:var(--line);background:var(--surface2)}53%,71%{border-color:var(--accent);background:#fde9d8;color:var(--ink)}75%,100%{border-color:var(--line);background:var(--surface2)}}
+@keyframes passo4{0%,74%{border-color:var(--line);background:var(--surface2)}78%,96%{border-color:var(--green);background:var(--greenSoft);color:var(--ink)}100%{border-color:var(--line);background:var(--surface2)}}
+.tutorial-acoes{display:grid;gap:12px;margin-top:24px}
+.tutorial-acoes .btn{min-height:66px;font-size:20px}
+.tutorial-acoes .linha-acoes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tutorial-acoes .linha-acoes button{min-height:60px;font-size:18px;width:100%}
 .tutorial-curto{display:flex;gap:16px;align-items:center;background:var(--greenSoft);border:1px solid rgba(74,103,65,.25);border-radius:24px;padding:20px;margin-bottom:24px;flex-wrap:wrap}
 .tutorial-curto p{flex:1;min-width:220px;font-size:18px;font-weight:600;color:var(--green)}
+@media(max-width:640px){.conteudo{padding-bottom:176px}.tutorial{padding:24px 16px 20px}.passos{min-width:0;width:100%}}
 @media (prefers-reduced-motion: reduce){
-.cena,.passos li,.toque,.app-novo{animation:none!important}
-.cena-1,.cena-2{display:none}
-.cena-3{opacity:1}
-.app-novo{opacity:1;transform:none}
+.cena,.passos li,.dedo,.app-novo,.folha-menu{animation:none!important}
+.cena-1,.cena-2,.cena-3{display:none}
+.cena-4{opacity:1}.app-novo{opacity:1;transform:none}.dedo{display:none}
 }
 
 /* Identidade própria: manhã quente brasileira, papel, terracota, verde de planta.
@@ -215,11 +250,6 @@ body{background:#f7ead6;background-image:radial-gradient(rgba(143,90,43,.07) 1px
 .login-card{border-radius:18px 40px 18px 40px;box-shadow:8px 10px 0 rgba(143,90,43,.16)}
 .login-body .selo{text-transform:none;letter-spacing:0;font-family:Georgia,serif;font-style:italic;font-size:16px;background:none;padding:0;color:var(--green)}
 .topo .marca .dot{background:#9c4423;border-radius:50% 50% 50% 8px;box-shadow:none}
-.tutorial{border-radius:18px 40px 18px 40px;box-shadow:6px 8px 0 rgba(143,90,43,.14)}
-.passos li{border-radius:14px 22px 14px 22px}
-.passos .n{background:var(--green)}
-.mini-hero{background:#9c4423}
-.app-novo .app-icone{background:#9c4423;box-shadow:0 4px 0 rgba(111,47,22,.5)}
 .continuar,.modulo,.acordeao{border-radius:16px 32px 16px 32px;box-shadow:4px 6px 0 rgba(143,90,43,.10)}
 .card-modulo{border-radius:16px 32px 16px 32px}
 .secao-titulo{font-style:italic}
@@ -384,70 +414,106 @@ async function instalarApp(){
 }
 window.addEventListener('beforeinstallprompt',(e)=>{ e.preventDefault(); conviteInstalar=e; if(secao==='inicio') render(); });
 window.addEventListener('appinstalled',()=>{ conviteInstalar=null; marcarSalvo(); });
+let platTutorial=null;
+function escolherPlat(p){ platTutorial=p; render(); }
 function foneTutorial(plat){
-  const alvoCena1=plat==='iphone'
-    ? '<span class="alvo" aria-hidden="true"><span style="font-size:22px">⬆️</span><span class="toque"></span></span>'
-    : '<span class="alvo" aria-hidden="true"><span style="font-size:20px;font-weight:800">⋮</span><span class="toque"></span></span>';
-  return `<div class="fone" aria-hidden="true"><div class="fone-tela"><div class="fone-notch"></div>
-    <div class="cena cena-1">
-      <div class="barra-navegador"><span>🔒 pilates cristão</span>${alvoCena1}</div>
-      <div class="mini-hero">Bom dia 🌅<br>Suas manhãs com Deus</div>
-      <div class="mini-linha"></div><div class="mini-linha curta"></div><div class="mini-linha"></div>
-    </div>
-    <div class="cena cena-2">
-      <div class="mini-hero">Bom dia 🌅</div>
-      <div class="folha-menu">
-        <div class="item">↗️ Compartilhar</div>
-        <div class="item destaque"><span class="alvo">➕<span class="toque"></span></span> Adicionar à Tela de Início</div>
-        <div class="item">⭐ Favoritos</div>
-      </div>
-    </div>
-    <div class="cena cena-3">
+  const share='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7 8l5-5 5 5"/><path d="M5 13v7h14v-7"/></svg>';
+  const topo = plat==='iphone'
+    ? `<div class="barra-topo"><span>pilates cristão</span><span aria-hidden="true">↻</span></div>`
+    : `<div class="barra-topo"><span>pilates cristão</span><span class="pontinhos">⋮<span class="dedo"></span></span></div>`;
+  const baixo = plat==='iphone'
+    ? `<div class="barra-baixo"><span aria-hidden="true">‹</span><span class="compartilhar">${share}<span class="dedo"></span></span><span aria-hidden="true">▢</span></div><span class="toque-aqui" style="left:50%;bottom:82px;transform:translateX(-50%)">toque aqui, embaixo</span>`
+    : '';
+  const toqueTopo = plat==='iphone' ? '' : '<span class="toque-aqui" style="right:8px;top:118px">toque nos 3 pontinhos</span>';
+  const cena1 = conviteInstalar
+    ? `<div class="status"><span>9:41</span><span>▰▰▰</span></div>${topo}
+       <div class="mini-area"><div class="mini-hero">Bom dia<br>Suas manhãs com Deus</div>
+       <div class="mini-salvar">Salvar o app agora<span class="dedo"></span></div>
+       <span class="toque-aqui" style="left:50%;top:300px;transform:translateX(-50%)">toque neste botão</span></div>`
+    : `<div class="status"><span>9:41</span><span>▰▰▰</span></div>${topo}${toqueTopo}
+       <div class="mini-area"><div class="mini-hero">Bom dia<br>Suas manhãs com Deus</div>
+       <div class="mini-botao">Ir para o Curso</div><div class="mini-botao">Ver materiais</div></div>${baixo}`;
+  const itemCerto = plat==='iphone' ? 'Adicionar à Tela de Início' : 'Adicionar à tela inicial';
+  const cena2 = conviteInstalar
+    ? `<div class="veu"></div><div class="caixa-confirma"><div class="icone-app">🌅</div><b>Instalar o Pilates Cristão?</b><p>Ele fica na tela do seu celular, igual aos outros apps.</p>
+       <div class="confirma-botoes"><span>Agora não</span><span class="sim">Instalar<span class="dedo"></span></span></div></div>
+       <span class="toque-aqui" style="right:14px;top:96px">toque em Instalar</span>`
+    : `<div class="status"><span>9:41</span><span>▰▰▰</span></div>
+       <div class="mini-area"><div class="mini-hero">Bom dia</div></div>
+       <div class="folha-menu">
+         <div class="item"><span class="sinal">☆</span> Guardar nos favoritos</div>
+         <div class="item destaque"><span class="sinal">＋</span><span>${itemCerto}</span><span class="dedo"></span></div>
+         <div class="item"><span class="sinal">↗</span> Compartilhar</div>
+       </div>
+       <span class="toque-aqui" style="left:14px;bottom:196px">toque nesta linha</span>`;
+  const cena3 = conviteInstalar
+    ? `<div class="status"><span>9:41</span><span>▰▰▰</span></div>
+       <div class="mini-area"><div class="mini-hero">Bom dia<br>Suas manhãs com Deus</div>
+       <div class="mini-botao">Guardando o app no seu celular...</div></div>`
+    : `<div class="veu"></div><div class="caixa-confirma"><div class="icone-app">🌅</div><b>Pilates Cristão</b><p>Guardar na tela do seu celular?</p>
+       <div class="confirma-botoes"><span>Cancelar</span><span class="sim">Adicionar<span class="dedo"></span></span></div></div>
+       <span class="toque-aqui" style="right:14px;top:96px">toque em Adicionar</span>`;
+  return `<div class="fone-col"><div class="fone" aria-hidden="true"><div class="fone-tela"><div class="fone-notch"></div>
+    <div class="cena cena-1">${cena1}</div>
+    <div class="cena cena-2">${cena2}</div>
+    <div class="cena cena-3">${cena3}</div>
+    <div class="cena cena-4">
+      <div class="status"><span>9:41</span><span>▰▰▰</span></div>
       <div class="grade-apps">
-        <div><div class="app-icone">📷</div><div class="app-nome">Câmera</div></div>
-        <div><div class="app-icone">💬</div><div class="app-nome">Mensagens</div></div>
-        <div><div class="app-icone">🕐</div><div class="app-nome">Relógio</div></div>
+        <div><div class="app-icone" style="background:#25d366;color:#fff">☎</div><div class="app-nome">WhatsApp</div></div>
         <div class="app-novo"><div class="app-icone">🌅</div><div class="app-nome">Pilates Cristão</div></div>
-        <div><div class="app-icone">📖</div><div class="app-nome">Bíblia</div></div>
+        <div><div class="app-icone">🌻</div><div class="app-nome">Fotos</div></div>
+        <div><div class="app-icone">📷</div><div class="app-nome">Câmera</div></div>
+        <div><div class="app-icone">🕐</div><div class="app-nome">Relógio</div></div>
         <div><div class="app-icone">🎵</div><div class="app-nome">Música</div></div>
       </div>
+      <div class="pronto-faixa">Pronto. Agora é só tocar aqui toda manhã.</div>
     </div>
-  </div></div>`;
+  </div></div><p class="fone-legenda">O círculo laranja mostra onde seu dedo toca.</p></div>`;
 }
 function tutorialHtml(){
   const estado=tutorialEstado();
   if(estado==='salvo'){
-    return `<section class="tutorial-curto"><p>✅ Pronto, o app já está salvo no seu celular. É só tocar no ícone Pilates Cristão toda manhã.</p>
+    return `<section class="tutorial-curto"><p>Pronto, o Pilates Cristão já está guardado no seu celular. Toda manhã, toque no desenho do nascer do sol.</p>
       <button type="button" class="btn2" onclick="irPara('curso')">Ir para o Curso</button></section>`;
   }
   if(estado==='oculto'){
-    return `<section class="tutorial-curto"><p>📱 Quer salvar o app na tela do celular para abrir com um toque?</p>
-      <button type="button" class="btn2" onclick="reverTutorial()">Ver como salvar</button>
+    return `<section class="tutorial-curto"><p>Quer guardar o Pilates Cristão na tela do celular, para abrir com um toque?</p>
+      <button type="button" class="btn2" onclick="reverTutorial()">Ver como guardar</button>
       <button type="button" class="btn2" onclick="irPara('curso')">Ir para o Curso</button></section>`;
   }
-  const plat=plataforma();
-  const passos=plat==='iphone'
-    ? ['Toque no botão de <strong>compartilhar</strong>, o quadradinho com a seta para cima, na barra do navegador. ⬆️',
-       'Role um pouco e toque em <strong>Adicionar à Tela de Início</strong>. ➕',
-       'Toque em <strong>Adicionar</strong> e pronto: o ícone <strong>Pilates Cristão</strong> aparece na sua tela. 🌅']
-    : plat==='android'
-    ? [conviteInstalar?'Toque no botão <strong>Salvar o app agora</strong> aqui embaixo. 📲':'Toque nos <strong>três pontinhos</strong> no canto do navegador. ⋮',
-       conviteInstalar?'Confirme em <strong>Instalar</strong> na janelinha que abrir. ✅':'Toque em <strong>Adicionar à tela inicial</strong> ou <strong>Instalar app</strong>. ➕',
-       'Pronto: o ícone <strong>Pilates Cristão</strong> fica na sua tela, igual aos outros apps. 🌅']
-    : ['Abra esta página no navegador do seu celular. 📱',
-       'No menu do navegador, toque em <strong>Adicionar à tela inicial</strong>. ➕',
-       'Pronto: o ícone <strong>Pilates Cristão</strong> fica na sua tela, igual aos outros apps. 🌅'];
-  return `<section class="tutorial" aria-label="Como salvar o app no celular">
-    <h2>Salve o app no seu celular</h2>
-    <p class="sub">Aí toda manhã é só tocar no ícone, sem caçar link no WhatsApp. Olha só:</p>
+  const detectada=plataforma();
+  const plat=platTutorial||(detectada==='outro'?'android':detectada);
+  const passos=conviteInstalar
+    ? ['Toque no botão verde <strong>Salvar o app agora</strong>, aqui embaixo do desenho.',
+       'Vai abrir uma caixinha. Toque em <strong>Instalar</strong>.',
+       'Espere um pouquinho. Não precisa fazer mais nada.',
+       'Pronto. O desenho do <strong>nascer do sol</strong> aparece na tela do celular. Toque nele toda manhã.']
+    : plat==='iphone'
+    ? ['Olhe a parte de <strong>baixo</strong> da tela. Toque no desenho do <strong>quadradinho com a seta para cima</strong>.',
+       'Vai abrir uma lista. Deslize o dedo para cima e toque em <strong>Adicionar à Tela de Início</strong>.',
+       'Toque em <strong>Adicionar</strong>, na caixinha que abrir.',
+       'Pronto. O desenho do <strong>nascer do sol</strong> aparece na tela do celular, perto do WhatsApp. Toque nele toda manhã.']
+    : ['Olhe o canto de <strong>cima, do lado direito</strong>. Toque nos <strong>três pontinhos</strong> um embaixo do outro.',
+       'Vai abrir uma lista. Toque em <strong>Adicionar à tela inicial</strong>. Em alguns celulares está escrito <strong>Instalar app</strong>.',
+       'Toque em <strong>Adicionar</strong>, na caixinha que abrir.',
+       'Pronto. O desenho do <strong>nascer do sol</strong> aparece na tela do celular, perto do WhatsApp. Toque nele toda manhã.'];
+  return `<section class="tutorial" aria-label="Como guardar o Pilates Cristão no celular">
+    <h2>Guarde o Pilates Cristão na tela do seu celular</h2>
+    <p class="sub">Assim, toda manhã você toca no desenho do nascer do sol e entra direto. Sem procurar link no WhatsApp. Faça devagar, um passo de cada vez:</p>
+    ${conviteInstalar?'':`<div class="qual-celular"><span>Qual é o seu celular?</span>
+      <button type="button" aria-pressed="${plat==='android'}" onclick="escolherPlat('android')">Android</button>
+      <button type="button" aria-pressed="${plat==='iphone'}" onclick="escolherPlat('iphone')">iPhone</button></div>`}
     <div class="tutorial-grade">${foneTutorial(plat)}
       <ol class="passos">${passos.map((t,i)=>`<li><span class="n">${i+1}</span><span>${t}</span></li>`).join('')}</ol>
     </div>
     <div class="tutorial-acoes">
       ${conviteInstalar?'<button type="button" class="btn" onclick="instalarApp()">Salvar o app agora</button>':''}
       <button type="button" class="btn" onclick="irPara('curso')">Ir para o Curso</button>
-      <button type="button" class="btn2" onclick="marcarSalvo()">Já salvei</button>
-      <button type="button" class="btn3" onclick="ocultarTutorial()">Agora não</button>
+      <div class="linha-acoes">
+        <button type="button" class="btn2" onclick="marcarSalvo()">Já salvei</button>
+        <button type="button" class="btn2" onclick="ocultarTutorial()">Agora não</button>
+      </div>
     </div>
   </section>`;
 }
