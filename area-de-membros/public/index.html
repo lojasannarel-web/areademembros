@@ -402,6 +402,106 @@ body.popup-aberto{overflow:hidden}
 @keyframes popup-fundo{from{opacity:0}to{opacity:1}}
 @keyframes popup-subir{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
 @media(max-width:640px){.popup-fundo{align-items:flex-end;padding:14px}.popup-salvar{max-height:calc(100dvh - 28px);padding:26px 20px 20px;border-radius:26px 40px 26px 40px}.popup-flor{width:92px;height:92px;border-radius:26px}.popup-salvar h2{font-size:29px}.popup-salvar p{font-size:18px}}
+
+/* Mobile primeiro, skill mobile-app-ui-design: base 375px, grade de 8 pontos,
+   acao principal na zona do polegar, toque de 44px para cima, respiro por relacao */
+.passos li{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:start}
+.passos .n{margin-top:2px}
+.passos li>span:last-child{min-width:0;overflow-wrap:break-word}
+.simbolo{min-width:36px;height:36px;padding:0 8px;margin:0 3px;font-size:21px;vertical-align:-10px;border-radius:10px}
+.simbolo svg{width:21px;height:21px}
+.simbolo .pontos3{gap:3px}
+.simbolo .pontos3 i{width:5px;height:5px}
+.simbolo.flor{font-size:22px}
+.simbolo.botao-verde,.simbolo.botao-azul{height:auto;min-height:36px;padding:5px 12px;font-size:15px;line-height:1.25;white-space:normal;text-align:center;vertical-align:middle;max-width:100%}
+html{scroll-padding-bottom:calc(128px + env(safe-area-inset-bottom))}
+.conteudo{padding-bottom:calc(136px + env(safe-area-inset-bottom))}
+.topo .marca{min-width:0}
+.topo .btn2,.topo .btn3{flex:none}
+table{min-width:640px}
+@media(max-width:640px){
+body{font-size:17px;line-height:1.55}
+.conteudo{padding:16px 16px calc(136px + env(safe-area-inset-bottom))}
+.topo{padding:8px 12px;gap:8px}
+.topo .marca{font-size:16px;gap:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topo .marca .dot{width:32px;height:32px;flex:none;font-size:16px}
+.topo .btn2{min-height:48px;padding:8px 12px;font-size:15px}
+.topo .btn3{min-height:48px;padding:8px 6px;font-size:15px}
+.login-wrap{padding:16px 12px;align-items:flex-start}
+.login-body{padding:24px 20px 28px}
+.login-body h1{font-size:28px}
+.login-body p{margin-bottom:20px;font-size:17px}
+input,select,textarea{font-size:17px;padding:14px;min-height:56px}
+.hero{padding:24px 20px;margin-bottom:20px;border-radius:16px 36px 16px 36px}
+.hero h1{font-size:28px}
+.hero p{font-size:17px}
+.secao-titulo{font-size:27px;margin-top:4px}
+.secao-sub{font-size:17px;margin-bottom:20px}
+.modulo,.cartao,.continuar{padding:20px 16px;margin-bottom:16px}
+.modulo h2,.continuar h2{font-size:22px}
+.desc{font-size:17px}
+.tutorial{padding:20px 16px;margin-bottom:24px;border-radius:16px 36px 16px 36px}
+.tutorial h2{font-size:26px}
+.tutorial .sub{font-size:17px;line-height:1.55;margin-bottom:20px}
+.qual-celular{gap:8px;margin-bottom:20px}
+.qual-celular button{min-height:56px;font-size:17px}
+.tutorial-grade{gap:20px}
+.fone{width:min(262px,80vw)}
+.fone-legenda{font-size:15px;margin-top:12px}
+.passos{gap:12px;width:100%}
+.passos li{grid-template-columns:36px minmax(0,1fr);gap:12px;padding:16px 12px;font-size:17px;line-height:1.5;align-items:start}
+.passos .n{width:36px;height:36px;font-size:17px;margin-top:1px}
+.tutorial-acoes{gap:12px;margin-top:20px}
+.tutorial-acoes .btn{min-height:64px;font-size:19px}
+.tutorial-acoes .linha-acoes{gap:8px}
+.tutorial-acoes .linha-acoes button{min-height:56px;font-size:16px;padding:10px 8px}
+.tutorial-curto{padding:16px;gap:12px;margin-bottom:20px}
+.tutorial-curto p{min-width:0;flex:1 0 100%;font-size:17px}
+.tutorial-curto .btn2{flex:1 1 100%;width:100%;min-height:56px;font-size:17px}
+.grade{gap:16px}
+.card-capa{flex-basis:176px;min-height:176px;padding:16px}
+.card-capa h3{font-size:22px}
+.card-corpo{padding:16px}
+.acordeao{margin-bottom:16px}
+.acordeao-cabeca .card-capa{flex-basis:160px;min-height:160px}
+.acordeao-corpo{padding:4px 16px 20px}
+.aula{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px 12px;padding:16px 0;align-items:center}
+.aula .titulo{font-size:17px;line-height:1.4;overflow-wrap:anywhere}
+.aula .btn2{grid-column:2;justify-self:start;min-height:52px;padding:10px 18px;font-size:16px}
+.material-card{grid-template-columns:56px minmax(0,1fr)}
+.material-icone{width:56px;height:56px;font-size:28px}
+.material-card .btn2{grid-column:2;justify-self:start;min-width:120px}
+.comprar{font-size:17px;padding:16px;min-height:60px;line-height:1.35}
+.continuar .btn2,.modulo>.btn2{width:100%;min-height:56px}
+.perfil-cabeca{gap:12px}
+.perfil-cabeca>div{min-width:0;overflow-wrap:anywhere}
+.avatar{width:64px;height:64px;font-size:28px}
+.nav-inferior{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));padding:6px;border-radius:24px}
+.nav-inferior button{min-height:60px;font-size:14px;padding:6px 0}
+.nav-inferior button svg{width:24px;height:24px}
+.abas{gap:8px;margin:0 -16px 20px;padding:0 16px 8px;scroll-padding-left:16px}
+.aba{flex:none;min-height:52px;padding:10px 16px;font-size:15px}
+.linha{gap:0}
+.linha>*{flex:1 0 100%;min-width:0}
+.acoes{gap:8px}
+.acoes .btn2,.acoes .btn3{flex:1 1 100%;min-height:52px}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stat{padding:16px 12px}
+.stat b{font-size:26px}
+.stat span{font-size:13px;line-height:1.35;display:block}
+td,th{padding:12px 8px}
+td select{width:100%;min-height:52px}
+.popup-fundo{padding:12px}
+.popup-salvar{padding:24px 20px 20px}
+}
+@media(max-width:380px){
+.conteudo{padding-left:12px;padding-right:12px}
+.tutorial{padding-left:12px;padding-right:12px}
+.passos li{padding:14px 10px;gap:10px}
+.topo .marca{font-size:15px}
+.topo .btn2{font-size:14px;padding:8px 10px}
+.nav-inferior button{font-size:13px}
+}
 </style>
 </head>
 <body>
