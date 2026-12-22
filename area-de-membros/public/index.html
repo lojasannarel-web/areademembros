@@ -231,6 +231,7 @@ table{font-size:15px}
 .tutorial-acoes .linha-acoes button{min-height:60px;font-size:18px;width:100%}
 .tutorial-curto{display:flex;gap:16px;align-items:center;background:var(--greenSoft);border:1px solid rgba(74,103,65,.25);border-radius:24px;padding:20px;margin-bottom:24px;flex-wrap:wrap}
 .tutorial-curto p{flex:1;min-width:220px;font-size:18px;font-weight:600;color:var(--green)}
+.tutorial-curto .btn2{min-height:62px;font-size:19px;padding:14px 24px}
 @media(max-width:640px){.conteudo{padding-bottom:176px}.tutorial{padding:24px 16px 20px}.passos{min-width:0;width:100%}}
 @media (prefers-reduced-motion: reduce){
 .cena,.passos li,.dedo,.app-novo,.folha-menu{animation:none!important}
@@ -436,16 +437,18 @@ function plataforma(){
   if(/Android/.test(ua)) return 'android';
   return 'outro';
 }
+let forcarTutorial=new URLSearchParams(location.search).get('tutorial')==='1';
 function tutorialEstado(){
+  if(forcarTutorial) return 'aberto';
   try{
     if(appInstalado()||localStorage.getItem('pc-app-salvo')==='1') return 'salvo';
     if(localStorage.getItem('pc-tutorial-oculto')==='1') return 'oculto';
   }catch(e){}
   return 'aberto';
 }
-function marcarSalvo(){ try{localStorage.setItem('pc-app-salvo','1');}catch(e){} render(); }
-function ocultarTutorial(){ try{localStorage.setItem('pc-tutorial-oculto','1');}catch(e){} render(); }
-function reverTutorial(){ try{localStorage.removeItem('pc-tutorial-oculto');localStorage.removeItem('pc-app-salvo');}catch(e){} render(); }
+function marcarSalvo(){ forcarTutorial=false; try{localStorage.setItem('pc-app-salvo','1');}catch(e){} render(); }
+function ocultarTutorial(){ forcarTutorial=false; try{localStorage.setItem('pc-tutorial-oculto','1');}catch(e){} render(); }
+function reverTutorial(){ forcarTutorial=true; secao='inicio'; render(); window.scrollTo({top:0,behavior:'auto'}); }
 async function instalarApp(){
   if(!conviteInstalar) return;
   conviteInstalar.prompt();
@@ -542,11 +545,12 @@ function tutorialHtml(){
   const estado=tutorialEstado();
   if(estado==='salvo'){
     return `<section class="tutorial-curto"><p>Pronto, o Pilates Cristão já está guardado no seu celular. Toda manhã, toque no desenho do nascer do sol.</p>
+      <button type="button" class="btn2" onclick="reverTutorial()">Ver como salvar no celular</button>
       <button type="button" class="btn2" onclick="irPara('curso')">Ir para o Curso</button></section>`;
   }
   if(estado==='oculto'){
     return `<section class="tutorial-curto"><p>Quer guardar o Pilates Cristão na tela do celular, para abrir com um toque?</p>
-      <button type="button" class="btn2" onclick="reverTutorial()">Ver como guardar</button>
+      <button type="button" class="btn2" onclick="reverTutorial()">Ver como salvar no celular</button>
       <button type="button" class="btn2" onclick="irPara('curso')">Ir para o Curso</button></section>`;
   }
   const detectada=plataforma();
@@ -651,6 +655,8 @@ function telaPerfil(){
     <div class="dado"><small>Seu acesso</small>${me.level>=3?'Desafio completo, com os dois complementos':me.level===2?'Desafio com o complemento 1':'Desafio Pilates Cristão'}</div>
     <div class="dado"><small>Aulas feitas</small>${content.doneLessons} de ${content.totalLessons}</div>
   </section>
+  <section class="modulo"><h2>App na tela do celular</h2><p class="desc">Guarde o Pilates Cristão na tela do seu celular e abra toda manhã com um toque, sem procurar link.</p>
+    <button type="button" class="btn" onclick="reverTutorial()">Ver como salvar no celular</button></section>
   <section class="modulo"><h2>Trocar minha senha</h2><p class="desc">Escolha uma senha fácil de lembrar e guarde com carinho.</p>
     <div id="senhaMsg" aria-live="polite"></div><form id="formSenha">
     <div class="campo"><label for="senhaAtual">Senha atual</label><input type="password" id="senhaAtual" name="current-password" autocomplete="current-password" required></div>
