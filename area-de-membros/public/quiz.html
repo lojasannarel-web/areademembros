@@ -50,7 +50,7 @@ p{margin:0 0 14px}.lead{font-size:20px;color:#4a382a}
 .testi .who{display:flex;gap:12px;align-items:center;margin-bottom:8px}
 .avatar{width:52px;height:52px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:900;font-size:21px;flex:none}
 .stars{color:#e79a12;letter-spacing:2px}
-section.block{padding:34px 0 8px}
+section.block{padding:28px 0 6px}.result-wrap{padding-top:18px}.result-card{background:var(--paper);border:1px solid var(--line);border-radius:22px 22px 22px 6px;padding:20px 18px;box-shadow:var(--shadow);margin:16px 0}.legend{display:flex;gap:18px;flex-wrap:wrap;font-weight:850;margin:8px 0 2px}.legend span{display:flex;align-items:center;gap:7px}.legend i{width:26px;height:6px;border-radius:99px;display:block}.result-points{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.result-points div{background:#eef6ef;border-radius:14px;padding:12px;font-weight:750}.landing-top{padding-top:18px}.short{max-width:34em}
 .card{background:var(--paper);border:1px solid var(--line);border-radius:20px 20px 20px 6px;padding:20px;margin:14px 0;box-shadow:var(--shadow)}
 .pain li,.check li{margin:0 0 12px}
 ul{padding-left:22px;margin:0}
@@ -77,7 +77,7 @@ ul{padding-left:22px;margin:0}
 details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 12px}
 summary{font-weight:850;cursor:pointer;font-size:19px}
 .guarantee{background:#eef6ef;border:2px dashed var(--green);border-radius:20px;padding:20px;text-align:center;margin:16px 0}
-.graph{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);margin:14px 0}
+.graph{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 12px 8px;margin:12px 0 2px;overflow:hidden}.graph svg{display:block;width:100%;height:auto}
 footer{color:var(--muted);font-size:14px;text-align:center;padding:28px 0 130px}
 @media(max-width:380px){h1{font-size:30px}.hero-img img{height:300px}.vsl img{height:390px}}
 </style>
@@ -129,31 +129,42 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:28px 0 130px}
 <div id="load-testi"></div>
 </main>
 
-<!-- RESULTADO + LANDING -->
-<main id="screen-landing" class="screen">
-<section class="block" style="padding-top:14px">
+<!-- RESULTADO -->
+<main id="screen-result" class="screen">
+<section class="result-wrap">
 <h2>Seu plano está pronto, <span class="hl" id="pers-goal">para destravar o corpo</span> 🌺</h2>
 <p id="pers-text">Plano de Pilates Cristão na Parede feito para você, começando amanhã, por 21 manhãs.</p>
-<div class="graph">
+<div class="result-card">
 <h3>Sua evolução nas 21 manhãs</h3>
-<svg viewBox="0 0 340 200" role="img" aria-label="Gráfico de disposição e confiança subindo do dia 1 ao dia 21" style="width:100%">
-<line x1="34" y1="165" x2="325" y2="165" stroke="#ead9c2" stroke-width="2"/>
-<path d="M40 150 C110 138 180 105 320 42" fill="none" stroke="#2f6b4f" stroke-width="5" stroke-linecap="round"/>
-<path d="M40 158 C120 150 200 122 320 74" fill="none" stroke="#c75b39" stroke-width="5" stroke-linecap="round"/>
-<circle cx="40" cy="150" r="6" fill="#2f6b4f"/><circle cx="320" cy="42" r="7" fill="#2f6b4f"/>
-<circle cx="40" cy="158" r="6" fill="#c75b39"/><circle cx="320" cy="74" r="7" fill="#c75b39"/>
-<text x="36" y="188" font-size="14" fill="#6f5d4f">Dia 1</text><text x="285" y="188" font-size="14" fill="#6f5d4f">Dia 21</text>
-<text x="235" y="34" font-size="15" font-weight="700" fill="#2f6b4f">Disposição</text>
-<text x="250" y="66" font-size="15" font-weight="700" fill="#c75b39">Confiança</text>
+<div class="legend"><span style="color:#2f6b4f"><i style="background:#2f6b4f"></i>Disposição</span><span style="color:#c75b39"><i style="background:#c75b39"></i>Confiança</span></div>
+<div class="graph">
+<svg viewBox="0 0 340 205" role="img" aria-label="Gráfico de disposição e confiança subindo do dia 1 ao dia 21">
+<line x1="28" y1="45" x2="318" y2="45" stroke="#f0e2cd" stroke-width="2"/>
+<line x1="28" y1="95" x2="318" y2="95" stroke="#f0e2cd" stroke-width="2"/>
+<line x1="28" y1="145" x2="318" y2="145" stroke="#ead9c2" stroke-width="2"/>
+<path d="M34 138 C105 126 205 82 312 34" fill="none" stroke="#2f6b4f" stroke-width="6" stroke-linecap="round"/>
+<path d="M34 150 C112 141 212 108 312 66" fill="none" stroke="#c75b39" stroke-width="6" stroke-linecap="round"/>
+<circle cx="34" cy="138" r="6" fill="#2f6b4f"/><circle cx="126" cy="112" r="6" fill="#2f6b4f"/><circle cx="219" cy="76" r="6" fill="#2f6b4f"/><circle cx="312" cy="34" r="7" fill="#2f6b4f"/>
+<circle cx="34" cy="150" r="6" fill="#c75b39"/><circle cx="126" cy="132" r="6" fill="#c75b39"/><circle cx="219" cy="102" r="6" fill="#c75b39"/><circle cx="312" cy="66" r="7" fill="#c75b39"/>
+<text x="22" y="178" font-size="15" font-weight="700" fill="#6f5d4f">Dia 1</text>
+<text x="108" y="178" font-size="15" font-weight="700" fill="#6f5d4f">Dia 7</text>
+<text x="198" y="178" font-size="15" font-weight="700" fill="#6f5d4f">Dia 14</text>
+<text x="288" y="178" font-size="15" font-weight="700" fill="#6f5d4f">Dia 21</text>
 </svg>
-<p class="micro" style="text-align:left">Poucos minutos por manhã, no seu ritmo, em pé na parede.</p>
 </div>
+<div class="result-points"><div>🏠 Em pé, na parede</div><div>⏰ Poucos minutos</div><div>📖 Versículo todo dia</div><div>🙏 Oração toda manhã</div></div>
+</div>
+<p class="lead short"><strong>Seu plano está pronto.</strong> Veja tudo que vem nele.</p>
+<div class="fixed-cta"><div class="inner"><button class="btn" id="btn-result-continue" type="button">VER MEU PLANO COMPLETO 👉</button><div class="micro">Pagamento único. Garantia de 30 dias.</div></div></div>
 </section>
+</main>
 
+<!-- LANDING -->
+<main id="screen-landing" class="screen">
 <!-- 1 HERO -->
-<section class="block">
+<section class="block landing-top">
 <h2>Desafio Pilates Cristão: 21 manhãs para <span class="hl">destravar o corpo</span> sem sair de casa</h2>
-<p class="lead">O plano completo em pé na parede, com aulas em vídeo, materiais guiados e uma manhã com Deus em cada dia. Feito para mulher de verdade, no corpo de hoje.</p>
+<p class="lead short">Em pé na parede. Poucos minutos por manhã. Com Deus em cada dia.</p>
 <div class="hero-img"><img src="/kit.png" alt="Kit completo do Desafio Pilates Cristão com os materiais das 21 manhãs" style="height:auto;object-fit:contain"></div>
 <div class="badges"><span class="badge">🌅 21 manhãs</span><span class="badge">🎬 Mais de 10 horas de aulas</span><span class="badge">🏠 Em casa, em pé</span><span class="badge">♾️ Acesso para sempre</span></div>
 </section>
@@ -161,8 +172,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:28px 0 130px}
 <!-- 2 PROBLEMA -->
 <section class="block">
 <h2>Você acorda e o corpo já reclama?</h2>
-<p>Levanta da cama travada. O joelho protesta no primeiro passo. A coluna pesa para varrer a casa, pendurar uma roupa, abaixar para pegar alguma coisa.</p>
-<p>E aí vem a parte que quase ninguém fala: <strong>você começa a evitar as coisas.</strong> Evita a escada, evita a caminhada, evita sair. Não é preguiça. É o corpo travado mandando em você.</p>
+<p class="lead short">Levanta travada. Evita escada, caminhada e sair.</p>
 <div class="card"><h3>Reconhece alguma dessas?</h3>
 <ul class="pain">
 <li>😣 Dor ao levantar da cama ou da cadeira</li>
@@ -171,7 +181,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:28px 0 130px}
 <li>🪞 Não se reconhece mais no espelho</li>
 <li>🙏 Quer cuidar do corpo sem deixar Deus de lado</li>
 </ul>
-<p style="margin-top:12px">O problema não é a sua idade. <strong>É o corpo travado.</strong> E corpo travado destrava com movimento certo, pouco por dia, com apoio. É exatamente para isso que a parede serve.</p></div>
+<p style="margin-top:12px">Não é a idade. <strong>É o corpo travado.</strong> A parede ajuda a destravar.</p></div>
 </section>
 
 <!-- 3 AUTORIDADE -->
@@ -179,7 +189,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:28px 0 130px}
 <h2>Quem montou o seu plano</h2>
 <div class="card" style="display:flex;gap:16px;align-items:center">
 <img src="/eliana.png" alt="Eliana" style="width:104px;height:104px;object-fit:cover;object-position:center 22%;border-radius:18px;flex:none">
-<div><h3>Eliana</h3><p style="margin:0">Especialista em <strong>Pilates de Parede há mais de 8 anos</strong>, trabalhando com mulheres que achavam que exercício não era mais para elas.</p></div>
+<div><h3>Eliana</h3><p style="margin:0">Especialista em <strong>Pilates de Parede há mais de 8 anos</strong>.</p></div>
 </div>
 <div class="numbers">
 <div class="number"><b>8+ anos</b>de Pilates de Parede</div>
@@ -187,53 +197,53 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:28px 0 130px}
 <div class="number"><b>+10 horas</b>de aulas para assistir</div>
 <div class="number"><b>21 manhãs</b>de plano guiado</div>
 </div>
-<p>Sem promessa milagrosa. Um passo de cada manhã, do seu nível, com a parede te segurando.</p>
+
 </section>
 
 <!-- 4 ANCORAGEM -->
 <section class="block">
 <h2>Quanto custa cuidar do corpo hoje?</h2>
 <div class="anchor">
-<p>🏋️ Academia ou pilates presencial: <span class="big">até R$200 por mês</span>, todo mês, com horário marcado e deslocamento.</p>
-<p>💊 Remédio para dor todo mês, sem destravar nada.</p>
-<p style="margin:0">🌺 Aqui: <span class="big">pagamento único</span>, em casa, no seu horário, acesso para sempre. Sem mensalidade. Sem assinatura.</p>
+<p>🏋️ Academia: <span class="big">até R$200/mês</span></p>
+
+<p style="margin:0">🌺 Aqui: <span class="big">pagamento único</span>. Em casa. Para sempre.</p>
 </div>
-<p>Não é só barato. É a escolha que cabe na sua vida e no seu bolso, uma vez só.</p>
+
 </section>
 
 <!-- 5 PRODUTO EM 3 PASSOS -->
 <section class="block">
 <h2>Como funciona, em 3 passos</h2>
 <div class="step3">
-<div class="card"><span class="stepnum">1</span><div><h3>Abra sua área no celular</h3><p style="margin:0">Seu acesso fica guardado no seu Gmail. Salve o app na tela do celular e entre tocando na flor 🌺, sem caçar link.</p></div></div>
-<div class="card"><span class="stepnum">2</span><div><h3>Encoste na parede e aperte o play</h3><p style="margin:0">Aula do dia em vídeo, em pé, poucos minutos. Sem descer no chão, sem aparelho, sem roupa de academia.</p></div></div>
-<div class="card"><span class="stepnum">3</span><div><h3>Comece o dia com Deus</h3><p style="margin:0">Cada manhã tem versículo e oração já escrita junto do movimento. Corpo e coração cuidados juntos.</p></div></div>
+<div class="card"><span class="stepnum">1</span><div><h3>Abra sua área no celular</h3><p style="margin:0">Acesso no seu Gmail. Toque na flor 🌺.</p></div></div>
+<div class="card"><span class="stepnum">2</span><div><h3>Encoste na parede e aperte o play</h3><p style="margin:0">Em pé. Poucos minutos. Sem chão.</p></div></div>
+<div class="card"><span class="stepnum">3</span><div><h3>Comece o dia com Deus</h3><p style="margin:0">Versículo e oração junto do movimento.</p></div></div>
 </div>
 </section>
 
 <!-- 6 CONTEÚDO -->
 <section class="block">
 <h2>Veja o que você recebe</h2>
-<p>Arraste para o lado e veja seus materiais e aulas 👉</p>
+<p>Arraste para o lado 👉</p>
 <div class="carousel">
-<div class="item"><img src="/kit.png" alt="Kit Desafio Pilates Cristão"><div><h3>Desafio Pilates Cristão</h3><p>Suas 21 manhãs completas, dia a dia, na parede de casa.</p></div></div>
-<div class="item"><img src="/oferta-completa.png" alt="Materiais completos do desafio"><div><h3>Mais de 10 horas de aulas</h3><p>45 aulas em vídeo na sua área, para assistir no celular, quando quiser.</p></div></div>
-<div class="item"><img src="/eliana.png" alt="Eliana guiando as aulas"><div><h3>Aulas guiadas passo a passo</h3><p>Você só acompanha. Movimento leve, em pé, com apoio da parede.</p></div></div>
+<div class="item"><img src="/kit.png" alt="Kit Desafio Pilates Cristão"><div><h3>Desafio Pilates Cristão</h3><p>21 manhãs na parede.</p></div></div>
+<div class="item"><img src="/oferta-completa.png" alt="Materiais completos do desafio"><div><h3>Mais de 10 horas de aulas</h3><p>45 aulas no celular.</p></div></div>
+<div class="item"><img src="/eliana.png" alt="Eliana guiando as aulas"><div><h3>Aulas guiadas passo a passo</h3><p>Leve, em pé, com apoio.</p></div></div>
 </div>
 <div class="card"><h3>Na oferta Básica você recebe:</h3>
 <ul class="check">
-<li>✅ <strong>Desafio Pilates Cristão</strong>, 21 manhãs na parede de casa</li>
-<li>✅ <strong>Destrava 21</strong>, o plano completo dia a dia</li>
+<li>✅ <strong>Desafio Pilates Cristão</strong></li>
+<li>✅ <strong>Destrava 21</strong></li>
 <li>✅ <strong>Biblioteca de Movimentos na Parede</strong></li>
 <li>✅ <strong>Mapa das 21 Manhãs</strong></li>
-<li>✅ <strong>Manhãs com Deus</strong>, versículo e oração de cada dia</li>
+<li>✅ <strong>Manhãs com Deus</strong></li>
 <li>✅ <strong>Mais de 10 horas</strong> de aulas em vídeo</li>
 <li>✅ Acesso para sempre, sem assinatura</li>
 </ul></div>
 <div class="card"><h3>Na oferta Completa, tudo isso e mais:</h3>
 <ul class="check">
-<li>✅ <strong>Aperta o Play</strong>, 21 áudios guiando cada exercício, sem olhar a tela</li>
-<li>✅ <strong>SOS Joelho e Coluna</strong>, para os dias em que eles acordam reclamando</li>
+<li>✅ <strong>Aperta o Play</strong>, 21 áudios</li>
+<li>✅ <strong>SOS Joelho e Coluna</strong></li>
 <li>✅ <strong>Destrava Coluna em 30 Dias</strong></li>
 <li>✅ <strong>Pernas Firmes</strong> e <strong>Barriga Leve</strong></li>
 <li>✅ <strong>365 Dias de Devocional</strong> com as Mulheres da Bíblia</li>
@@ -244,12 +254,12 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:28px 0 130px}
 <!-- 7 CARD DA OFERTA -->
 <section class="block" id="oferta">
 <h2>Escolha o seu plano</h2>
-<p>Pagamento único nas duas. Sem assinatura, acesso para sempre, garantia de 30 dias.</p>
+<p>Pagamento único. Sem assinatura.</p>
 
 <article class="offer featured">
 <span class="seal">⭐ MAIS ESCOLHIDA</span>
 <h3>Oferta Completa</h3>
-<p>Tudo da Básica, mais Aperta o Play, SOS Joelho e Coluna, Destrava Coluna, Pernas Firmes, Barriga Leve, devocional de 365 dias e Orações pela Família.</p>
+<p>Tudo da Básica, e muito mais.</p>
 <div class="price">R$24,90 <small>pagamento único</small></div>
 <p><strong>Só R$5 a mais</strong> que a Básica, por tudo isso.</p>
 <a class="btn" id="buy-complete" href="https://pay.cakto.com.br/34oka5e">QUERO A COMPLETA 👉</a>
@@ -258,7 +268,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:28px 0 130px}
 
 <article class="offer">
 <h3>Oferta Básica</h3>
-<p>Desafio de 21 manhãs, Destrava 21, Biblioteca de Movimentos, Mapa das 21 Manhãs, Manhãs com Deus e as aulas em vídeo.</p>
+<p>21 manhãs + aulas + materiais.</p>
 <div class="price">R$19,90 <small>pagamento único</small></div>
 <a class="btn green" id="buy-basic" href="https://pay.cakto.com.br/9mkb4h3">QUERO A BÁSICA 👉</a>
 <p class="micro">Pix ou cartão. Acesso liberado no seu Gmail.</p>
@@ -266,7 +276,7 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:28px 0 130px}
 
 <div class="guarantee">
 <h3>🛡️ 30 dias de garantia</h3>
-<p style="margin:0">Você tem <strong>30 dias de garantia</strong>. Se não perceber a mudança, devolvo o valor inteiro. Sem pergunta difícil, sem letra miúda.</p>
+<p style="margin:0">Não percebeu mudança? <strong>Devolvo o valor inteiro.</strong></p>
 </div>
 </section>
 
@@ -275,35 +285,35 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:28px 0 130px}
 <h2>Quem já começou, conta</h2>
 
 <div class="beforeafter">
-<div class="ba before"><h3>Dia 1 😣</h3><p>Levanta travada, joelho reclamando, sem disposição para começar o dia.</p></div>
-<div class="ba after"><h3>Dia 21 🌅</h3><p>Levanta mais leve, se movimenta com confiança e começa a manhã com energia.</p></div>
+<div class="ba before"><h3>Dia 1 😣</h3><p>Travada e sem disposição.</p></div>
+<div class="ba after"><h3>Dia 21 🌅</h3><p>Mais leve e com energia.</p></div>
 </div>
 
 <div class="testi"><div class="who"><span class="avatar">M</span><div><strong>Maria de Lourdes, 62 anos</strong><div class="stars">★★★★★</div></div></div>
-<p>“Eu acordava com a coluna travada e tinha medo de exercício por causa do joelho. Na parede eu me senti segura desde o primeiro dia. Na segunda semana já levantava da cama sem aquela dorzinha chata. E o versículo de cada manhã virou meu momento com Deus.”</p></div>
+<p>“Na parede me senti segura. Já levanto sem aquela dorzinha.”</p></div>
 
 <div class="testi"><div class="who"><span class="avatar">S</span><div><strong>Sônia Regina, 57 anos</strong><div class="stars">★★★★★</div></div></div>
-<p>“Nunca gostei de academia e não tenho tempo. Faço na parede da cozinha, antes do café, em poucos minutos. Voltei a subir a escada da igreja sem parar no meio. Minha filha percebeu antes de mim.”</p></div>
+<p>“Faço na cozinha, antes do café. Subo a escada da igreja sem parar.”</p></div>
 
 <div class="testi"><div class="who"><span class="avatar">C</span><div><strong>Cleusa Aparecida, 66 anos</strong><div class="stars">★★★★★</div></div></div>
-<p>“Achei que pilates não era para a minha idade. É tudo em pé, devagar, do meu jeito. O SOS Joelho e Coluna me salva nos dias ruins. Peguei a completa e foi a melhor escolha, os áudios guiam sem eu precisar ficar olhando o celular.”</p></div>
+<p>“Tudo em pé, devagar. Os áudios guiam sem olhar o celular.”</p></div>
 
 <div class="testi"><div class="who"><span class="avatar">R</span><div><strong>Rosângela, 54 anos</strong><div class="stars">★★★★★</div></div></div>
-<p>“Eu estava me deixando de lado há anos. Em 21 manhãs voltei a me reconhecer no espelho, com mais disposição para cuidar da casa e dos netos. Começar o dia orando e me movimentando mudou meu humor.”</p></div>
+<p>“Voltei a me reconhecer no espelho, com mais disposição.”</p></div>
 </section>
 
 <!-- 9 FAQ -->
 <section class="block">
 <h2>Perguntas de quem vai começar</h2>
-<details><summary>Preciso descer no chão?</summary><p>Não. Tudo é em pé, encostada na parede de casa, com apoio o tempo todo. É feito para quem tem medo de cair ou de forçar o joelho.</p></details>
-<details><summary>E se eu nunca fiz Pilates?</summary><p>Melhor ainda. Seu plano é ajustado para o seu nível pelas suas respostas, e as aulas guiam passo a passo, devagar.</p></details>
-<details><summary>Preciso de algum aparelho?</summary><p>Não. Só uma parede livre e poucos minutos por manhã. Sem equipamento, sem roupa especial.</p></details>
-<details><summary>Como recebo meu acesso?</summary><p>Assim que o pagamento confirma, seu acesso é liberado no seu Gmail. Você entra na área, salva o app na tela do celular e depois é só tocar na flor 🌺 toda manhã.</p></details>
-<details><summary>É assinatura? Vou pagar todo mês?</summary><p>Não. É pagamento único, R$19,90 na Básica ou R$24,90 na Completa, com acesso para sempre.</p></details>
-<details><summary>E se não for para mim?</summary><p>Você tem 30 dias de garantia. Se não perceber a mudança, devolvo o valor inteiro.</p></details>
+<details><summary>Preciso descer no chão?</summary><p>Não. Tudo em pé, com apoio.</p></details>
+<details><summary>E se eu nunca fiz Pilates?</summary><p>Perfeito. Começa do seu nível.</p></details>
+<details><summary>Preciso de algum aparelho?</summary><p>Não. Só uma parede livre.</p></details>
+<details><summary>Como recebo meu acesso?</summary><p>No seu Gmail, logo após pagar.</p></details>
+<details><summary>É assinatura? Vou pagar todo mês?</summary><p>Não. Pagamento único, para sempre.</p></details>
+<details><summary>E se não for para mim?</summary><p>30 dias. Devolvo o valor inteiro.</p></details>
 </section>
 
-<footer>Desafio Pilates Cristão 🌺 21 manhãs na parede de casa, com versículo e oração em cada dia.</footer>
+<footer>Desafio Pilates Cristão 🌺</footer>
 
 <!-- 10 BOTÃO ÂNCORA -->
 <div class="fixed-cta"><div class="inner"><a class="btn" href="#oferta" id="anchor-offer">QUERO COMEÇAR MINHAS 21 MANHÃS 👉</a><div class="micro">Pagamento único. Garantia de 30 dias.</div></div></div>
@@ -345,10 +355,10 @@ const questions=[
 {html:"E qual peso você gostaria de <strong>alcançar</strong>?",number:{unit:"kg",example:"55",min:20,max:500,step:0.1}}
 ];
 const testimonials=[
-{name:"Maria de Lourdes, 62 anos",initial:"M",text:"Eu acordava com a coluna travada e tinha medo de exercício por causa do joelho. Na parede me senti segura desde o primeiro dia, e o versículo de cada manhã virou meu momento com Deus."},
-{name:"Sônia Regina, 57 anos",initial:"S",text:"Faço na parede da cozinha, antes do café, em poucos minutos. Voltei a subir a escada da igreja sem parar no meio."},
-{name:"Cleusa Aparecida, 66 anos",initial:"C",text:"É tudo em pé, devagar, do meu jeito. O SOS Joelho e Coluna me salva nos dias ruins."},
-{name:"Rosângela, 54 anos",initial:"R",text:"Em 21 manhãs voltei a me reconhecer no espelho, com mais disposição para cuidar da casa e dos netos."}
+{name:"Maria de Lourdes, 62 anos",initial:"M",text:"Na parede me senti segura. Já levanto sem aquela dorzinha."},
+{name:"Sônia Regina, 57 anos",initial:"S",text:"Faço na cozinha, antes do café. Subo a escada da igreja sem parar."},
+{name:"Cleusa Aparecida, 66 anos",initial:"C",text:"Tudo em pé, devagar. Os áudios guiam sem olhar o celular."},
+{name:"Rosângela, 54 anos",initial:"R",text:"Voltei a me reconhecer no espelho, com mais disposição."}
 ];
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const session=crypto.randomUUID();let sequence=0,lastStage="opening",lastQuestion=null;
@@ -417,10 +427,10 @@ function loading(){
   $("load-testi").innerHTML=testiCard(testimonials[0]);
   const timer=setInterval(()=>{
     if(i<4){steps[i].classList.add("on");$("loadbar").style.width=((i+1)*25)+"%";$("load-testi").innerHTML=testiCard(testimonials[i%testimonials.length]);i++}
-    else{clearInterval(timer);landing()}
+    else{clearInterval(timer);result()}
   },stepMs);
 }
-function landing(){
+function result(){
   const age=questions[0].options[answers[0]]||"";
   const objective=questions[1].options[answers[1]]||"destravar o corpo";
   const region=(questions[7].options[answers[7]]||"corpo").toLowerCase();
@@ -431,10 +441,10 @@ function landing(){
   $("pers-text").innerHTML="Plano de Pilates Cristão na Parede feito para você"+(age?", na faixa de <strong>"+age+"</strong>":"")+", começando por <strong>"+region+"</strong>. São <strong>21 manhãs</strong>, de "+format(start)+" a "+format(end)+", poucos minutos por dia, em pé na parede, com versículo e oração em cada manhã.";
   $("buy-basic").href=checkoutUrl(CONFIG.checkout.basic);
   $("buy-complete").href=checkoutUrl(CONFIG.checkout.complete);
-  show("screen-landing");
+  show("screen-result");
   record("result");track("QuizResult");
-  record("pitch");record("offer_shown");
 }
+$("btn-result-continue").addEventListener("click",()=>{show("screen-landing");record("pitch");record("offer_shown");track("QuizLanding")});
 [["buy-basic","basic",19.90,"Oferta Básica"],["buy-complete","complete",24.90,"Oferta Completa"]].forEach(([id,offer,price,title])=>{
   $(id).addEventListener("click",()=>{record("checkout",{offer});track("QuizCheckoutClick",false,{value:price,currency:"BRL",content_name:title,content_ids:[offer]})});
 });
