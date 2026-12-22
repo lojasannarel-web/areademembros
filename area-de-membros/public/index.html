@@ -252,7 +252,18 @@ body{background:#f7ead6;background-image:radial-gradient(rgba(143,90,43,.07) 1px
 .login-body .selo{text-transform:none;letter-spacing:0;font-family:Georgia,serif;font-style:italic;font-size:16px;background:none;padding:0;color:var(--green)}
 .topo .marca .dot{background:#9c4423;border-radius:50% 50% 50% 8px;box-shadow:none}
 .continuar,.modulo,.acordeao{border-radius:16px 32px 16px 32px;box-shadow:4px 6px 0 rgba(143,90,43,.10)}
-.card-modulo{border-radius:16px 32px 16px 32px}
+".card-modulo{border-radius:16px 32px 16px 32px}
+/* Capa colada nas bordas: o botão vira coluna flex, então o espaço em branco
+   do template não cria linha vazia acima da capa. */
+.card-modulo{display:flex;flex-direction:column;align-items:stretch;height:100%}
+.acordeao-cabeca{display:flex;flex-direction:column;align-items:stretch}
+.card-capa{flex:0 0 206px;width:100%;min-height:206px;padding:20px 24px;justify-content:flex-start;border-radius:15px 31px 0 0}
+.acordeao-cabeca .card-capa{flex-basis:184px;min-height:184px}
+.card-capa .num{margin-top:auto}
+.card-corpo{display:flex;flex-direction:column;flex:1;width:100%}
+.card-corpo .meta{margin-top:auto}
+.grade{align-items:stretch;grid-auto-rows:1fr}
+.modulo img.capa{display:block}
 .secao-titulo{font-style:italic}
 .nav-inferior{border-radius:22px 22px 14px 14px;box-shadow:0 -4px 0 rgba(143,90,43,.10)}
 
@@ -499,8 +510,7 @@ function navInferior(){
 }
 function cardModulo(m,i){
   const feitas=m.lessons.filter(l=>l.done).length;
-  return `<button type="button" class="card-modulo" onclick="irPara('curso','${m.id}')">
-    <span class="card-capa" style="background:${CORES[i%CORES.length]}"><span class="modulo-icone" aria-hidden="true">${iconeModulo(m.title)}</span><span class="num">Módulo ${i+1}${m.locked?' · Ainda não liberado':''}</span><h3>${esc(m.title)}</h3></span>
+  return `<button type="button" class="card-modulo" onclick="irPara('curso','${m.id}')"><span class="card-capa" style="background:${CORES[i%CORES.length]}"><span class="modulo-icone" aria-hidden="true">${iconeModulo(m.title)}</span><span class="num">Módulo ${i+1}${m.locked?' · Ainda não liberado':''}</span><h3>${esc(m.title)}</h3></span>
     <span class="card-corpo"><p>${esc(m.description||'Aulas para fazer em pé, encostada na parede, no seu ritmo.')}</p>
     <span class="meta"><span class="pilula">${m.lessons.length} aulas</span><span class="pilula ${m.locked?'':'verde'}">${m.locked?'Ainda não liberado':feitas+' de '+m.lessons.length+' feitas'}</span><span class="abrir">Abrir ›</span></span></span>
   </button>`;
@@ -699,8 +709,7 @@ function telaCurso(){
     const aberto=!!modulosAbertos[m.id];
     const feitas=m.lessons.filter(l=>l.done).length;
     return `<section class="acordeao">
-      <button type="button" class="acordeao-cabeca" data-modulo="${m.id}" onclick="alternarModulo('${m.id}')" aria-expanded="${aberto}">
-        <span class="card-capa" style="background:${CORES[i%CORES.length]}"><span class="modulo-icone" aria-hidden="true">${iconeModulo(m.title)}</span><span class="num">Módulo ${i+1}${m.locked?' · Ainda não liberado':''}<span class="seta" aria-hidden="true">${aberto?'⌃':'⌄'}</span></span><h3>${esc(m.title)}</h3></span>
+      <button type="button" class="acordeao-cabeca" data-modulo="${m.id}" onclick="alternarModulo('${m.id}')" aria-expanded="${aberto}"><span class="card-capa" style="background:${CORES[i%CORES.length]}"><span class="modulo-icone" aria-hidden="true">${iconeModulo(m.title)}</span><span class="num">Módulo ${i+1}${m.locked?' · Ainda não liberado':''}<span class="seta" aria-hidden="true">${aberto?'⌃':'⌄'}</span></span><h3>${esc(m.title)}</h3></span>
       </button>
       ${aberto?`<div class="acordeao-corpo">
         <p class="desc" style="padding-top:14px">${esc(m.description||'')}</p>
