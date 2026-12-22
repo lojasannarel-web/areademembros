@@ -1,253 +1,446 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
-<title>Desafio Pilates Cristão</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Desafio Pilates Cristão | Monte seu plano</title>
+<meta name="description" content="Responda algumas perguntas e monte seu plano de Pilates Cristão na parede de casa, em pé, poucos minutos por manhã.">
 <style>
-:root{color-scheme:light;--background:#e4e9ee;--surface:#f5f7fa;--border:#e0e5eb;--ink:#252a33;--graphite:#292d34;--white:#fff;--muted:#737a85;--shadow:0 2px 8px rgba(39,52,75,.06)}
-*{box-sizing:border-box}html,body{height:100%;margin:0}body{background:var(--background);color:var(--ink);font:17px/1.43 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:grid;place-items:center;overflow:hidden}
-main{width:min(100%,490px);height:min(900px,calc(100dvh - 36px));border:1px solid #d7dfe8;border-radius:24px;background:var(--surface);box-shadow:0 18px 54px #33415816;display:flex;flex-direction:column;overflow:hidden}
-header{background:var(--white);display:flex;align-items:center;padding:13px 19px;gap:11px;flex:none;border-bottom:1px solid var(--border)}
-.profile{position:relative;flex:0 0 46px;height:46px}.profile img,.avatar{width:100%;height:100%;object-fit:cover;object-position:center 26%;border-radius:50%;border:1px solid #e2e7ec}.profile:after{content:"";position:absolute;bottom:1px;right:1px;width:12px;height:12px;border-radius:50%;background:#39a864;border:2px solid white}
-header h1{font-size:17px;font-weight:750;margin:0 0 1px;line-height:1.3}.online{color:var(--muted);font-size:14px;line-height:1.2}
-#chat{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:16px 15px 18px;display:flex;flex-direction:column;gap:14px;scroll-padding-bottom:18px}
-.message-row{display:flex;align-items:flex-end;gap:9px;flex:none}.message-row .avatar{width:31px;height:31px;flex:0 0 31px}
-.bubble{max-width:calc(100% - 40px);background:#fff;padding:12px 14px;border-radius:16px 16px 16px 5px;box-shadow:var(--shadow);border:1px solid #e8ebef;overflow-wrap:anywhere;white-space:pre-line}
-.bubble strong{font-weight:750}.answer-row{justify-content:flex-end}.answer-row .bubble{background:var(--graphite);color:white;border:0;border-radius:17px 17px 5px 17px;max-width:86%;box-shadow:none}
-.typing{display:flex;align-items:center;gap:5px;height:42px;padding:12px 15px}.typing i{width:6px;height:6px;background:#7d8490;border-radius:50%;animation:dot 1s infinite alternate}.typing i:nth-child(2){animation-delay:.14s}.typing i:nth-child(3){animation-delay:.28s}@keyframes dot{from{opacity:.4;transform:translateY(0)}to{opacity:1;transform:translateY(-3px)}}
-#controls{background:white;border-top:1px solid var(--border);padding:13px 16px calc(13px + env(safe-area-inset-bottom));flex:none;max-height:55%;overflow-y:auto}
-#controls:empty{display:none}#controls .options{display:grid;gap:8px}
-button,.purchase{font:700 17px/1.3 system-ui,sans-serif;color:white;background:var(--graphite);border:0;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:50px;padding:13px 12px;box-shadow:0 3px 8px #242d3a18;cursor:pointer;text-decoration:none}
-button:focus-visible,.purchase:focus-visible,input:focus-visible{outline:3px solid #6d85ad;outline-offset:3px}button:active,.purchase:active{background:#1b1e23}
-button.with-picture{justify-content:flex-start;gap:12px;text-align:left;padding:5px 13px 5px 6px;min-height:65px}
-.choice-picture{width:55px;height:55px;flex:0 0 55px;border-radius:8px;background-image:url('/quiz-illustracoes.png');background-size:400% 200%;background-repeat:no-repeat}
-.number-form{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px}.number-field{min-width:0;background:#f8fafc;border:1px solid #cbd4df;border-radius:12px;padding:0 10px;display:flex;align-items:center;gap:6px}.number-field input{border:none;background:transparent;color:var(--ink);font:600 19px system-ui;width:100%;min-width:0;padding:13px 0}.number-field span{color:var(--muted);font-size:15px}
-.number-field input:focus{outline:none}.number-field:focus-within{outline:3px solid #6d85ad}.number-form button{min-height:50px}.number-error{font-size:14px;color:#8d2937;margin:6px 0 0;grid-column:1/-1}
-.plan-loading{width:100%;max-width:calc(100% - 40px);margin-left:40px;background:#fff;border:1px solid var(--border);border-radius:16px 16px 16px 5px;box-shadow:var(--shadow);padding:16px;flex:none}.plan-loading p{margin:0 0 12px;font-weight:700;font-size:17px}.plan-bar{height:10px;border-radius:99px;background:#e3e9f0;overflow:hidden}.plan-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#7fa6c9,#2f7d5b);animation:planfill 6s linear forwards}@keyframes planfill{to{width:100%}}.plan-dots{display:flex;gap:6px;margin-top:12px}.plan-dots i{width:8px;height:8px;border-radius:50%;background:#7d8490;animation:dot 1s infinite alternate}.plan-dots i:nth-child(2){animation-delay:.14s}.plan-dots i:nth-child(3){animation-delay:.28s}
-.projection{width:100%;max-width:calc(100% - 40px);margin-left:40px;background:linear-gradient(180deg,#fff,#fbfcfe);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow);padding:16px 16px 13px;flex:none}.projection h2{font-size:18px;line-height:1.3;margin:0 0 4px;font-weight:800}.projection .sub{color:var(--muted);font-size:14px;line-height:1.4;margin:0 0 10px}.projection svg{width:100%;height:auto;display:block}.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;font-weight:700;margin-top:8px}.legend span{display:flex;align-items:center;gap:7px}.legend i{width:22px;height:4px;border-radius:99px;display:inline-block}.projection .dates{display:flex;justify-content:space-between;color:#647386;font-size:13px;margin-top:8px}.projection .goal{margin:11px 0 0;background:#eef6f1;border:1px solid #d7eadf;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.4}
-.vsl{width:100%;max-width:calc(100% - 40px);margin-left:40px;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#252a33;flex:none}.vsl video{width:100%;height:100%;object-fit:contain;display:block}[hidden]{display:none!important}
-@media(max-width:560px){main{width:100%;height:100dvh;border:0;border-radius:0;box-shadow:none}#chat{padding:14px 13px 16px}#controls{padding-left:17px;padding-right:17px}}
-@media(max-width:365px){body{font-size:16px}button,.purchase{font-size:16px}.bubble{padding:11px 12px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
-
-.offer-choice{padding:14px;display:grid;gap:15px;scroll-margin-top:8px}.offer-choice>h2{font-size:22px;margin:0;text-align:center;line-height:1.3}.offer-card{background:#fff;border:1px solid #ccd4d9;border-radius:16px;padding:16px;box-shadow:0 3px 11px #26333a0d}.offer-card.featured{border:2px solid #3d7151;box-shadow:0 5px 22px #42734f20;background:#fbfff9}.offer-badge{display:block;text-align:center;margin:-17px -17px 14px;padding:9px;border-radius:14px 14px 0 0;background:#3d7151;color:#fff;font-size:14px;font-weight:800;letter-spacing:.035em}.offer-card img{width:100%;max-height:240px;object-fit:contain;display:block;border-radius:10px;background:#f4f4ef}.offer-card h3{margin:14px 0 5px;font-size:23px}.offer-price{font-size:34px;font-weight:800;letter-spacing:-.05em;line-height:1.06;color:#252a33}.offer-card.featured .offer-price{color:#3d7151}.offer-sub{font-size:14px;color:#505a61;margin:6px 0 12px}.offer-list{list-style:none;padding:0;margin:12px 0;display:grid;gap:7px;font-size:15px;line-height:1.35}.offer-list li{display:flex;gap:8px;align-items:flex-start}.offer-list li::before{content:"✅";flex:none}.offer-guarantee{border-top:1px solid #e2e5e6;padding-top:12px;font-size:14px;margin:12px 0}.offer-card .purchase{width:100%;min-height:50px;margin-top:8px}.offer-card.featured .purchase{background:#315b40;color:#fff}.offer-card .offer-diff{font-size:14px;color:#315b40;font-weight:700;margin:5px 0 10px}
+:root{color-scheme:light;--bg:#f7efe3;--paper:#fffaf1;--ink:#2d2118;--muted:#6f5d4f;--terra:#c75b39;--terra2:#a8431f;--green:#2f6b4f;--green2:#1e4d36;--gold:#e9b44c;--line:#ead9c2;--shadow:6px 6px 0 #2d211814}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);background-image:radial-gradient(#e5d3b8 1px,transparent 1px);background-size:22px 22px;color:var(--ink);font:18px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+img{max-width:100%;display:block}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{width:min(100%,560px);margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;gap:8px;padding:14px 0 6px;font-weight:800}
+.top .flower{font-size:26px}.top small{color:var(--muted);font-weight:600}
+.screen{display:none;padding-bottom:120px}.screen.on{display:block}
+h1{font-size:34px;line-height:1.12;margin:10px 0 10px;letter-spacing:-.5px}
+h2{font-size:28px;line-height:1.18;margin:0 0 12px;letter-spacing:-.3px}
+h3{font-size:21px;margin:0 0 8px}
+p{margin:0 0 14px}.lead{font-size:20px;color:#4a382a}
+.hl{background:linear-gradient(transparent 62%,#f6d98b 62%);padding:0 2px}
+.hero-img{border-radius:22px 22px 22px 6px;overflow:hidden;border:2px solid #fff;box-shadow:var(--shadow);margin:14px 0}
+.hero-img img{width:100%;height:340px;object-fit:cover;object-position:18% 30%}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.badge{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:15px;font-weight:700}
+.fixed-cta{position:fixed;left:0;right:0;bottom:0;z-index:50;background:linear-gradient(transparent,#f7efe3 28%);padding:26px 16px calc(14px + env(safe-area-inset-bottom))}
+.fixed-cta .inner{width:min(100%,528px);margin:0 auto}
+.btn{display:block;width:100%;border:0;border-radius:16px;background:var(--terra);color:#fff;font-weight:900;font-size:20px;padding:18px 16px;text-align:center;text-decoration:none;box-shadow:0 5px 0 var(--terra2);min-height:62px}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--terra2)}
+.btn.green{background:var(--green);box-shadow:0 5px 0 var(--green2)}
+.micro{text-align:center;color:var(--muted);font-size:15px;margin-top:9px}
+.progress{height:12px;background:#ead9c2;border-radius:99px;overflow:hidden;margin:8px 0 6px}
+.progress i{display:block;height:100%;width:0;background:var(--green);border-radius:99px;transition:width .35s}
+.qcount{color:var(--muted);font-weight:700;font-size:15px}
+.qtitle{font-size:27px;line-height:1.25;font-weight:850;margin:16px 0 18px}
+.opt{display:block;width:100%;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:17px 16px;margin:0 0 12px;font-size:19px;font-weight:750;min-height:62px;box-shadow:4px 4px 0 #2d21180d}
+.opt:active,.opt.sel{border-color:var(--green);background:#eef6ef}
+.back{background:none;border:0;color:var(--muted);font-weight:700;padding:10px 0;font-size:16px}
+.numrow{display:flex;gap:10px}.numrow input{flex:1;min-width:0;font-size:24px;padding:16px;border:2px solid var(--line);border-radius:16px;background:#fff}
+.unit{align-self:center;font-weight:800;color:var(--muted)}
+.note{background:#eef6ef;border:1px solid #cfe3d3;border-radius:16px;padding:14px 16px;margin-top:6px}
+.vsl{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);margin:14px 0;background:#20392c}
+.vsl img{width:100%;height:430px;object-fit:cover;object-position:center 22%;opacity:.94}
+.play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent 45%,#1e4d36cc);border:0;width:100%}
+.play span{width:92px;height:92px;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center;font-size:38px;box-shadow:0 8px 24px #0005}
+.play b{position:absolute;bottom:22px;left:18px;right:18px;color:#fff;font-size:21px;text-align:left}
+.loadbar{height:16px;background:#ead9c2;border-radius:99px;overflow:hidden;margin:18px 0}
+.loadbar i{display:block;height:100%;width:0;background:var(--terra);transition:width .5s}
+.steps div{opacity:.35;font-weight:750;padding:6px 0}.steps div.on{opacity:1;color:var(--green2)}
+.testi{background:var(--paper);border:1px solid var(--line);border-radius:18px 18px 18px 6px;padding:18px;margin:16px 0;box-shadow:var(--shadow)}
+.testi .who{display:flex;gap:12px;align-items:center;margin-bottom:8px}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:900;font-size:21px;flex:none}
+.stars{color:#e79a12;letter-spacing:2px}
+section.block{padding:34px 0 8px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px 20px 20px 6px;padding:20px;margin:14px 0;box-shadow:var(--shadow)}
+.pain li,.check li{margin:0 0 12px}
+ul{padding-left:22px;margin:0}
+.check{list-style:none;padding:0}.check li{padding-left:4px}
+.numbers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
+.number{background:var(--green2);color:#fff;border-radius:18px;padding:18px;text-align:center}
+.number b{font-size:32px;display:block;line-height:1.1}
+.anchor{background:#2d2118;color:#fff7ea;border-radius:20px;padding:22px;margin:14px 0}
+.anchor .big{font-size:30px;font-weight:900}
+.step3{display:grid;gap:12px}
+.step3 .card{display:flex;gap:14px;align-items:flex-start;margin:0}
+.stepnum{width:44px;height:44px;border-radius:50%;background:var(--terra);color:#fff;font-weight:900;display:grid;place-items:center;flex:none;font-size:20px}
+.carousel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 16px;-webkit-overflow-scrolling:touch}
+.carousel .item{flex:0 0 72%;scroll-snap-align:start;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
+.carousel .item img{height:210px;width:100%;object-fit:cover}
+.carousel .item div{padding:14px 16px}
+.offer{border:3px solid var(--line);background:#fff;border-radius:22px;padding:22px;margin:18px 0;position:relative}
+.offer.featured{border-color:var(--terra);box-shadow:8px 8px 0 #c75b3926}
+.seal{position:absolute;top:-16px;left:18px;background:var(--terra);color:#fff;font-weight:900;border-radius:999px;padding:7px 14px;font-size:15px}
+.price{font-size:44px;font-weight:950;line-height:1;margin:10px 0 4px}
+.price small{font-size:18px;color:var(--muted);font-weight:700}
+.beforeafter{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ba{border-radius:18px;padding:16px}.ba.before{background:#f3e2d3}.ba.after{background:#e3f0e4}
+details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 12px}
+summary{font-weight:850;cursor:pointer;font-size:19px}
+.guarantee{background:#eef6ef;border:2px dashed var(--green);border-radius:20px;padding:20px;text-align:center;margin:16px 0}
+.graph{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);margin:14px 0}
+footer{color:var(--muted);font-size:14px;text-align:center;padding:28px 0 130px}
+@media(max-width:380px){h1{font-size:30px}.hero-img img{height:300px}.vsl img{height:390px}}
 </style>
 </head>
-<body><main aria-label="Quiz Desafio Pilates Cristão">
-<header><div class="profile"><img src="/eliana.png" alt="Eliana"></div><div><h1>Eliana</h1><div class="online">Online</div></div></header>
-<div id="chat" role="log" aria-live="polite" aria-label="Conversa com Eliana"></div>
-<div id="controls" aria-label="Resposta"></div>
-</main>
-<script>
-const CONFIG={pixel:"2327705491416939",checkout:{basic:"https://pay.cakto.com.br/9mkb4h3",complete:"https://pay.cakto.com.br/34oka5e"},avatar:"/eliana.png",showIllustrations:new URLSearchParams(location.search).get("ilustracoes")==="1",vsl:{enabled:false,src:"",poster:""}};
+<body>
+<div class="wrap">
+<div class="top"><span class="flower">🌺</span><span>Pilates Cristão</span><small>21 manhãs na parede de casa</small></div>
 
+<!-- INÍCIO -->
+<main id="screen-start" class="screen on">
+<h1>Quer <span class="hl">perder as dores</span>, destravar o corpo e voltar a ter disposição?</h1>
+<p class="lead">Alivie o joelho e a coluna com Pilates Cristão <strong>em pé, na parede da sua casa</strong>, em poucos minutos por manhã. Sem descer no chão, sem academia, sem aparelho.</p>
+<div class="hero-img"><img src="/kit.png" alt="Mulher madura fazendo pilates em pé encostada na parede de casa, com o kit Desafio Pilates Cristão"></div>
+<div class="badges"><span class="badge">✅ Em pé na parede</span><span class="badge">✅ Poucos minutos por manhã</span><span class="badge">✅ Versículo e oração todo dia</span><span class="badge">✅ Feito para o seu nível</span></div>
+<p><strong>Responda algumas perguntas rapidinho.</strong> No fim, eu monto o seu plano personalizado para a sua idade, o seu corpo e o que você quer cuidar primeiro.</p>
+<p class="micro" style="text-align:left">Leva menos de 2 minutos. Suas respostas ficam só entre nós.</p>
+<div class="fixed-cta"><div class="inner"><button class="btn" id="btn-start" type="button">QUERO MONTAR MEU PLANO 👉</button><div class="micro">Grátis responder. Você vê seu plano no fim.</div></div></div>
+</main>
+
+<!-- QUIZ -->
+<main id="screen-quiz" class="screen">
+<button class="back" id="btn-back" type="button">← Voltar</button>
+<div class="qcount" id="qcount"></div>
+<div class="progress" aria-hidden="true"><i id="qbar"></i></div>
+<div id="qbody"></div>
+</main>
+
+<!-- VSL NO MEIO -->
+<main id="screen-vsl" class="screen">
+<h2>Um recado rápido da Eliana para você 💛</h2>
+<p>Você já me contou seu objetivo. Antes de terminar, ouça isso com calma.</p>
+<div class="vsl"><img src="/eliana.png" alt="Eliana, especialista em Pilates de Parede"><button class="play" id="btn-play" type="button" aria-label="Ouvir o recado da Eliana"><span>▶</span><b id="vsl-caption">Eliana, especialista em Pilates de Parede há mais de 8 anos</b></button></div>
+<div class="card" id="vsl-text" hidden>
+<p>“Oie, eu sou a Eliana. Se o seu corpo anda travado, o problema não é a sua idade. É que ninguém te mostrou um jeito de se movimentar que cabe no seu corpo de hoje.</p>
+<p>Na parede, em pé, você tem apoio, não desce no chão e não força o joelho. São poucos minutos por manhã, com versículo e oração junto do movimento, para cuidar do corpo e do coração.</p>
+<p>Termina de responder que eu já deixo o seu plano pronto, do seu jeito.”</p>
+</div>
+<div class="fixed-cta"><div class="inner"><button class="btn green" id="btn-vsl-continue" type="button">CONTINUAR MEU PLANO 👉</button></div></div>
+</main>
+
+<!-- CARREGAMENTO -->
+<main id="screen-loading" class="screen">
+<h2>Montando seu plano personalizado...</h2>
+<p>Estou ajustando tudo para a sua idade, seu nível e o que você quer cuidar primeiro.</p>
+<div class="loadbar"><i id="loadbar"></i></div>
+<div class="steps" id="loadsteps">
+<div>✓ Lendo suas respostas</div><div>✓ Ajustando para a sua idade e seu nível</div><div>✓ Montando suas 21 manhãs</div><div>✓ Separando suas aulas e materiais</div>
+</div>
+<div id="load-testi"></div>
+</main>
+
+<!-- RESULTADO + LANDING -->
+<main id="screen-landing" class="screen">
+<section class="block" style="padding-top:14px">
+<h2>Seu plano está pronto, <span class="hl" id="pers-goal">para destravar o corpo</span> 🌺</h2>
+<p id="pers-text">Plano de Pilates Cristão na Parede feito para você, começando amanhã, por 21 manhãs.</p>
+<div class="graph">
+<h3>Sua evolução nas 21 manhãs</h3>
+<svg viewBox="0 0 340 200" role="img" aria-label="Gráfico de disposição e confiança subindo do dia 1 ao dia 21" style="width:100%">
+<line x1="34" y1="165" x2="325" y2="165" stroke="#ead9c2" stroke-width="2"/>
+<path d="M40 150 C110 138 180 105 320 42" fill="none" stroke="#2f6b4f" stroke-width="5" stroke-linecap="round"/>
+<path d="M40 158 C120 150 200 122 320 74" fill="none" stroke="#c75b39" stroke-width="5" stroke-linecap="round"/>
+<circle cx="40" cy="150" r="6" fill="#2f6b4f"/><circle cx="320" cy="42" r="7" fill="#2f6b4f"/>
+<circle cx="40" cy="158" r="6" fill="#c75b39"/><circle cx="320" cy="74" r="7" fill="#c75b39"/>
+<text x="36" y="188" font-size="14" fill="#6f5d4f">Dia 1</text><text x="285" y="188" font-size="14" fill="#6f5d4f">Dia 21</text>
+<text x="235" y="34" font-size="15" font-weight="700" fill="#2f6b4f">Disposição</text>
+<text x="250" y="66" font-size="15" font-weight="700" fill="#c75b39">Confiança</text>
+</svg>
+<p class="micro" style="text-align:left">Poucos minutos por manhã, no seu ritmo, em pé na parede.</p>
+</div>
+</section>
+
+<!-- 1 HERO -->
+<section class="block">
+<h2>Desafio Pilates Cristão: 21 manhãs para <span class="hl">destravar o corpo</span> sem sair de casa</h2>
+<p class="lead">O plano completo em pé na parede, com aulas em vídeo, materiais guiados e uma manhã com Deus em cada dia. Feito para mulher de verdade, no corpo de hoje.</p>
+<div class="hero-img"><img src="/kit.png" alt="Kit completo do Desafio Pilates Cristão com os materiais das 21 manhãs" style="height:auto;object-fit:contain"></div>
+<div class="badges"><span class="badge">🌅 21 manhãs</span><span class="badge">🎬 Mais de 10 horas de aulas</span><span class="badge">🏠 Em casa, em pé</span><span class="badge">♾️ Acesso para sempre</span></div>
+</section>
+
+<!-- 2 PROBLEMA -->
+<section class="block">
+<h2>Você acorda e o corpo já reclama?</h2>
+<p>Levanta da cama travada. O joelho protesta no primeiro passo. A coluna pesa para varrer a casa, pendurar uma roupa, abaixar para pegar alguma coisa.</p>
+<p>E aí vem a parte que quase ninguém fala: <strong>você começa a evitar as coisas.</strong> Evita a escada, evita a caminhada, evita sair. Não é preguiça. É o corpo travado mandando em você.</p>
+<div class="card"><h3>Reconhece alguma dessas?</h3>
+<ul class="pain">
+<li>😣 Dor ao levantar da cama ou da cadeira</li>
+<li>🦵 Joelho e coluna reclamando todo dia</li>
+<li>😴 Acorda cansada, sem disposição para nada</li>
+<li>🪞 Não se reconhece mais no espelho</li>
+<li>🙏 Quer cuidar do corpo sem deixar Deus de lado</li>
+</ul>
+<p style="margin-top:12px">O problema não é a sua idade. <strong>É o corpo travado.</strong> E corpo travado destrava com movimento certo, pouco por dia, com apoio. É exatamente para isso que a parede serve.</p></div>
+</section>
+
+<!-- 3 AUTORIDADE -->
+<section class="block">
+<h2>Quem montou o seu plano</h2>
+<div class="card" style="display:flex;gap:16px;align-items:center">
+<img src="/eliana.png" alt="Eliana" style="width:104px;height:104px;object-fit:cover;object-position:center 22%;border-radius:18px;flex:none">
+<div><h3>Eliana</h3><p style="margin:0">Especialista em <strong>Pilates de Parede há mais de 8 anos</strong>, trabalhando com mulheres que achavam que exercício não era mais para elas.</p></div>
+</div>
+<div class="numbers">
+<div class="number"><b>8+ anos</b>de Pilates de Parede</div>
+<div class="number"><b>45 aulas</b>em vídeo na sua área</div>
+<div class="number"><b>+10 horas</b>de aulas para assistir</div>
+<div class="number"><b>21 manhãs</b>de plano guiado</div>
+</div>
+<p>Sem promessa milagrosa. Um passo de cada manhã, do seu nível, com a parede te segurando.</p>
+</section>
+
+<!-- 4 ANCORAGEM -->
+<section class="block">
+<h2>Quanto custa cuidar do corpo hoje?</h2>
+<div class="anchor">
+<p>🏋️ Academia ou pilates presencial: <span class="big">até R$200 por mês</span>, todo mês, com horário marcado e deslocamento.</p>
+<p>💊 Remédio para dor todo mês, sem destravar nada.</p>
+<p style="margin:0">🌺 Aqui: <span class="big">pagamento único</span>, em casa, no seu horário, acesso para sempre. Sem mensalidade. Sem assinatura.</p>
+</div>
+<p>Não é só barato. É a escolha que cabe na sua vida e no seu bolso, uma vez só.</p>
+</section>
+
+<!-- 5 PRODUTO EM 3 PASSOS -->
+<section class="block">
+<h2>Como funciona, em 3 passos</h2>
+<div class="step3">
+<div class="card"><span class="stepnum">1</span><div><h3>Abra sua área no celular</h3><p style="margin:0">Seu acesso fica guardado no seu Gmail. Salve o app na tela do celular e entre tocando na flor 🌺, sem caçar link.</p></div></div>
+<div class="card"><span class="stepnum">2</span><div><h3>Encoste na parede e aperte o play</h3><p style="margin:0">Aula do dia em vídeo, em pé, poucos minutos. Sem descer no chão, sem aparelho, sem roupa de academia.</p></div></div>
+<div class="card"><span class="stepnum">3</span><div><h3>Comece o dia com Deus</h3><p style="margin:0">Cada manhã tem versículo e oração já escrita junto do movimento. Corpo e coração cuidados juntos.</p></div></div>
+</div>
+</section>
+
+<!-- 6 CONTEÚDO -->
+<section class="block">
+<h2>Veja o que você recebe</h2>
+<p>Arraste para o lado e veja seus materiais e aulas 👉</p>
+<div class="carousel">
+<div class="item"><img src="/kit.png" alt="Kit Desafio Pilates Cristão"><div><h3>Desafio Pilates Cristão</h3><p>Suas 21 manhãs completas, dia a dia, na parede de casa.</p></div></div>
+<div class="item"><img src="/oferta-completa.png" alt="Materiais completos do desafio"><div><h3>Mais de 10 horas de aulas</h3><p>45 aulas em vídeo na sua área, para assistir no celular, quando quiser.</p></div></div>
+<div class="item"><img src="/eliana.png" alt="Eliana guiando as aulas"><div><h3>Aulas guiadas passo a passo</h3><p>Você só acompanha. Movimento leve, em pé, com apoio da parede.</p></div></div>
+</div>
+<div class="card"><h3>Na oferta Básica você recebe:</h3>
+<ul class="check">
+<li>✅ <strong>Desafio Pilates Cristão</strong>, 21 manhãs na parede de casa</li>
+<li>✅ <strong>Destrava 21</strong>, o plano completo dia a dia</li>
+<li>✅ <strong>Biblioteca de Movimentos na Parede</strong></li>
+<li>✅ <strong>Mapa das 21 Manhãs</strong></li>
+<li>✅ <strong>Manhãs com Deus</strong>, versículo e oração de cada dia</li>
+<li>✅ <strong>Mais de 10 horas</strong> de aulas em vídeo</li>
+<li>✅ Acesso para sempre, sem assinatura</li>
+</ul></div>
+<div class="card"><h3>Na oferta Completa, tudo isso e mais:</h3>
+<ul class="check">
+<li>✅ <strong>Aperta o Play</strong>, 21 áudios guiando cada exercício, sem olhar a tela</li>
+<li>✅ <strong>SOS Joelho e Coluna</strong>, para os dias em que eles acordam reclamando</li>
+<li>✅ <strong>Destrava Coluna em 30 Dias</strong></li>
+<li>✅ <strong>Pernas Firmes</strong> e <strong>Barriga Leve</strong></li>
+<li>✅ <strong>365 Dias de Devocional</strong> com as Mulheres da Bíblia</li>
+<li>✅ <strong>Orações pela Família</strong></li>
+</ul></div>
+</section>
+
+<!-- 7 CARD DA OFERTA -->
+<section class="block" id="oferta">
+<h2>Escolha o seu plano</h2>
+<p>Pagamento único nas duas. Sem assinatura, acesso para sempre, garantia de 30 dias.</p>
+
+<article class="offer featured">
+<span class="seal">⭐ MAIS ESCOLHIDA</span>
+<h3>Oferta Completa</h3>
+<p>Tudo da Básica, mais Aperta o Play, SOS Joelho e Coluna, Destrava Coluna, Pernas Firmes, Barriga Leve, devocional de 365 dias e Orações pela Família.</p>
+<div class="price">R$24,90 <small>pagamento único</small></div>
+<p><strong>Só R$5 a mais</strong> que a Básica, por tudo isso.</p>
+<a class="btn" id="buy-complete" href="https://pay.cakto.com.br/34oka5e">QUERO A COMPLETA 👉</a>
+<p class="micro">Pix ou cartão. Acesso liberado no seu Gmail.</p>
+</article>
+
+<article class="offer">
+<h3>Oferta Básica</h3>
+<p>Desafio de 21 manhãs, Destrava 21, Biblioteca de Movimentos, Mapa das 21 Manhãs, Manhãs com Deus e as aulas em vídeo.</p>
+<div class="price">R$19,90 <small>pagamento único</small></div>
+<a class="btn green" id="buy-basic" href="https://pay.cakto.com.br/9mkb4h3">QUERO A BÁSICA 👉</a>
+<p class="micro">Pix ou cartão. Acesso liberado no seu Gmail.</p>
+</article>
+
+<div class="guarantee">
+<h3>🛡️ 30 dias de garantia</h3>
+<p style="margin:0">Você tem <strong>30 dias de garantia</strong>. Se não perceber a mudança, devolvo o valor inteiro. Sem pergunta difícil, sem letra miúda.</p>
+</div>
+</section>
+
+<!-- 8 RESULTADOS E DEPOIMENTOS -->
+<section class="block">
+<h2>Quem já começou, conta</h2>
+
+<div class="beforeafter">
+<div class="ba before"><h3>Dia 1 😣</h3><p>Levanta travada, joelho reclamando, sem disposição para começar o dia.</p></div>
+<div class="ba after"><h3>Dia 21 🌅</h3><p>Levanta mais leve, se movimenta com confiança e começa a manhã com energia.</p></div>
+</div>
+
+<div class="testi"><div class="who"><span class="avatar">M</span><div><strong>Maria de Lourdes, 62 anos</strong><div class="stars">★★★★★</div></div></div>
+<p>“Eu acordava com a coluna travada e tinha medo de exercício por causa do joelho. Na parede eu me senti segura desde o primeiro dia. Na segunda semana já levantava da cama sem aquela dorzinha chata. E o versículo de cada manhã virou meu momento com Deus.”</p></div>
+
+<div class="testi"><div class="who"><span class="avatar">S</span><div><strong>Sônia Regina, 57 anos</strong><div class="stars">★★★★★</div></div></div>
+<p>“Nunca gostei de academia e não tenho tempo. Faço na parede da cozinha, antes do café, em poucos minutos. Voltei a subir a escada da igreja sem parar no meio. Minha filha percebeu antes de mim.”</p></div>
+
+<div class="testi"><div class="who"><span class="avatar">C</span><div><strong>Cleusa Aparecida, 66 anos</strong><div class="stars">★★★★★</div></div></div>
+<p>“Achei que pilates não era para a minha idade. É tudo em pé, devagar, do meu jeito. O SOS Joelho e Coluna me salva nos dias ruins. Peguei a completa e foi a melhor escolha, os áudios guiam sem eu precisar ficar olhando o celular.”</p></div>
+
+<div class="testi"><div class="who"><span class="avatar">R</span><div><strong>Rosângela, 54 anos</strong><div class="stars">★★★★★</div></div></div>
+<p>“Eu estava me deixando de lado há anos. Em 21 manhãs voltei a me reconhecer no espelho, com mais disposição para cuidar da casa e dos netos. Começar o dia orando e me movimentando mudou meu humor.”</p></div>
+</section>
+
+<!-- 9 FAQ -->
+<section class="block">
+<h2>Perguntas de quem vai começar</h2>
+<details><summary>Preciso descer no chão?</summary><p>Não. Tudo é em pé, encostada na parede de casa, com apoio o tempo todo. É feito para quem tem medo de cair ou de forçar o joelho.</p></details>
+<details><summary>E se eu nunca fiz Pilates?</summary><p>Melhor ainda. Seu plano é ajustado para o seu nível pelas suas respostas, e as aulas guiam passo a passo, devagar.</p></details>
+<details><summary>Preciso de algum aparelho?</summary><p>Não. Só uma parede livre e poucos minutos por manhã. Sem equipamento, sem roupa especial.</p></details>
+<details><summary>Como recebo meu acesso?</summary><p>Assim que o pagamento confirma, seu acesso é liberado no seu Gmail. Você entra na área, salva o app na tela do celular e depois é só tocar na flor 🌺 toda manhã.</p></details>
+<details><summary>É assinatura? Vou pagar todo mês?</summary><p>Não. É pagamento único, R$19,90 na Básica ou R$24,90 na Completa, com acesso para sempre.</p></details>
+<details><summary>E se não for para mim?</summary><p>Você tem 30 dias de garantia. Se não perceber a mudança, devolvo o valor inteiro.</p></details>
+</section>
+
+<footer>Desafio Pilates Cristão 🌺 21 manhãs na parede de casa, com versículo e oração em cada dia.</footer>
+
+<!-- 10 BOTÃO ÂNCORA -->
+<div class="fixed-cta"><div class="inner"><a class="btn" href="#oferta" id="anchor-offer">QUERO COMEÇAR MINHAS 21 MANHÃS 👉</a><div class="micro">Pagamento único. Garantia de 30 dias.</div></div></div>
+</main>
+</div>
+<script>
+const CONFIG={pixel:"2327705491416939",checkout:{basic:"https://pay.cakto.com.br/9mkb4h3",complete:"https://pay.cakto.com.br/34oka5e"}};
 const ATTRIBUTION_KEYS=["utm_source","utm_medium","utm_campaign","utm_term","utm_content","src","sck","fbclid"];
 const ATTRIBUTION_STORAGE="pilates-cristao:attribution:v1";
 const ATTRIBUTION_TTL=30*24*60*60*1000;
 function captureAttribution(search,storage,now=Date.now()){
-  const query=new URLSearchParams(search);
-  const current={};
-  for(const key of ATTRIBUTION_KEYS){
-    const value=query.get(key);
-    if(value)current[key]=value;
-  }
-  if(Object.keys(current).length){
-    try{storage?.setItem(ATTRIBUTION_STORAGE,JSON.stringify({savedAt:now,params:current}))}catch{}
-    return current;
-  }
-  try{
-    const saved=JSON.parse(storage?.getItem(ATTRIBUTION_STORAGE)||"null");
+  const query=new URLSearchParams(search);const current={};
+  for(const key of ATTRIBUTION_KEYS){const value=query.get(key);if(value)current[key]=value}
+  if(Object.keys(current).length){try{storage?.setItem(ATTRIBUTION_STORAGE,JSON.stringify({savedAt:now,params:current}))}catch{}return current}
+  try{const saved=JSON.parse(storage?.getItem(ATTRIBUTION_STORAGE)||"null");
     if(saved&&Number.isFinite(saved.savedAt)&&saved.savedAt<=now&&now-saved.savedAt<ATTRIBUTION_TTL){
-      const restored={};
-      for(const key of ATTRIBUTION_KEYS){
-        if(typeof saved.params?.[key]==="string"&&saved.params[key])restored[key]=saved.params[key];
-      }
-      return restored;
-    }
-    storage?.removeItem(ATTRIBUTION_STORAGE);
-  }catch{}
+      const restored={};for(const key of ATTRIBUTION_KEYS){if(typeof saved.params?.[key]==="string"&&saved.params[key])restored[key]=saved.params[key]}return restored}
+    storage?.removeItem(ATTRIBUTION_STORAGE)}catch{}
   return {};
 }
-let attributionStorage;
-try{attributionStorage=window.localStorage}catch{}
+let attributionStorage;try{attributionStorage=window.localStorage}catch{}
 const attribution=captureAttribution(location.search,attributionStorage);
-function checkoutUrl(base,params,callback){
-  const url=new URL(base);
-  for(const key of ATTRIBUTION_KEYS){
-    if(params[key])url.searchParams.set(key,params[key]);
-  }
-  url.searchParams.set("callback",callback);
-  return url.href;
-}
+function checkoutUrl(base){const url=new URL(base);for(const key of ATTRIBUTION_KEYS){if(attribution[key])url.searchParams.set(key,attribution[key])}url.searchParams.set("callback",session);return url.href}
 
-if(CONFIG.showIllustrations){const illustrations=new Image();illustrations.src='/quiz-illustracoes.png'}
-const intro=[
-"🔥 Quer destravar o corpo sem precisar de academia? 🔥",
-"Se você quer voltar a se movimentar com disposição, aliviar o joelho e a coluna com pilates <strong>em pé em casa</strong>, tenho algo especial para você.",
-"Em <strong>poucos minutos por manhã</strong>, encostada na parede, sem descer no chão, você sente a diferença em <strong>21 dias</strong>."
-];
 const questions=[
 {html:"👉 Antes de te mostrar como, me conta: <strong>qual a sua idade?</strong>",options:["40 a 49 anos","50 a 59 anos","60 a 69 anos","70 ou mais"]},
-{html:"Legal, e qual é seu principal objetivo com o pilates?",options:["Destravar o corpo","Aliviar o joelho e a coluna","Ter mais disposição","Perder barriga","Melhorar a saúde"]},
+{html:"Legal, e qual é seu <strong>principal objetivo</strong> com o pilates?",options:["Destravar o corpo","Aliviar o joelho e a coluna","Ter mais disposição","Perder barriga","Melhorar a saúde"]},
 {html:"Você já praticou Pilates antes?",options:["Sim, regularmente","Algumas vezes, sem frequência","Nunca fiz"]},
-{html:"E como está sua flexibilidade hoje?",options:["Sou flexível","Mais ou menos flexível","Não sou flexível"]},
-{html:"Me conta, como você descreveria seu corpo hoje?",options:["Magra","Média","Um pouco acima do peso","Acima do peso"],pictures:[0,1,2,3]},
-{html:"E como você gostaria de se sentir? 😊",options:["Sem dor ao levantar","Com energia de manhã","Com mais disposição","Mais confiante"],pictures:[4,5,6,7]},
-{html:"Há quanto tempo você se sentia bem com seu corpo?",options:["Há menos de um ano","1 a 2 anos atrás","Há mais de 3 anos","Não sei dizer"]},
-{html:"Qual região do corpo você gostaria de cuidar primeiro?",options:["Barriga","Pernas","Coluna","Joelho"]},
+{html:"E como está sua <strong>flexibilidade</strong> hoje?",options:["Sou flexível","Mais ou menos flexível","Não sou flexível"]},
+{html:"Me conta, como você descreveria seu <strong>corpo hoje</strong>?",options:["Magra","Média","Um pouco acima do peso","Acima do peso"]},
+{html:"E como você gostaria de <strong>se sentir</strong>? 😊",options:["Sem dor ao levantar","Com energia de manhã","Com mais disposição","Mais confiante"]},
+{html:"Há quanto tempo você se sentia <strong>bem com seu corpo</strong>?",options:["Há menos de um ano","1 a 2 anos atrás","Há mais de 3 anos","Não sei dizer"]},
+{html:"Qual região do corpo você gostaria de <strong>cuidar primeiro</strong>?",options:["Barriga","Pernas","Coluna","Joelho"]},
 {html:"E com que frequência você faz exercício?",options:["Quase todos os dias","Algumas vezes na semana","Algumas vezes por mês","Poucas vezes"]},
 {html:"Já estou terminando, só mais algumas perguntinhas. Quantas horas você dorme por dia?",options:["Menos de 5h","5 a 6h","7 a 8h","Mais de 8h"]},
 {html:"E o que mais te motiva a cuidar do seu corpo agora?",options:["Sentir-se mais confiante","Mais saudável e com energia","Vestir melhor as roupas","Voltar a fazer as coisas sem travar","Outros"]},
-{html:"Agora, me conta: qual é a sua altura?",number:{unit:"cm",example:"165",min:50,max:260,step:1}},
-{html:"Entendi! Qual é o seu peso atual?",number:{unit:"kg",example:"60",min:20,max:500,step:0.1}},
-{html:"E qual peso você gostaria de alcançar?",number:{unit:"kg",example:"55",min:20,max:500,step:0.1}}
+{html:"Agora, me conta: qual é a sua <strong>altura</strong>?",number:{unit:"cm",example:"165",min:50,max:260,step:1}},
+{html:"Entendi! Qual é o seu <strong>peso atual</strong>?",number:{unit:"kg",example:"60",min:20,max:500,step:0.1}},
+{html:"E qual peso você gostaria de <strong>alcançar</strong>?",number:{unit:"kg",example:"55",min:20,max:500,step:0.1}}
 ];
-const chat=document.getElementById("chat"),controls=document.getElementById("controls");
+const testimonials=[
+{name:"Maria de Lourdes, 62 anos",initial:"M",text:"Eu acordava com a coluna travada e tinha medo de exercício por causa do joelho. Na parede me senti segura desde o primeiro dia, e o versículo de cada manhã virou meu momento com Deus."},
+{name:"Sônia Regina, 57 anos",initial:"S",text:"Faço na parede da cozinha, antes do café, em poucos minutos. Voltei a subir a escada da igreja sem parar no meio."},
+{name:"Cleusa Aparecida, 66 anos",initial:"C",text:"É tudo em pé, devagar, do meu jeito. O SOS Joelho e Coluna me salva nos dias ruins."},
+{name:"Rosângela, 54 anos",initial:"R",text:"Em 21 manhãs voltei a me reconhecer no espelho, com mais disposição para cuidar da casa e dos netos."}
+];
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
-const session=crypto.randomUUID();let sequence=0,lastStage="opening",lastQuestion=null;const answers=[];
-const scroll=()=>{chat.scrollTop=chat.scrollHeight};
+const session=crypto.randomUUID();let sequence=0,lastStage="opening",lastQuestion=null;
+const answers=new Array(questions.length).fill(null);let current=0,vslSeen=false;
+const $=id=>document.getElementById(id);
 function record(event,extra={}){
-  if(event!=="exit"){lastStage=event;if(extra.question)lastQuestion=extra.question;}
+  if(event!=="exit"){lastStage=event;if(extra.question)lastQuestion=extra.question}
   const payload={session,version:3,sequence:++sequence,event,...extra};
-  if(location.hostname!=='area-de-membros-pilates-cristao.vercel.app')return;
+  if(location.hostname!=="area-de-membros-pilates-cristao.vercel.app")return;
   const data=JSON.stringify(payload);
-  if(!navigator.sendBeacon || !navigator.sendBeacon("/api/quiz-events",new Blob([data],{type:"application/json"}))){
+  if(!navigator.sendBeacon||!navigator.sendBeacon("/api/quiz-events",new Blob([data],{type:"application/json"}))){
     fetch("/api/quiz-events",{method:"POST",headers:{"Content-Type":"application/json"},body:data,keepalive:true}).catch(()=>{});
   }
 }
 function track(event,standard=false,params={}){if(typeof window.fbq==="function")window.fbq(standard?"track":"trackCustom",event,params)}
-if(CONFIG.pixel&&location.hostname==='area-de-membros-pilates-cristao.vercel.app'){
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=true;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=true;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+if(CONFIG.pixel&&location.hostname==="area-de-membros-pilates-cristao.vercel.app"){
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=true;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=true;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
   fbq("init",CONFIG.pixel);fbq("track","PageView");
 }
-const wait=ms=>new Promise(resolve=>setTimeout(resolve,reduced?0:ms));
-const esc=value=>String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-function makeRow(mine=false){const row=document.createElement("div");row.className="message-row"+(mine?" answer-row":"");if(!mine){const avatar=new Image();avatar.src=CONFIG.avatar;avatar.alt="";avatar.className="avatar";row.append(avatar)}const bubble=document.createElement("div");bubble.className="bubble";row.append(bubble);chat.append(row);return {row,bubble}}
-function reply(text){const {bubble}=makeRow(true);bubble.textContent=text;scroll()}
-async function say(html){
-  const {row,bubble}=makeRow();bubble.classList.add("typing");bubble.setAttribute("aria-label","Eliana está digitando");bubble.innerHTML="<i></i><i></i><i></i>";scroll();
-  await wait(Math.min(1450,350+html.replace(/<[^>]+>/g,"").length*8));bubble.classList.remove("typing");bubble.removeAttribute("aria-label");bubble.innerHTML=html;scroll();await wait(170);
-}
-function choose(options,pictures){
-  return new Promise(resolve=>{
-    const wrap=document.createElement("div");wrap.className="options";
-    options.forEach((label,index)=>{
-      const button=document.createElement("button");button.type="button";
-      if(CONFIG.showIllustrations&&pictures){
-        button.className="with-picture";const picture=document.createElement("span");picture.className="choice-picture";picture.setAttribute("aria-hidden","true");const tile=pictures[index];picture.style.backgroundPosition=(tile%4)*100/3+"% "+(tile>=4?100:0)+"%";button.append(picture);
-      }
-      const title=document.createElement("span");title.textContent=label;button.append(title);button.onclick=()=>{controls.replaceChildren();reply(label);resolve(index)};wrap.append(button);
-    });controls.replaceChildren(wrap);scroll();
-  });
-}
-function numberInput(spec){
-  return new Promise(resolve=>{
-    const form=document.createElement("form");form.className="number-form";const field=document.createElement("label");field.className="number-field";
-    const input=document.createElement("input");input.type="number";input.inputMode=spec.step===1?"numeric":"decimal";input.placeholder=spec.example;input.min=spec.min;input.max=spec.max;input.step=spec.step;input.required=true;input.setAttribute("aria-label","Valor em "+spec.unit);
-    const unit=document.createElement("span");unit.textContent=spec.unit;field.append(input,unit);
-    const button=document.createElement("button");button.type="submit";button.textContent="Enviar";form.append(field,button);
-    form.addEventListener("submit",e=>{e.preventDefault();const value=input.valueAsNumber;if(!input.checkValidity()||!Number.isFinite(value)){input.reportValidity();return}controls.replaceChildren();reply(String(value).replace(".",",")+" "+spec.unit);resolve(value)});
-    controls.replaceChildren(form);scroll();
-  });
-}
-async function buildingPlan(){
-  const box=document.createElement("section");box.className="plan-loading";box.setAttribute("role","status");box.setAttribute("aria-label","Montando seu plano personalizado");
-  box.innerHTML="<p>Montando seu plano personalizado...</p><div class=\"plan-bar\"><i></i></div><div class=\"plan-dots\" aria-hidden=\"true\"><i></i><i></i><i></i></div>";
-  chat.append(box);scroll();record("building_plan");
-  await new Promise(resolve=>setTimeout(resolve,6000));
-  box.remove();scroll();
-}
-function projectionChart(objective,region,start,end){
-  const box=document.createElement("section");box.className="projection";box.setAttribute("aria-label","Projeção de disposição e confiança nas 21 manhãs");
-  box.innerHTML=`
-    <h2>Sua evolução nas 21 manhãs</h2>
-    <p class="sub">Plano personalizado para <strong>${esc(objective.toLowerCase())}</strong>, começando por <strong>${esc(region)}</strong>.</p>
-    <svg viewBox="0 0 340 215" role="img" aria-label="Gráfico subindo em disposição e confiança do dia 1 ao dia 21">
-      <defs>
-        <linearGradient id="fillDisp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f7d5b" stop-opacity=".28"/><stop offset="1" stop-color="#2f7d5b" stop-opacity="0"/></linearGradient>
-        <linearGradient id="fillConf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fa6c9" stop-opacity=".30"/><stop offset="1" stop-color="#7fa6c9" stop-opacity="0"/></linearGradient>
-      </defs>
-      <g stroke="#e3e9f0" stroke-width="1"><path d="M38 28H322"/><path d="M38 72H322"/><path d="M38 116H322"/><path d="M38 160H322"/></g>
-      <path d="M38 160 C110 150 150 122 205 92 C250 68 290 48 322 34 L322 160 Z" fill="url(#fillConf)"/>
-      <path d="M38 166 C105 158 145 132 200 100 C248 72 288 50 322 38 L322 166 Z" fill="url(#fillDisp)"/>
-      <path d="M38 160 C110 150 150 122 205 92 C250 68 290 48 322 34" fill="none" stroke="#7fa6c9" stroke-width="4" stroke-linecap="round"/>
-      <path d="M38 166 C105 158 145 132 200 100 C248 72 288 50 322 38" fill="none" stroke="#2f7d5b" stroke-width="4" stroke-linecap="round"/>
-      <g fill="#fff" stroke-width="3">
-        <circle cx="38" cy="166" r="6" stroke="#2f7d5b"/><circle cx="132" cy="137" r="6" stroke="#2f7d5b"/><circle cx="228" cy="84" r="6" stroke="#2f7d5b"/><circle cx="322" cy="38" r="7" stroke="#2f7d5b"/>
-        <circle cx="38" cy="160" r="6" stroke="#7fa6c9"/><circle cx="132" cy="128" r="6" stroke="#7fa6c9"/><circle cx="228" cy="78" r="6" stroke="#7fa6c9"/><circle cx="322" cy="34" r="7" stroke="#7fa6c9"/>
-      </g>
-      <g font-size="13" font-weight="700" fill="#4b5563" text-anchor="middle">
-        <text x="38" y="188">Dia 1</text><text x="132" y="188">Dia 7</text><text x="228" y="188">Dia 14</text><text x="316" y="188">Dia 21</text>
-      </g>
-      <text x="322" y="20" font-size="14" font-weight="800" fill="#2f7d5b" text-anchor="end">mais disposição</text>
-      <text x="38" y="205" font-size="13" fill="#737a85">começando no seu ritmo</text>
-      <text x="322" y="205" font-size="13" font-weight="700" fill="#4b6f96" text-anchor="end">mais confiança</text>
-    </svg>
-    <div class="legend"><span><i style="background:#2f7d5b"></i>Disposição</span><span><i style="background:#7fa6c9"></i>Confiança</span></div>
-    <p class="goal">De <strong>${esc(start)}</strong> a <strong>${esc(end)}</strong>, poucos minutos por manhã, em pé na parede, cuidando primeiro de <strong>${esc(region)}</strong>.</p>
-    <div class="dates"><span>${esc(start)}</span><span>${esc(end)}</span></div>`;
-  chat.append(box);scroll();
-}
-async function vsl(){
-  const block=document.createElement("section");block.className="vsl";block.hidden=!CONFIG.vsl.enabled||!CONFIG.vsl.src;const video=document.createElement("video");video.controls=true;video.playsInline=true;video.preload="none";block.append(video);chat.append(block);
-  if(block.hidden)return;
-  video.src=CONFIG.vsl.src;video.poster=CONFIG.vsl.poster;video.addEventListener("play",()=>record("vsl_play"),{once:true});record("vsl_shown");scroll();await new Promise(resolve=>video.addEventListener("ended",resolve,{once:true}));
-}
-async function begin(){
-  record("opening");for(const message of intro)await say(message);
-  for(let i=0;i<questions.length;i++){
-    const q=questions[i];await say(q.html);
-    record("question_shown",{question:i+1});
-    const answer=q.number?await numberInput(q.number):await choose(q.options,q.pictures);
-    if(i===0){record("quiz_start");track("QuizStart")}
-    answers.push(answer);record("answer",{question:i+1,answer});
-    if(i===3)await say("Não se preocupe, vamos preparar um plano <strong>especial para o seu nível</strong>, em pé, com a parede de apoio. 🌷");
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("on"));$(id).classList.add("on");window.scrollTo(0,0)}
+function renderQuestion(){
+  const q=questions[current];
+  $("qcount").textContent="Pergunta "+(current+1)+" de "+questions.length;
+  $("qbar").style.width=Math.round(current/questions.length*100)+"%";
+  $("btn-back").style.visibility=current===0?"hidden":"visible";
+  record("question_shown",{question:current+1});
+  let html='<div class="qtitle">'+q.html+"</div>";
+  if(q.number){
+    html+='<div class="numrow"><input id="num" type="number" inputmode="decimal" placeholder="Exemplo: '+q.number.example+'" min="'+q.number.min+'" max="'+q.number.max+'" step="'+q.number.step+'" value="'+(answers[current]??"")+'"><span class="unit">'+q.number.unit+'</span></div><p></p><button class="btn green" id="num-send" type="button">ENVIAR 👉</button><p class="micro" id="num-err"></p>';
+  }else{
+    q.options.forEach((label,i)=>{html+='<button class="opt'+(answers[current]===i?" sel":"")+'" type="button" data-i="'+i+'">'+label+"</button>"});
+    if(current===3)html+='<div class="note">Não se preocupe, vamos preparar um plano <strong>especial para o seu nível</strong>, em pé, com a parede de apoio. 🌷</div>';
   }
-  const start=new Date();start.setDate(start.getDate()+1);const end=new Date(start);end.setDate(end.getDate()+20);
+  $("qbody").innerHTML=html;
+  if(q.number){
+    $("num-send").addEventListener("click",()=>{
+      const v=parseFloat($("num").value.replace(",","."));
+      if(!Number.isFinite(v)||v<q.number.min||v>q.number.max){$("num-err").textContent="Confira o número e tente de novo, por favor.";return}
+      answer(v);
+    });
+  }else{
+    $("qbody").querySelectorAll(".opt").forEach(b=>b.addEventListener("click",()=>answer(parseInt(b.dataset.i,10))));
+  }
+}
+function answer(value){
+  const first=answers.every(a=>a===null);
+  answers[current]=value;
+  if(first){record("quiz_start");track("QuizStart")}
+  record("answer",{question:current+1,answer:value});
+  if(current===6&&!vslSeen){vslSeen=true;record("vsl_shown");show("screen-vsl");return}
+  next();
+}
+function next(){
+  if(current<questions.length-1){current++;renderQuestion()}
+  else loading();
+}
+$("btn-start").addEventListener("click",()=>{current=0;show("screen-quiz");renderQuestion()});
+$("btn-back").addEventListener("click",()=>{if(current>0){current--;renderQuestion()}});
+$("btn-play").addEventListener("click",()=>{record("vsl_play");$("vsl-text").hidden=false;$("vsl-caption").textContent="Recado da Eliana para você 💛";$("vsl-text").scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"})});
+$("btn-vsl-continue").addEventListener("click",()=>{current=7;show("screen-quiz");renderQuestion()});
+function testiCard(t){return '<div class="testi"><div class="who"><span class="avatar">'+t.initial+'</span><div><strong>'+t.name+'</strong><div class="stars">★★★★★</div></div></div><p>“'+t.text+'”</p></div>'}
+function loading(){
+  show("screen-loading");record("building_plan");
+  const steps=$("loadsteps").children;let i=0;
+  const total=reduced?400:8000,stepMs=total/4;
+  $("load-testi").innerHTML=testiCard(testimonials[0]);
+  const timer=setInterval(()=>{
+    if(i<4){steps[i].classList.add("on");$("loadbar").style.width=((i+1)*25)+"%";$("load-testi").innerHTML=testiCard(testimonials[i%testimonials.length]);i++}
+    else{clearInterval(timer);landing()}
+  },stepMs);
+}
+function landing(){
+  const age=questions[0].options[answers[0]]||"";
+  const objective=questions[1].options[answers[1]]||"destravar o corpo";
+  const region=(questions[7].options[answers[7]]||"corpo").toLowerCase();
+  const start=new Date();start.setDate(start.getDate()+1);
+  const end=new Date(start);end.setDate(end.getDate()+20);
   const format=d=>new Intl.DateTimeFormat("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"}).format(d);
-  const objective=questions[1].options[answers[1]],region=questions[7].options[answers[7]].toLowerCase();
-  await buildingPlan();
-  await say("Prontinho! 😊 Seu <strong>plano de Pilates na Parede</strong> está pronto, pensando no que você quer: "+esc(objective)+".");
-  await say("São <strong>21 manhãs</strong>, poucos minutos por dia, começando amanhã.");
-  await say("De "+format(start)+" a "+format(end)+", vamos começar cuidando da região que você escolheu: "+esc(region)+".");
-  projectionChart(objective,region,format(start),format(end));record("result");track("QuizResult");
-  await say("Você se sente preparada para começar, no seu ritmo?");
-  await choose(["SIM, ESTOU PREPARADA!"]);record("commitment_1");
-  await vsl();
-  record("pitch");
-  await say("Que bom! Vou te explicar como funciona o seu plano. Você terá exercícios pensados para ajudar a cuidar de você, em casa.");
-  await say("✅ Destravar o corpo\n✅ Aliviar joelho e coluna\n✅ Mais disposição e equilíbrio\n✅ Postura e flexibilidade\n✅ Feito em casa, em pé na parede\n✅ Sem descer no chão, sem academia, sem aparelhos\n✅ Cada manhã com versículo e oração já escrita");
-  await say("Que tal separar alguns minutinhos de cada manhã para cuidar de você? 💛");
-  await choose(["SIM, EU ACEITO O DESAFIO!"]);record("commitment_2");
-  await say("Uma academia hoje pode chegar a <strong>R$200 por mês</strong>.");
-  await new Promise(resolve=>setTimeout(resolve,2000));
-  await say("Preparei duas opções para você escolher. A completa tem todos os complementos por apenas R$5 a mais. 💛");
-  await new Promise(resolve=>setTimeout(resolve,2000));
-  const choice=document.createElement("section");choice.className="offer-choice";choice.setAttribute("aria-label","Escolha sua oferta");
-  const basicItems=["Desafio Pilates Cristão 21 dias / Destrava 21","Biblioteca de Movimentos na Parede","Mapa das 21 Manhãs","Manhãs com Deus","Aulas em vídeo do nível 1"];
-  const completeItems=["Tudo da oferta Básica","+10 horas de aulas em vídeo","Aperta o Play: 21 áudios guiados","SOS Joelho e Coluna","Destrava Coluna em 30 Dias","Pernas Firmes","Barriga Leve","365 Dias de Devocional com as Mulheres da Bíblia","Orações pela Família","Acesso completo aos níveis 2 e 3"];
-  const offers=[
-    {id:"complete",title:"Oferta Completa",price:24.90,image:"/oferta-completa.png",items:completeItems,featured:true},
-    {id:"basic",title:"Oferta Básica",price:19.90,image:"/kit.png",items:basicItems,featured:false}
-  ];
-  choice.innerHTML='<h2>Escolha seu plano</h2>';
-  for(const offer of offers){
-    const card=document.createElement("article");card.className="offer-card"+(offer.featured?" featured":"");
-    card.innerHTML=(offer.featured?'<span class="offer-badge">MAIS ESCOLHIDA</span>':'')+
-      '<img src="'+offer.image+'" alt="'+esc(offer.title)+' do Desafio Pilates Cristão">'+
-      '<h3>'+offer.title+'</h3><div class="offer-price">'+offer.price.toLocaleString("pt-BR",{style:"currency",currency:"BRL"})+'</div>'+
-      '<p class="offer-sub">Pagamento único · acesso para sempre</p>'+
-      (offer.featured?'<p class="offer-diff">Por apenas R$5 a mais</p>':'')+
-      '<ul class="offer-list">'+offer.items.map(item=>'<li>'+esc(item)+'</li>').join("")+'</ul>'+
-      '<p class="offer-guarantee"><strong>30 dias de garantia.</strong> Se não perceber a mudança, devolvo o valor inteiro.</p>';
-    const purchase=document.createElement("a");purchase.className="purchase";purchase.href=checkoutUrl(CONFIG.checkout[offer.id],attribution,session);
-    purchase.textContent=offer.featured?"QUERO A OFERTA COMPLETA":"QUERO A OFERTA BÁSICA";
-    purchase.addEventListener("click",()=>{record("checkout",{offer:offer.id});track("QuizCheckoutClick",false,{value:offer.price,currency:"BRL",content_name:offer.title,content_ids:[offer.id]})});
-    card.append(purchase);choice.append(card);
-  }
-  controls.replaceChildren();chat.append(choice);record("offer_shown");choice.scrollIntoView({block:"start"});
+  $("pers-goal").textContent="para "+objective.toLowerCase();
+  $("pers-text").innerHTML="Plano de Pilates Cristão na Parede feito para você"+(age?", na faixa de <strong>"+age+"</strong>":"")+", começando por <strong>"+region+"</strong>. São <strong>21 manhãs</strong>, de "+format(start)+" a "+format(end)+", poucos minutos por dia, em pé na parede, com versículo e oração em cada manhã.";
+  $("buy-basic").href=checkoutUrl(CONFIG.checkout.basic);
+  $("buy-complete").href=checkoutUrl(CONFIG.checkout.complete);
+  show("screen-landing");
+  record("result");track("QuizResult");
+  record("pitch");record("offer_shown");
 }
+[["buy-basic","basic",19.90,"Oferta Básica"],["buy-complete","complete",24.90,"Oferta Completa"]].forEach(([id,offer,price,title])=>{
+  $(id).addEventListener("click",()=>{record("checkout",{offer});track("QuizCheckoutClick",false,{value:price,currency:"BRL",content_name:title,content_ids:[offer]})});
+});
+$("anchor-offer").addEventListener("click",()=>{record("commitment_2")});
 addEventListener("pagehide",()=>{if(lastStage!=="checkout")record("exit",{stage:lastStage,question:lastQuestion})});
-begin();
+record("opening");
 </script>
-</body></html>
+</body>
+</html>
