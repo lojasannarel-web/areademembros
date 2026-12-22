@@ -4,7 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Suas aulas e materiais do Desafio Pilates Cristão, para fazer em casa, em pé, encostada na parede.">
-<meta name="theme-color" content="#fbf3e7">
+<meta name="theme-color" content="#a84a26">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/api/icon?size=192">
+<link rel="apple-touch-icon" sizes="180x180" href="/api/icon?size=180">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Pilates Cristão">
 <meta name="color-scheme" content="light">
 <title>Desafio Pilates Cristão, suas manhãs</title>
 <style>
@@ -142,6 +149,59 @@ table{font-size:15px}
 .aula{gap:12px}.aula .btn2{padding:10px 16px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}button:active,.card-modulo:hover{transform:none}}
+
+/* Tutorial animado: celular desenhado, loop de 9s, um passo por vez */
+.tutorial{background:var(--surface);border:1px solid var(--line);border-radius:32px;padding:28px 22px;margin-bottom:24px;box-shadow:var(--shadow)}
+.tutorial h2{font-size:27px;line-height:1.2;margin-bottom:8px}
+.tutorial .sub{color:var(--ink60);font-size:18px;margin-bottom:20px}
+.tutorial-grade{display:flex;gap:24px;align-items:center;flex-wrap:wrap;justify-content:center}
+.fone{width:210px;flex:none;background:#2b1c12;border-radius:38px;padding:10px;box-shadow:0 22px 48px rgba(90,45,20,.35)}
+.fone-tela{position:relative;background:linear-gradient(180deg,#fdf6ec,#f6e8d5);border-radius:30px;height:400px;overflow:hidden}
+.fone-notch{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:74px;height:18px;background:#2b1c12;border-radius:999px;z-index:5}
+.cena{position:absolute;inset:0;padding:44px 16px 16px;opacity:0}
+.cena-1{animation:cena1 9s ease-in-out infinite}
+.cena-2{animation:cena2 9s ease-in-out infinite}
+.cena-3{animation:cena3 9s ease-in-out infinite;background:linear-gradient(165deg,#f3ddba,#e9c493)}
+@keyframes cena1{0%,30%{opacity:1}36%,94%{opacity:0}100%{opacity:1}}
+@keyframes cena2{0%,33%{opacity:0}40%,63%{opacity:1}69%,100%{opacity:0}}
+@keyframes cena3{0%,66%{opacity:0}73%,94%{opacity:1}100%{opacity:0}}
+.barra-navegador{background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:13px;color:var(--ink60);display:flex;justify-content:space-between;align-items:center}
+.mini-hero{background:linear-gradient(140deg,#8f3f1f,#b85c33);color:#fff;border-radius:20px;padding:18px 16px;margin-top:16px;font-family:Georgia,serif;font-size:19px;line-height:1.25}
+.mini-linha{height:12px;border-radius:999px;background:rgba(143,90,43,.18);margin-top:14px}
+.mini-linha.curta{width:62%}
+.alvo{position:relative;display:inline-flex;align-items:center;justify-content:center}
+.toque{position:absolute;width:46px;height:46px;border-radius:50%;border:3px solid var(--accent);opacity:0;pointer-events:none}
+.cena-1 .toque{animation:toque1 9s ease-out infinite}
+.cena-2 .toque{animation:toque2 9s ease-out infinite}
+@keyframes toque1{0%,12%{opacity:0;transform:scale(.4)}18%{opacity:1}26%{opacity:0;transform:scale(1.25)}100%{opacity:0}}
+@keyframes toque2{0%,45%{opacity:0;transform:scale(.4)}51%{opacity:1}59%{opacity:0;transform:scale(1.25)}100%{opacity:0}}
+.folha-menu{position:absolute;left:10px;right:10px;bottom:12px;background:#fff;border-radius:24px;padding:14px;box-shadow:0 14px 34px rgba(90,45,20,.25)}
+.folha-menu .item{display:flex;gap:10px;align-items:center;padding:12px 10px;border-radius:14px;font-size:15px;font-weight:600;color:var(--ink80)}
+.folha-menu .item.destaque{background:var(--accentSoft);color:var(--accent2)}
+.grade-apps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 10px;margin-top:8px;text-align:center}
+.app-icone{width:52px;height:52px;margin:0 auto 5px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:25px;background:rgba(255,255,255,.55)}
+.app-nome{font-size:11px;font-weight:700;color:#5b3a22;line-height:1.15}
+.app-novo{animation:nascer 9s cubic-bezier(.2,1.4,.4,1) infinite}
+.app-novo .app-icone{background:linear-gradient(140deg,#8f3f1f,#b85c33);box-shadow:0 10px 22px rgba(143,63,31,.45)}
+@keyframes nascer{0%,70%{transform:scale(.3);opacity:0}78%,94%{transform:scale(1);opacity:1}100%{transform:scale(.3);opacity:0}}
+.passos{flex:1;min-width:250px;list-style:none;display:grid;gap:12px}
+.passos li{display:flex;gap:14px;align-items:flex-start;background:var(--surface2);border:1.5px solid var(--line);border-radius:20px;padding:16px;font-size:18px;line-height:1.4}
+.passos .n{flex:none;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px}
+.passos li:nth-child(1){animation:passo1 9s ease-in-out infinite}
+.passos li:nth-child(2){animation:passo2 9s ease-in-out infinite}
+.passos li:nth-child(3){animation:passo3 9s ease-in-out infinite}
+@keyframes passo1{0%,30%{border-color:var(--accent);background:var(--accentSoft)}36%,100%{border-color:var(--line);background:var(--surface2)}}
+@keyframes passo2{0%,33%{border-color:var(--line);background:var(--surface2)}40%,63%{border-color:var(--accent);background:var(--accentSoft)}69%,100%{border-color:var(--line);background:var(--surface2)}}
+@keyframes passo3{0%,66%{border-color:var(--line);background:var(--surface2)}73%,94%{border-color:var(--accent);background:var(--accentSoft)}100%{border-color:var(--line);background:var(--surface2)}}
+.tutorial-acoes{display:grid;gap:12px;margin-top:22px}
+.tutorial-curto{display:flex;gap:16px;align-items:center;background:var(--greenSoft);border:1px solid rgba(74,103,65,.25);border-radius:24px;padding:20px;margin-bottom:24px;flex-wrap:wrap}
+.tutorial-curto p{flex:1;min-width:220px;font-size:18px;font-weight:600;color:var(--green)}
+@media (prefers-reduced-motion: reduce){
+.cena,.passos li,.toque,.app-novo{animation:none!important}
+.cena-1,.cena-2{display:none}
+.cena-3{opacity:1}
+.app-novo{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
@@ -271,12 +331,110 @@ function cardModulo(m,i){
     <span class="meta"><span class="pilula">${m.lessons.length} aulas</span><span class="pilula ${m.locked?'':'verde'}">${m.locked?'Ainda não liberado':feitas+' de '+m.lessons.length+' feitas'}</span><span class="abrir">Abrir ›</span></span></span>
   </button>`;
 }
+
+/* PWA: instalar e salvar na tela inicial */
+let conviteInstalar=null;
+function appInstalado(){
+  return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone===true;
+}
+function plataforma(){
+  const ua=navigator.userAgent||'';
+  if(/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)) return 'iphone';
+  if(/Android/.test(ua)) return 'android';
+  return 'outro';
+}
+function tutorialEstado(){
+  try{
+    if(appInstalado()||localStorage.getItem('pc-app-salvo')==='1') return 'salvo';
+    if(localStorage.getItem('pc-tutorial-oculto')==='1') return 'oculto';
+  }catch(e){}
+  return 'aberto';
+}
+function marcarSalvo(){ try{localStorage.setItem('pc-app-salvo','1');}catch(e){} render(); }
+function ocultarTutorial(){ try{localStorage.setItem('pc-tutorial-oculto','1');}catch(e){} render(); }
+function reverTutorial(){ try{localStorage.removeItem('pc-tutorial-oculto');localStorage.removeItem('pc-app-salvo');}catch(e){} render(); }
+async function instalarApp(){
+  if(!conviteInstalar) return;
+  conviteInstalar.prompt();
+  const escolha=await conviteInstalar.userChoice.catch(()=>null);
+  conviteInstalar=null;
+  if(escolha&&escolha.outcome==='accepted') marcarSalvo(); else render();
+}
+window.addEventListener('beforeinstallprompt',(e)=>{ e.preventDefault(); conviteInstalar=e; if(secao==='inicio') render(); });
+window.addEventListener('appinstalled',()=>{ conviteInstalar=null; marcarSalvo(); });
+function foneTutorial(plat){
+  const alvoCena1=plat==='iphone'
+    ? '<span class="alvo" aria-hidden="true"><span style="font-size:22px">⬆️</span><span class="toque"></span></span>'
+    : '<span class="alvo" aria-hidden="true"><span style="font-size:20px;font-weight:800">⋮</span><span class="toque"></span></span>';
+  return `<div class="fone" aria-hidden="true"><div class="fone-tela"><div class="fone-notch"></div>
+    <div class="cena cena-1">
+      <div class="barra-navegador"><span>🔒 pilates cristão</span>${alvoCena1}</div>
+      <div class="mini-hero">Bom dia 🌅<br>Suas manhãs com Deus</div>
+      <div class="mini-linha"></div><div class="mini-linha curta"></div><div class="mini-linha"></div>
+    </div>
+    <div class="cena cena-2">
+      <div class="mini-hero">Bom dia 🌅</div>
+      <div class="folha-menu">
+        <div class="item">↗️ Compartilhar</div>
+        <div class="item destaque"><span class="alvo">➕<span class="toque"></span></span> Adicionar à Tela de Início</div>
+        <div class="item">⭐ Favoritos</div>
+      </div>
+    </div>
+    <div class="cena cena-3">
+      <div class="grade-apps">
+        <div><div class="app-icone">📷</div><div class="app-nome">Câmera</div></div>
+        <div><div class="app-icone">💬</div><div class="app-nome">Mensagens</div></div>
+        <div><div class="app-icone">🕐</div><div class="app-nome">Relógio</div></div>
+        <div class="app-novo"><div class="app-icone">🌅</div><div class="app-nome">Pilates Cristão</div></div>
+        <div><div class="app-icone">📖</div><div class="app-nome">Bíblia</div></div>
+        <div><div class="app-icone">🎵</div><div class="app-nome">Música</div></div>
+      </div>
+    </div>
+  </div></div>`;
+}
+function tutorialHtml(){
+  const estado=tutorialEstado();
+  if(estado==='salvo'){
+    return `<section class="tutorial-curto"><p>✅ Pronto, o app já está salvo no seu celular. É só tocar no ícone Pilates Cristão toda manhã.</p>
+      <button type="button" class="btn2" onclick="irPara('curso')">▶️ Ir para o Curso</button></section>`;
+  }
+  if(estado==='oculto'){
+    return `<section class="tutorial-curto"><p>📱 Quer salvar o app na tela do celular para abrir com um toque?</p>
+      <button type="button" class="btn2" onclick="reverTutorial()">Ver como salvar</button>
+      <button type="button" class="btn2" onclick="irPara('curso')">▶️ Ir para o Curso</button></section>`;
+  }
+  const plat=plataforma();
+  const passos=plat==='iphone'
+    ? ['Toque no botão de <strong>compartilhar</strong>, o quadradinho com a seta para cima, na barra do navegador. ⬆️',
+       'Role um pouco e toque em <strong>Adicionar à Tela de Início</strong>. ➕',
+       'Toque em <strong>Adicionar</strong> e pronto: o ícone <strong>Pilates Cristão</strong> aparece na sua tela. 🌅']
+    : plat==='android'
+    ? [conviteInstalar?'Toque no botão <strong>Salvar o app agora</strong> aqui embaixo. 📲':'Toque nos <strong>três pontinhos</strong> no canto do navegador. ⋮',
+       conviteInstalar?'Confirme em <strong>Instalar</strong> na janelinha que abrir. ✅':'Toque em <strong>Adicionar à tela inicial</strong> ou <strong>Instalar app</strong>. ➕',
+       'Pronto: o ícone <strong>Pilates Cristão</strong> fica na sua tela, igual aos outros apps. 🌅']
+    : ['Abra esta página no navegador do seu celular. 📱',
+       'No menu do navegador, toque em <strong>Adicionar à tela inicial</strong>. ➕',
+       'Pronto: o ícone <strong>Pilates Cristão</strong> fica na sua tela, igual aos outros apps. 🌅'];
+  return `<section class="tutorial" aria-label="Como salvar o app no celular">
+    <h2>📱 Salve o app no seu celular</h2>
+    <p class="sub">Assim você abre suas aulas com um toque toda manhã, sem procurar o link. Olha como é fácil:</p>
+    <div class="tutorial-grade">${foneTutorial(plat)}
+      <ol class="passos">${passos.map((t,i)=>`<li><span class="n">${i+1}</span><span>${t}</span></li>`).join('')}</ol>
+    </div>
+    <div class="tutorial-acoes">
+      ${conviteInstalar?'<button type="button" class="btn" onclick="instalarApp()">📲 Salvar o app agora</button>':''}
+      <button type="button" class="btn" onclick="irPara('curso')">▶️ Ir para o Curso</button>
+      <button type="button" class="btn2" onclick="marcarSalvo()">✅ Já salvei</button>
+      <button type="button" class="btn3" onclick="ocultarTutorial()">Agora não</button>
+    </div>
+  </section>`;
+}
 function telaInicio(){
   const mods=modulosCurso();
   const pct=content.totalLessons?Math.round(content.doneLessons/content.totalLessons*100):0;
   let proxima=null, moduloProxima=null;
   for(const m of mods){ if(m.locked) continue; const l=m.lessons.find(x=>!x.done&&!x.locked); if(l){proxima=l;moduloProxima=m;break;} }
-  return `<div class="hero"><h1>Bom dia, ${esc(me.name.split(' ')[0])}</h1>
+  return `${tutorialHtml()}<div class="hero"><h1>Bom dia, ${esc(me.name.split(' ')[0])}</h1>
     <p>Um dia de cada vez, com Deus na frente. Você já fez ${content.doneLessons} de ${content.totalLessons} aulas.</p>
     <div class="progresso" role="progressbar" aria-label="Progresso do curso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div style="width:${pct}%"></div></div><div class="pct">${pct}% do seu curso feito. Continue, um dia de cada vez.</div></div>
     ${proxima?`<section class="continuar"><span class="pilula verde">Continue de onde parou</span>
@@ -516,6 +674,11 @@ async function resetSenha(id){
   try{ const d=await api('/api/me'); me=d.user; await carregar(); }
   catch{ telaLogin(); }
 })();
+</script>
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{ navigator.serviceWorker.register('/sw.js').catch(()=>{}); });
+}
 </script>
 </body>
 </html>
