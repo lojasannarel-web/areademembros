@@ -220,10 +220,12 @@ async function begin(){
   await say("Que tal separar alguns minutinhos de cada manhã para cuidar de você? 💛");
   await choose(["SIM, EU ACEITO O DESAFIO!"]);record("commitment_2");
   await say("Uma academia hoje pode chegar a <strong>R$200 por mês</strong>.");
+  await wait(2000);
   await say("Preparei duas opções para você escolher. A completa tem todos os complementos por apenas R$5 a mais. 💛");
+  await wait(2000);
   const choice=document.createElement("section");choice.className="offer-choice";choice.setAttribute("aria-label","Escolha sua oferta");
   const basicItems=["Desafio Pilates Cristão 21 dias / Destrava 21","Biblioteca de Movimentos na Parede","Mapa das 21 Manhãs","Manhãs com Deus","Aulas em vídeo do nível 1"];
-  const completeItems=["Tudo da oferta Básica","+10 horas de aulas em vídeo","Aperta o Play: 21 áudios guiados","SOS Joelho e Coluna","Destrava Coluna em 30 Dias","Pernas Firmes","Barriga Leve","365 Dias de Devocional com as Mulheres da Bíblia","Orações pela Família","Todos os materiais e aulas disponíveis dos níveis 2 e 3"];
+  const completeItems=["Tudo da oferta Básica","+10 horas de aulas em vídeo","Aperta o Play: 21 áudios guiados","SOS Joelho e Coluna","Destrava Coluna em 30 Dias","Pernas Firmes","Barriga Leve","365 Dias de Devocional com as Mulheres da Bíblia","Orações pela Família","Acesso completo aos níveis 2 e 3"];
   const offers=[
     {id:"complete",title:"Oferta Completa",price:24.90,image:"/oferta-completa.png",items:completeItems,featured:true},
     {id:"basic",title:"Oferta Básica",price:19.90,image:"/kit.png",items:basicItems,featured:false}
