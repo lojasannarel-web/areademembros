@@ -77,7 +77,7 @@ ul{padding-left:22px;margin:0}
 details{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 12px}
 summary{font-weight:850;cursor:pointer;font-size:19px}
 .guarantee{background:#eef6ef;border:2px dashed var(--green);border-radius:20px;padding:20px;text-align:center;margin:16px 0}
-.graph{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 12px 8px;margin:12px 0 2px;overflow:hidden}.graph svg{display:block;width:100%;height:auto}
+.graph{background:linear-gradient(180deg,#fffdf8,#fff7ea);border:1px solid var(--line);border-radius:20px 20px 20px 7px;padding:14px 10px 10px;margin:12px 0 2px;overflow:hidden;box-shadow:inset 0 1px 0 #fff}.graph svg{display:block;width:100%;height:auto}.graph .area{opacity:0}.graph .line{stroke-dasharray:430;stroke-dashoffset:430}.graph .dot{transform-box:fill-box;transform-origin:center;transform:scale(0)}.graph .fade{opacity:0}.screen.on .graph .area{animation:graphArea 1.1s ease .55s forwards}.screen.on .graph .line{animation:graphDraw 1.7s cubic-bezier(.22,.8,.25,1) .15s forwards}.screen.on .graph .dot{animation:graphDot .45s cubic-bezier(.2,1.6,.4,1) forwards}.screen.on .graph .d1{animation-delay:.25s}.screen.on .graph .d2{animation-delay:.72s}.screen.on .graph .d3{animation-delay:1.18s}.screen.on .graph .d4{animation-delay:1.62s}.screen.on .graph .fade{animation:graphFade .7s ease 1.35s forwards}@keyframes graphDraw{to{stroke-dashoffset:0}}@keyframes graphArea{to{opacity:1}}@keyframes graphDot{to{transform:scale(1)}}@keyframes graphFade{to{opacity:1}}.graph-note{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:750;color:var(--muted);padding:2px 4px 0}.milestones{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.milestone{background:#fff;border:1px solid var(--line);border-radius:15px;padding:11px 12px}.milestone b{display:block;color:var(--terra2);font-size:15px}.milestone span{font-size:16px;font-weight:700;line-height:1.3;display:block}.legend span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 11px 6px 8px}.legend small{color:var(--muted);font-size:13px;font-weight:800}@media(prefers-reduced-motion:reduce){.graph .area,.graph .fade{opacity:1!important;animation:none!important}.graph .line{stroke-dashoffset:0!important;animation:none!important}.graph .dot{transform:scale(1)!important;animation:none!important}}
 footer{color:var(--muted);font-size:14px;text-align:center;padding:28px 0 130px}
 @media(max-width:380px){h1{font-size:30px}.hero-img img{height:300px}.vsl img{height:390px}}
 </style>
@@ -136,21 +136,57 @@ footer{color:var(--muted);font-size:14px;text-align:center;padding:28px 0 130px}
 <p id="pers-text">Plano de Pilates Cristão na Parede feito para você, começando amanhã, por 21 manhãs.</p>
 <div class="result-card">
 <h3>Sua evolução nas 21 manhãs</h3>
-<div class="legend"><span style="color:#2f6b4f"><i style="background:#2f6b4f"></i>Disposição</span><span style="color:#c75b39"><i style="background:#c75b39"></i>Confiança</span></div>
+<div class="legend"><span style="color:#2f6b4f"><i style="background:#2f6b4f"></i>Disposição <small>32 → 92</small></span><span style="color:#c75b39"><i style="background:#c75b39"></i>Confiança <small>28 → 88</small></span></div>
 <div class="graph">
-<svg viewBox="0 0 340 205" role="img" aria-label="Gráfico de disposição e confiança subindo do dia 1 ao dia 21">
-<line x1="28" y1="45" x2="318" y2="45" stroke="#f0e2cd" stroke-width="2"/>
-<line x1="28" y1="95" x2="318" y2="95" stroke="#f0e2cd" stroke-width="2"/>
-<line x1="28" y1="145" x2="318" y2="145" stroke="#ead9c2" stroke-width="2"/>
-<path d="M34 138 C105 126 205 82 312 34" fill="none" stroke="#2f6b4f" stroke-width="6" stroke-linecap="round"/>
-<path d="M34 150 C112 141 212 108 312 66" fill="none" stroke="#c75b39" stroke-width="6" stroke-linecap="round"/>
-<circle cx="34" cy="138" r="6" fill="#2f6b4f"/><circle cx="126" cy="112" r="6" fill="#2f6b4f"/><circle cx="219" cy="76" r="6" fill="#2f6b4f"/><circle cx="312" cy="34" r="7" fill="#2f6b4f"/>
-<circle cx="34" cy="150" r="6" fill="#c75b39"/><circle cx="126" cy="132" r="6" fill="#c75b39"/><circle cx="219" cy="102" r="6" fill="#c75b39"/><circle cx="312" cy="66" r="7" fill="#c75b39"/>
-<text x="22" y="178" font-size="15" font-weight="700" fill="#6f5d4f">Dia 1</text>
-<text x="108" y="178" font-size="15" font-weight="700" fill="#6f5d4f">Dia 7</text>
-<text x="198" y="178" font-size="15" font-weight="700" fill="#6f5d4f">Dia 14</text>
-<text x="288" y="178" font-size="15" font-weight="700" fill="#6f5d4f">Dia 21</text>
+<svg viewBox="0 0 340 292" role="img" aria-label="Gráfico detalhado de disposição e confiança subindo do dia 1 ao dia 21">
+<defs>
+<linearGradient id="areaGreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f6b4f" stop-opacity=".30"/><stop offset="1" stop-color="#2f6b4f" stop-opacity=".02"/></linearGradient>
+<linearGradient id="areaTerra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c75b39" stop-opacity=".25"/><stop offset="1" stop-color="#c75b39" stop-opacity=".02"/></linearGradient>
+<linearGradient id="sunrise" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6d98b"/><stop offset="1" stop-color="#e9b44c"/></linearGradient>
+</defs>
+<rect x="34" y="28" width="274" height="196" rx="16" fill="#fffaf1"/>
+<g stroke="#ead9c2" stroke-width="1.5" stroke-dasharray="3 6">
+<line x1="34" y1="77" x2="308" y2="77"/><line x1="34" y1="126" x2="308" y2="126"/><line x1="34" y1="175" x2="308" y2="175"/>
+<line x1="125" y1="28" x2="125" y2="224"/><line x1="216" y1="28" x2="216" y2="224"/>
+</g>
+<line x1="34" y1="224" x2="308" y2="224" stroke="#d9c3a5" stroke-width="2.5" stroke-linecap="round"/>
+<g font-family="system-ui,sans-serif" font-size="12" font-weight="800" fill="#9a8069"><text x="8" y="82">75</text><text x="8" y="131">50</text><text x="8" y="180">25</text></g>
+<path class="area" d="M42 161 C92 153 108 137 125 122 C158 94 184 86 216 72 C252 56 278 48 300 42 L300 224 L42 224 Z" fill="url(#areaGreen)"/>
+<path class="area" d="M42 169 C90 163 108 149 125 136 C158 112 185 103 216 88 C251 71 278 63 300 57 L300 224 L42 224 Z" fill="url(#areaTerra)"/>
+<path class="line" d="M42 161 C92 153 108 137 125 122 C158 94 184 86 216 72 C252 56 278 48 300 42" fill="none" stroke="#2f6b4f" stroke-width="6" stroke-linecap="round"/>
+<path class="line" d="M42 169 C90 163 108 149 125 136 C158 112 185 103 216 88 C251 71 278 63 300 57" fill="none" stroke="#c75b39" stroke-width="6" stroke-linecap="round"/>
+<g fill="#fff" stroke-width="4">
+<circle class="dot d1" cx="42" cy="161" r="7" stroke="#2f6b4f"/><circle class="dot d2" cx="125" cy="122" r="7" stroke="#2f6b4f"/><circle class="dot d3" cx="216" cy="72" r="7" stroke="#2f6b4f"/><circle class="dot d4" cx="300" cy="42" r="9" stroke="#2f6b4f"/>
+<circle class="dot d1" cx="42" cy="169" r="7" stroke="#c75b39"/><circle class="dot d2" cx="125" cy="136" r="7" stroke="#c75b39"/><circle class="dot d3" cx="216" cy="88" r="7" stroke="#c75b39"/><circle class="dot d4" cx="300" cy="57" r="9" stroke="#c75b39"/>
+</g>
+<g class="fade" font-family="system-ui,sans-serif" font-weight="900">
+<rect x="238" y="8" width="70" height="27" rx="14" fill="#2f6b4f"/><text x="273" y="27" text-anchor="middle" font-size="15" fill="#fff">92 🌅</text>
+<rect x="238" y="66" width="70" height="27" rx="14" fill="#c75b39"/><text x="273" y="85" text-anchor="middle" font-size="15" fill="#fff">88 ✨</text>
+<text x="42" y="145" text-anchor="middle" font-size="13" fill="#2f6b4f">32</text>
+<text x="125" y="106" text-anchor="middle" font-size="13" fill="#2f6b4f">52</text>
+<text x="216" y="56" text-anchor="middle" font-size="13" fill="#2f6b4f">74</text>
+<text x="125" y="157" text-anchor="middle" font-size="13" fill="#c75b39">46</text>
+<text x="216" y="112" text-anchor="middle" font-size="13" fill="#c75b39">68</text>
+</g>
+<g font-family="system-ui,sans-serif" text-anchor="middle">
+<text x="42" y="248" font-size="16" font-weight="900" fill="#2d2118">Dia 1</text>
+<text x="125" y="248" font-size="16" font-weight="900" fill="#2d2118">Dia 7</text>
+<text x="216" y="248" font-size="16" font-weight="900" fill="#2d2118">Dia 14</text>
+<text x="300" y="248" font-size="16" font-weight="900" fill="#2d2118">Dia 21</text>
+<text id="graph-start" x="42" y="270" font-size="12" font-weight="750" fill="#6f5d4f">amanhã</text>
+<text x="125" y="270" font-size="12" font-weight="750" fill="#6f5d4f">mais solta</text>
+<text x="216" y="270" font-size="12" font-weight="750" fill="#6f5d4f">mais firme</text>
+<text id="graph-end" x="300" y="270" font-size="12" font-weight="750" fill="#6f5d4f">21 manhãs</text>
+</g>
+<path d="M42 282 H300" stroke="url(#sunrise)" stroke-width="5" stroke-linecap="round"/>
 </svg>
+<div class="graph-note"><span>🌱 Começo com calma</span><span>🌺 Você no Dia 21</span></div>
+</div>
+<div class="milestones">
+<div class="milestone"><b>Dia 1</b><span>Corpo travado, passo pequeno</span></div>
+<div class="milestone"><b>Dia 7</b><span>Mais solta para levantar</span></div>
+<div class="milestone"><b>Dia 14</b><span>Mais firme e com energia</span></div>
+<div class="milestone"><b>Dia 21</b><span>Mais leve e confiante</span></div>
 </div>
 <div class="result-points"><div>🏠 Em pé, na parede</div><div>⏰ Poucos minutos</div><div>📖 Versículo todo dia</div><div>🙏 Oração toda manhã</div></div>
 </div>
@@ -441,6 +477,7 @@ function result(){
   $("pers-text").innerHTML="Plano de Pilates Cristão na Parede feito para você"+(age?", na faixa de <strong>"+age+"</strong>":"")+", começando por <strong>"+region+"</strong>. São <strong>21 manhãs</strong>, de "+format(start)+" a "+format(end)+", poucos minutos por dia, em pé na parede, com versículo e oração em cada manhã.";
   $("buy-basic").href=checkoutUrl(CONFIG.checkout.basic);
   $("buy-complete").href=checkoutUrl(CONFIG.checkout.complete);
+  $("graph-start").textContent=format(start);$("graph-end").textContent=format(end);
   show("screen-result");
   record("result");track("QuizResult");
 }
