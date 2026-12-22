@@ -6,8 +6,8 @@
 <meta name="description" content="Suas aulas e materiais do Desafio Pilates Cristão, para fazer em casa, em pé, encostada na parede.">
 <meta name="theme-color" content="#a84a26">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="/api/icon?size=192">
-<link rel="apple-touch-icon" sizes="180x180" href="/api/icon?size=180">
+<link rel="icon" type="image/png" sizes="192x192" href="/api/icon?size=192&v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="/api/icon?size=180&v=2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -201,7 +201,7 @@ table{font-size:15px}
 .folha-menu .item .sinal{font-size:21px;font-weight:900;color:var(--accent2);flex:none}
 .veu{position:absolute;inset:0;background:rgba(51,36,26,.38)}
 .caixa-confirma{position:absolute;left:22px;right:22px;top:31%;background:#fff;border-radius:24px;padding:20px 16px 16px;box-shadow:0 16px 36px rgba(90,45,20,.3);text-align:center}
-.caixa-confirma .icone-app{width:62px;height:62px;margin:0 auto 10px;border-radius:17px;background:#9c4423;color:#fff;font-size:31px;display:flex;align-items:center;justify-content:center}
+.caixa-confirma .icone-app{width:62px;height:62px;margin:0 auto 10px;border-radius:17px;background:#fdf0dd;font-size:34px;display:flex;align-items:center;justify-content:center}
 .caixa-confirma b{font-size:18px;line-height:1.3;display:block}
 .caixa-confirma p{color:var(--ink60);font-size:15px;margin:7px 0 16px;line-height:1.35}
 .confirma-botoes{display:flex;gap:10px}
@@ -270,7 +270,7 @@ body{background:#f7ead6;background-image:radial-gradient(rgba(143,90,43,.07) 1px
 .safari-baixo .compartilhar{background:none;width:54px;height:54px;color:#0a6cff}
 .folha-safari{position:absolute;left:8px;right:8px;bottom:8px;background:#f2f2f7;border-radius:22px;padding:12px;box-shadow:0 12px 32px rgba(0,0,0,.25);animation:folha 12s ease-out infinite;z-index:4}
 .folha-safari .cabeca{display:flex;gap:10px;align-items:center;background:#fff;border-radius:14px;padding:10px 12px;margin-bottom:10px}
-.folha-safari .cabeca .icone-app{width:42px;height:42px;border-radius:11px;background:#9c4423;color:#fff;font-size:21px;display:flex;align-items:center;justify-content:center;flex:none}
+.folha-safari .cabeca .icone-app{width:42px;height:42px;border-radius:11px;background:#fdf0dd;font-size:24px;display:flex;align-items:center;justify-content:center;flex:none}
 .folha-safari .cabeca b{font-size:14px;display:block;line-height:1.2}
 .folha-safari .cabeca span{font-size:12px;color:#8a8a8e}
 .folha-safari .item{position:relative;display:flex;justify-content:space-between;align-items:center;background:#fff;padding:14px;font-size:15px;color:#1c1c1e;line-height:1.25}
@@ -285,7 +285,7 @@ body{background:#f7ead6;background-image:radial-gradient(rgba(143,90,43,.07) 1px
 .confirma-ios .titulo-ios{font-weight:800;color:#1c1c1e}
 .confirma-ios .adicionar-ios{position:relative;color:#0a6cff;font-weight:900;padding:6px 4px}
 .confirma-ios .cartao-ios{margin:14px;background:#fff;border-radius:16px;padding:16px;display:flex;gap:14px;align-items:center}
-.confirma-ios .icone-app{width:60px;height:60px;border-radius:15px;background:#9c4423;color:#fff;font-size:30px;display:flex;align-items:center;justify-content:center;flex:none}
+.confirma-ios .icone-app{width:60px;height:60px;border-radius:15px;background:#fdf0dd;font-size:33px;display:flex;align-items:center;justify-content:center;flex:none}
 .confirma-ios b{font-size:16px;display:block}
 .confirma-ios span{font-size:13px;color:#8a8a8e}
 .tela-inicial{background:linear-gradient(180deg,#f6c98b,#e8a56b 55%,#c97a4a)}
@@ -311,11 +311,59 @@ body{background:#f7ead6;background-image:radial-gradient(rgba(143,90,43,.07) 1px
 .simbolo svg{width:29px;height:29px}
 .simbolo .pontos3{display:flex;flex-direction:column;gap:5px}
 .simbolo .pontos3 i{width:7px;height:7px;border-radius:50%;background:var(--ink);display:block}
-.simbolo.sol{background:#9c4423;border-color:#9c4423;font-size:27px}
+.simbolo.flor{background:#fdf0dd;border-color:#e8a0b4;font-size:30px}
 .simbolo.botao-verde{background:var(--green);border-color:var(--green);color:#fff;font-size:17px;padding:0 16px}
 .simbolo.botao-azul{background:#fff;border-color:#0a6cff;color:#0a6cff;font-size:18px;padding:0 16px}
 .simbolo.mais{color:var(--accent2)}
 .passos li{font-size:20px}
+
+/* Motion dentro da tela: nada vaza do card, em celular nem computador */
+html,body{overflow-x:clip}
+.tutorial{overflow:hidden}
+.tutorial-grade{width:100%;max-width:100%}
+.fone-col{max-width:100%;padding:0 8px}
+.fone{width:min(238px,68vw);max-width:100%}
+.qual-celular button{min-width:0}
+.passos{min-width:min(258px,100%)}
+.toque-aqui{max-width:calc(100% - 16px);text-align:center}
+.menu-chrome .item.destaque{padding-right:64px}
+.menu-chrome .item.destaque .dedo{left:auto;right:10px;margin-left:0}
+.folha-safari .item.destaque{padding-right:64px}
+.folha-safari .item.destaque .dedo{left:auto;right:10px;margin-left:0}
+.app-icone{width:46px;height:46px;font-size:24px}
+.doc .app-icone{width:46px;height:46px;font-size:24px}
+.app-icone.flor{background:#fdf0dd;font-size:28px}
+.chrome-bar .url{font-size:12px}
+@media(max-width:640px){
+.tutorial{padding:22px 14px 20px}
+.tutorial h2{font-size:26px}
+.qual-celular span{flex:1 0 100%}
+.fone{width:min(232px,66vw)}
+.passos li{font-size:18px;padding:15px}
+}
+
+/* Respiro dos passos: distribuicao consistente, simbolo sem empurrar a frase */
+.conteudo{padding-bottom:196px}
+.tutorial{margin-bottom:32px}
+.tutorial .sub{margin-bottom:22px;line-height:1.55}
+.qual-celular{margin-bottom:26px;gap:12px}
+.tutorial-grade{gap:30px;align-items:center}
+.fone-legenda{margin-top:14px}
+.passos{gap:14px}
+.passos li{padding:18px;gap:14px;align-items:center;line-height:1.55}
+.passos li>span:last-child{min-width:0}
+.simbolo{min-width:42px;height:42px;padding:0 10px;margin:0 3px;font-size:24px;vertical-align:-13px;border-radius:12px}
+.simbolo svg{width:24px;height:24px}
+.simbolo .pontos3{gap:4px}.simbolo .pontos3 i{width:6px;height:6px}
+.simbolo.flor{font-size:26px}
+.simbolo.botao-verde,.simbolo.botao-azul{font-size:16px;padding:0 14px}
+.tutorial-acoes{margin-top:28px;gap:14px}
+@media(max-width:640px){
+.tutorial-grade{gap:24px}
+.passos{gap:12px}
+.passos li{padding:16px;line-height:1.55}
+.tutorial-acoes{margin-top:24px}
+}
 </style>
 </head>
 <body>
@@ -495,7 +543,7 @@ function foneTutorial(plat){
       <div class="mini-area"><div class="mini-hero">Bom dia<br>Suas manhãs com Deus</div>
       <div class="mini-salvar">Salvar o app agora<span class="dedo"></span></div>
       <span class="toque-aqui" style="left:50%;top:330px;transform:translateX(-50%)">toque neste botão verde</span></div>`;
-    cena2=`<div class="veu"></div><div class="caixa-confirma"><div class="icone-app">🌅</div><b>Instalar o Pilates Cristão?</b><p>Ele fica na tela do seu celular, igual aos outros apps.</p>
+    cena2=`<div class="veu"></div><div class="caixa-confirma"><div class="icone-app">🌺</div><b>Instalar o Pilates Cristão?</b><p>Ele fica na tela do seu celular, igual aos outros apps.</p>
       <div class="confirma-botoes"><span>Agora não</span><span class="sim">Instalar<span class="dedo"></span></span></div></div>
       <span class="toque-aqui" style="right:14px;top:96px">toque em Instalar</span>`;
     cena3=`${statusBar()}
@@ -509,21 +557,21 @@ function foneTutorial(plat){
       <span class="toque-aqui" style="left:50%;bottom:138px;transform:translateX(-50%)">toque neste desenho, embaixo</span>`;
     cena2=`${statusBar()}${miniArea}
       <div class="folha-safari">
-        <div class="cabeca"><div class="icone-app">🌅</div><div><b>Pilates Cristão</b><span>area-de-membros-pilates-cristao</span></div></div>
+        <div class="cabeca"><div class="icone-app">🌺</div><div><b>Pilates Cristão</b><span>area-de-membros-pilates-cristao</span></div></div>
         <div class="item"><span>Copiar</span><span class="sinal">⧉</span></div>
         <div class="item"><span>Adicionar aos Favoritos</span><span class="sinal">☆</span></div>
         <div class="item destaque"><span>Adicionar à Tela de Início</span><span class="sinal">＋</span><span class="dedo"></span></div>
         <div class="item"><span>Adicionar à Lista de Leitura</span><span class="sinal">👓</span></div>
       </div>
-      <span class="toque-aqui" style="left:12px;bottom:300px">toque nesta linha</span>`;
+      <span class="toque-aqui" style="left:50%;top:96px;transform:translateX(-50%)">toque nesta linha</span>`;
     cena3=`<div class="confirma-ios">${statusBar()}
       <div class="topo-ios"><span class="cancelar">Cancelar</span><span class="titulo-ios">Adicionar à Tela de Início</span><span class="adicionar-ios">Adicionar<span class="dedo"></span></span></div>
-      <div class="cartao-ios"><div class="icone-app">🌅</div><div><b>Pilates Cristão</b><span>area-de-membros-pilates-cristao</span></div></div>
+      <div class="cartao-ios"><div class="icone-app">🌺</div><div><b>Pilates Cristão</b><span>area-de-membros-pilates-cristao</span></div></div>
       <span class="toque-aqui" style="right:12px;top:118px">toque em Adicionar, no canto</span></div>`;
   } else {
     cena1=`${statusBar()}
       ${chromeBarra(true)}
-      <span class="toque-aqui" style="right:52px;top:104px">toque nos 3 pontinhos ⋮</span>${miniArea}`;
+      <span class="toque-aqui" style="right:10px;top:104px">toque nos 3 pontinhos ⋮</span>${miniArea}`;
     cena2=`${statusBar()}
       ${chromeBarra(false)}
       ${miniArea}
@@ -536,8 +584,8 @@ function foneTutorial(plat){
         <div class="item">Compartilhar...</div>
         <div class="item">Configurações</div>
       </div>
-      <span class="toque-aqui" style="left:10px;top:238px">toque nesta linha</span>`;
-    cena3=`<div class="veu"></div><div class="caixa-confirma"><div class="icone-app">🌅</div><b>Adicionar à tela inicial</b><p>Pilates Cristão</p>
+      <span class="toque-aqui" style="left:50%;bottom:16px;transform:translateX(-50%)">toque nesta linha</span>`;
+    cena3=`<div class="veu"></div><div class="caixa-confirma"><div class="icone-app">🌺</div><b>Adicionar à tela inicial</b><p>Pilates Cristão</p>
       <div class="confirma-botoes"><span>Cancelar</span><span class="sim">Adicionar<span class="dedo"></span></span></div></div>
       <span class="toque-aqui" style="right:14px;top:96px">toque em Adicionar</span>`;
   }
@@ -550,7 +598,7 @@ function foneTutorial(plat){
       <div class="relogio"><span>terça-feira, 22 de dezembro</span><b>9:41</b></div>
       <div class="grade-apps">
         <div><div class="app-icone" style="background:#25d366;color:#fff">☎</div><div class="app-nome">WhatsApp</div></div>
-        <div class="app-novo"><div class="app-icone">🌅</div><div class="app-nome">Pilates Cristão</div></div>
+        <div class="app-novo"><div class="app-icone flor">🌺</div><div class="app-nome">Pilates Cristão</div></div>
         <div><div class="app-icone">🌻</div><div class="app-nome">Fotos</div></div>
         <div><div class="app-icone">📷</div><div class="app-nome">Câmera</div></div>
         <div><div class="app-icone">🕐</div><div class="app-nome">Relógio</div></div>
@@ -570,7 +618,7 @@ function foneTutorial(plat){
 function tutorialHtml(){
   const estado=tutorialEstado();
   if(estado==='salvo'){
-    return `<section class="tutorial-curto"><p>Pronto, o Pilates Cristão já está guardado no seu celular. Toda manhã, toque no desenho do nascer do sol.</p>
+    return `<section class="tutorial-curto"><p>Pronto, o Pilates Cristão já está guardado no seu celular. Toda manhã, toque no desenho da flor 🌺.</p>
       <button type="button" class="btn2" onclick="reverTutorial()">Ver como salvar no celular</button>
       <button type="button" class="btn2" onclick="irPara('curso')">Ir para o Curso</button></section>`;
   }
@@ -585,19 +633,19 @@ function tutorialHtml(){
     ? ['Toque no botão verde <span class="simbolo botao-verde" aria-hidden="true">Salvar o app agora</span> aqui embaixo do desenho.',
        'Vai abrir uma caixinha. Toque em <span class="simbolo botao-verde" aria-hidden="true">Instalar</span> dentro dela.',
        'Espere um pouquinho. Não precisa fazer mais nada.',
-       'Pronto. Este desenho <span class="simbolo sol" aria-hidden="true">🌅</span> aparece na tela do celular. Toque nele toda manhã.']
+       'Pronto. Este desenho <span class="simbolo flor" aria-hidden="true">🌺</span> aparece na tela do celular. Toque nele toda manhã.']
     : plat==='iphone'
     ? ['Olhe a parte de <strong>baixo</strong> da tela. Toque neste desenho <span class="simbolo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#0a6cff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7 8l5-5 5 5"/><path d="M5 13v7h14v-7"/></svg></span> o quadradinho com a seta para cima.',
        'Vai abrir uma lista. Deslize o dedo para cima e toque na linha <strong>Adicionar à Tela de Início</strong> <span class="simbolo mais" aria-hidden="true">＋</span> com o sinal de mais do lado.',
        'No canto de cima, toque na palavra azul <span class="simbolo botao-azul" aria-hidden="true">Adicionar</span> para confirmar.',
-       'Pronto. Este desenho <span class="simbolo sol" aria-hidden="true">🌅</span> aparece na tela do celular, perto do WhatsApp. Toque nele toda manhã.']
+       'Pronto. Este desenho <span class="simbolo flor" aria-hidden="true">🌺</span> aparece na tela do celular, perto do WhatsApp. Toque nele toda manhã.']
     : ['Olhe o canto de <strong>cima, do lado direito</strong>. Toque nos três pontinhos <span class="simbolo" aria-hidden="true"><span class="pontos3"><i></i><i></i><i></i></span></span> um em cima do outro, assim como no desenho.',
        'Vai abrir uma lista. Toque na linha <strong>Adicionar à tela inicial</strong> <span class="simbolo mais" aria-hidden="true">＋</span>. Em alguns celulares está escrito <strong>Instalar app</strong>.',
        'Vai abrir uma caixinha. Toque no botão verde <span class="simbolo botao-verde" aria-hidden="true">Adicionar</span> para confirmar.',
-       'Pronto. Este desenho <span class="simbolo sol" aria-hidden="true">🌅</span> aparece na tela do celular, perto do WhatsApp. Toque nele toda manhã.'];
+       'Pronto. Este desenho <span class="simbolo flor" aria-hidden="true">🌺</span> aparece na tela do celular, perto do WhatsApp. Toque nele toda manhã.'];
   return `<section class="tutorial" aria-label="Como guardar o Pilates Cristão no celular">
     <h2>Guarde o Pilates Cristão na tela do seu celular</h2>
-    <p class="sub">Assim, toda manhã você toca neste desenho <span class="simbolo sol" aria-hidden="true">🌅</span> e entra direto. Sem procurar link no WhatsApp. Faça devagar, um passo de cada vez:</p>
+    <p class="sub">Assim, toda manhã você toca neste desenho <span class="simbolo flor" aria-hidden="true">🌺</span> e entra direto. Sem procurar link no WhatsApp. Faça devagar, um passo de cada vez:</p>
     ${conviteInstalar?'':`<div class="qual-celular"><span>Qual é o seu celular?</span>
       <button type="button" aria-pressed="${plat==='android'}" onclick="escolherPlat('android')">Android</button>
       <button type="button" aria-pressed="${plat==='iphone'}" onclick="escolherPlat('iphone')">iPhone</button></div>`}

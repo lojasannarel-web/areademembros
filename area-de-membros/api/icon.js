@@ -1,5 +1,5 @@
-// Ícone do app gerado no servidor: nascer do sol sobre a colina,
-// nas cores quentes da área. Sem arquivo binário no repositório.
+// Ícone do app gerado no servidor: flor tipo hibisco, grande e
+// reconhecível pequena, fundo quente da área. Sem arquivo binário.
 const zlib = require('zlib');
 
 const CRC_TABLE = (() => {
@@ -33,18 +33,40 @@ function mistura(a, b, t) {
 
 function corDoPixel(x, y, s) {
   const u = x / s, v = y / s;
-  // Fundo terracota em degradê diagonal.
-  let cor = mistura([143, 63, 31], [184, 92, 51], (u + v) / 2);
-  // Halo suave atrás do sol.
-  const dSol = Math.hypot(u - 0.5, v - 0.44);
-  if (dSol < 0.34) cor = mistura(cor, [240, 190, 130], 0.45 * (1 - dSol / 0.34));
-  // Sol creme nascendo.
-  if (dSol < 0.19) cor = [255, 243, 221];
-  // Colina verde na base.
-  const dColina = Math.hypot((u - 0.5) / 0.78, (v - 1.18) / 0.62);
-  if (dColina < 1) cor = mistura([74, 103, 65], [58, 82, 51], v);
-  // Parede clara à esquerda, apoio do exercício.
-  if (u > 0.16 && u < 0.225 && v > 0.30 && v < 0.78) cor = [251, 243, 231];
+  // Fundo creme quente, flor rosa se destaca pequena na tela inicial.
+  let cor = mistura([253, 240, 221], [246, 220, 190], (u + v) / 2);
+  const cx = 0.5, cy = 0.54;
+  // Folha verde atrás, embaixo à esquerda e à direita.
+  for (const lado of [-1, 1]) {
+    const lx = cx + lado * 0.24, ly = 0.82;
+    const dl = Math.hypot((u - lx) / 0.145, (v - ly) / 0.075);
+    if (dl < 1) cor = mistura([96, 140, 82], [64, 104, 56], v);
+  }
+  // Cinco pétalas do hibisco, elipses giradas ao redor do centro.
+  let dentro = 0;
+  for (let i = 0; i < 5; i++) {
+    const a = -Math.PI / 2 + i * (Math.PI * 2 / 5);
+    const px = cx + Math.cos(a) * 0.155, py = cy + Math.sin(a) * 0.155;
+    const dx = u - px, dy = v - py;
+    const radial = dx * Math.cos(a) + dy * Math.sin(a);
+    const tang = -dx * Math.sin(a) + dy * Math.cos(a);
+    const d = Math.hypot(radial / 0.215, tang / 0.165);
+    if (d < 1) dentro = Math.max(dentro, 1 - d);
+  }
+  if (dentro > 0) {
+    const dc = Math.hypot(u - cx, v - cy);
+    // Rosa vivo na ponta, vinho no miolo, borda um pouco mais escura.
+    cor = mistura([238, 96, 138], [198, 40, 92], Math.max(0, 1 - dc / 0.34));
+    if (dc < 0.10) cor = mistura(cor, [146, 24, 66], 0.75 * (1 - dc / 0.10));
+    if (dentro < 0.10) cor = mistura(cor, [176, 32, 80], 0.55);
+  }
+  // Estame amarelo saindo do centro para cima, com pontinhos.
+  const t = Math.max(0, Math.min(1, (0.54 - v) / 0.30));
+  const curvaX = cx + 0.16 * t * t, curvaY = 0.54 - 0.30 * t;
+  if (v < 0.56 && v > 0.22 && Math.abs(u - curvaX) < 0.016) cor = [250, 196, 64];
+  for (const [qx, qy] of [[0.665, 0.235], [0.635, 0.265], [0.695, 0.275], [0.655, 0.305], [0.61, 0.30]]) {
+    if (Math.hypot(u - qx, v - qy) < 0.028) cor = [252, 210, 84];
+  }
   return cor;
 }
 
