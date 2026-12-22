@@ -106,13 +106,13 @@ function signR2Download(key, method = 'GET') {
   const signature = hmac(signingKey, ['AWS4-HMAC-SHA256', date, scope, hash].join('\n')).toString('hex');
   return 'https://' + host + objectPath + '?' + query + '&X-Amz-Signature=' + signature;
 }
-const BUMP_CHECKOUTS = {
-  2: process.env.BUMP1_CHECKOUT_URL || 'https://pay.cakto.com.br/362fuy6_1519374?sck=pagina-de-vendas',
-  3: process.env.BUMP2_CHECKOUT_URL || 'https://pay.cakto.com.br/t8wyrbn_1519375?sck=pagina-de-vendas'
-};
-const BUMP_INFO = {
-  2: { name: 'Aperta o Play + SOS Joelho e Coluna', price: 'R$9,90' },
-  3: { name: 'Destrava Coluna + Pernas Firmes + Barriga Leve', price: 'R$14,90' }
+const UPGRADE_CHECKOUT = 'https://pay.cakto.com.br/9n6e7ea';
+const ORDER_NAMES = {
+  1: 'Desafio Pilates Cristão / Básica',
+  2: 'Aperta o Play + SOS Joelho e Coluna',
+  3: 'Destrava Coluna + Pernas Firmes + Barriga Leve',
+  4: 'Desafio Pilates Cristão / Completa',
+  5: 'Upgrade para Completa'
 };
 // PDFs dos produtos no R2 privado, chave pdfs/<arquivo>. Download só pela rota autenticada.
 const MATERIALS = [
@@ -323,11 +323,11 @@ async function handler(req, res) {
           level: mat.level, title: mat.title, locked: !canAccessLevel(user, mat.level),
           url: canAccessLevel(user, mat.level) ? '/api/material?key=' + encodeURIComponent(mat.key) : ''
         }));
-        const bumps = [2, 3].map(level => ({
-          level, name: BUMP_INFO[level].name, price: BUMP_INFO[level].price,
+        const bumps = canAccessLevel(user, 1) ? [2, 3].map(level => ({
+          level, name: 'Oferta Completa', price: 'R$5,00',
           owned: canAccessLevel(user, level),
-          checkoutUrl: BUMP_CHECKOUTS[level] + (BUMP_CHECKOUTS[level].includes('?') ? '&' : '?') + 'email=' + encodeURIComponent(user.email)
-        }));
+          checkoutUrl: UPGRADE_CHECKOUT + '?email=' + encodeURIComponent(user.email)
+        })) : [];
         return send(res, 200, { user: publicUser(user), modules, materials, bumps, totalLessons: all.length, doneLessons: all.filter(l => l.done).length });
       }
       if (p === '/api/progress' && req.method === 'POST') {
@@ -426,12 +426,12 @@ async function handler(req, res) {
         const byEmail = new Map(students.map(u => [u.email, u]));
         const rows = orders.map(o => ({
           email: o.email, name: byEmail.get(o.email)?.name || '', level: o.level,
-          product: o.level === 1 ? 'Desafio Pilates Cristão' : BUMP_INFO[o.level].name,
+          product: ORDER_NAMES[o.level] || 'Produto desconhecido',
           status: o.status, amount: o.amount, occurredAt: o.occurredAt,
           accessLevel: byEmail.get(o.email)?.level ?? null
         }));
-        const summary = [1, 2, 3].map(level => ({
-          level, product: level === 1 ? 'Desafio Pilates Cristão' : BUMP_INFO[level].name,
+        const summary = [1, 2, 3, 4, 5].map(level => ({
+          level, product: ORDER_NAMES[level],
           paid: rows.filter(r => r.level === level && r.status === 'paid').length
         }));
         return send(res, 200, { orders: rows, summary });

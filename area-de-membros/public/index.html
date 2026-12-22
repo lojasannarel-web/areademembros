@@ -516,8 +516,9 @@ async function api(path,opts={}){
   if(!r.ok) throw new Error(d.error||'algo deu errado');
   return d;
 }
-function videoHtml(url){
+function videoHtml(url,isAudio=false){
   if(!url) return '';
+  if(isAudio) return `<audio controls preload="metadata" style="width:100%" src="${esc(url)}" aria-label="Áudio da manhã"></audio>`;
   const yt=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([\w-]{6,})/);
   if(yt) return `<div class="player"><iframe title="Vídeo da aula" loading="lazy" src="https://www.youtube.com/embed/${yt[1]}" allowfullscreen></iframe></div>`;
   const vm=url.match(/vimeo\.com\/(\d+)/);
@@ -595,7 +596,7 @@ function iconeModulo(titulo){
 function modulosCurso(){ return content.modules.filter(m=>m.kind!=='material'); }
 function nivelTexto(n){ return n===1?'Liberado para você':n===2?'Complemento 1':'Complemento 2'; }
 function botaoComprar(nivel){
-  return (content.bumps||[]).filter(b=>b.level===nivel&&!b.owned).map(b=>`<a class="comprar" href="${esc(b.checkoutUrl)}" target="_blank" rel="noopener" aria-label="Quero liberar ${esc(b.name)} por ${esc(b.price)}, abre em nova guia">Quero liberar: ${esc(b.name)} por ${esc(b.price)}</a>`).join('');
+  return (content.bumps||[]).filter(b=>b.level===nivel&&!b.owned).map(b=>`<a class="comprar" href="${esc(b.checkoutUrl)}" target="_blank" rel="noopener" aria-label="Quero liberar ${esc(b.name)} por ${esc(b.price)}, abre em nova guia">Quero a ${esc(b.name)} por mais ${esc(b.price)}</a>`).join('');
 }
 function irPara(nova,moduloId){
   secao=nova;
@@ -921,14 +922,14 @@ function telaCurso(){
       ${aberto?`<div class="acordeao-corpo">
         <p class="desc" style="padding-top:14px">${esc(m.description||'')}</p>
         <div class="meta"><span class="pilula">${m.lessons.length} aulas</span><span class="pilula ${m.locked?'':'verde'}">${m.locked?nivelTexto(m.level):feitas+' de '+m.lessons.length+' feitas'}</span></div>
-        ${m.locked?`<p class="desc" style="margin-top:14px">Este módulo faz parte de um complemento que você ainda não tem. Você pode liberar quando quiser.</p>${botaoComprar(m.level)}`:''}
+        ${m.locked?`<p class="desc" style="margin-top:14px">Este módulo faz parte da oferta Completa. Libere todos os complementos por mais R$5,00.</p>${botaoComprar(m.level)}`:''}
         ${m.lessons.length?m.lessons.map((l,j)=>`<div>
           <div class="aula ${l.done?'feita':''}">
             ${l.locked?'<span class="cadeado"><span aria-hidden="true">🔒</span><span class="sr-only">Aula travada</span></span>':`<button type="button" class="check" aria-pressed="${l.done}" aria-label="${l.done?'Desmarcar':'Marcar'} a aula ${esc(l.title)} como feita" onclick="marcar('${l.id}',${!l.done})"><span aria-hidden="true">${l.done?'✓':''}</span></button>`}
             <div class="titulo"><small>Aula ${j+1}</small><br>${esc(l.title)}</div>
-            ${l.locked?'':`<button type="button" class="btn2" data-aula="${l.id}" aria-expanded="${aulaAberta===l.id}" onclick="alternarAula('${l.id}')">${aulaAberta===l.id?'Fechar':'▶️ Assistir'}</button>`}
+            ${l.locked?'':`<button type="button" class="btn2" data-aula="${l.id}" aria-expanded="${aulaAberta===l.id}" onclick="alternarAula('${l.id}')">${aulaAberta===l.id?'Fechar':(l.fileName||'').endsWith('.mp3')?'▶️ Ouvir':'▶️ Assistir'}</button>`}
           </div>
-          ${aulaAberta===l.id&&!l.locked?`<div style="padding:4px 6px 16px">${l.description?`<p>${esc(l.description)}</p>`:''}${videoHtml(l.videoUrl)}${l.fileUrl?`<a class="material" href="${esc(l.fileUrl)}" target="_blank" rel="noopener" aria-label="Abrir material da aula ${esc(l.title)}, em nova guia">📄 Abrir material da aula</a>`:''}</div>`:''}
+          ${aulaAberta===l.id&&!l.locked?`<div style="padding:4px 6px 16px">${l.description?`<p>${esc(l.description)}</p>`:''}${videoHtml(l.videoUrl, (l.fileName||'').endsWith('.mp3'))}${l.fileUrl?`<a class="material" href="${esc(l.fileUrl)}" target="_blank" rel="noopener" aria-label="Abrir material da aula ${esc(l.title)}, em nova guia">📄 Abrir material da aula</a>`:''}</div>`:''}
         </div>`).join(''):'<p class="vazio">As aulas deste módulo chegam em breve.</p>'}
       </div>`:''}
     </section>`;
@@ -941,7 +942,7 @@ function telaMateriais(){
   ${grupos.map(g=>`<section class="modulo">
     <span class="nivel">${g.nivel===1?'Liberado para você':g.nivel===2?'Complemento 1':'Complemento 2'}</span>
     <h2>${g.nivel===1?'Materiais do desafio':g.nivel===2?'Aperta o Play + SOS Joelho e Coluna':'Coluna, pernas, barriga e devocional'}</h2>
-    ${g.itens.some(m=>m.locked)?`<p class="desc">Estes materiais fazem parte de um complemento que você ainda não tem.</p>${botaoComprar(g.nivel)}`:''}
+    ${g.itens.some(m=>m.locked)?`<p class="desc">Estes materiais fazem parte da oferta Completa. Libere todos os complementos por mais R$5,00.</p>${botaoComprar(g.nivel)}`:''}
     ${g.itens.map(mat=>`<div class="aula material-card">
       <span class="material-icone"><span aria-hidden="true">${iconeMaterial(mat.title)}</span>${mat.locked?'<span class="mini-cadeado" aria-hidden="true">🔒</span><span class="sr-only">Material travado</span>':''}</span>
       <div class="titulo">${esc(mat.title)}</div>
@@ -994,7 +995,7 @@ async function renderAdmin(){
     <div class="abas">
       <button type="button" class="aba ${abaAdmin==='modulos'?'ativa':''}" aria-pressed="${abaAdmin==='modulos'}" onclick="abaAdmin='modulos';render()">Módulos e aulas</button>
       <button type="button" class="aba ${abaAdmin==='alunas'?'ativa':''}" aria-pressed="${abaAdmin==='alunas'}" onclick="abaAdmin='alunas';render()">Alunas</button>
-      <button type="button" class="aba ${abaAdmin==='bumps'?'ativa':''}" aria-pressed="${abaAdmin==='bumps'}" onclick="abaAdmin='bumps';render()">Compras e bumps</button>
+      <button type="button" class="aba ${abaAdmin==='bumps'?'ativa':''}" aria-pressed="${abaAdmin==='bumps'}" onclick="abaAdmin='bumps';render()">Compras</button>
     </div>
     <div id="adminMsg" aria-live="polite"></div>
     ${abaAdmin==='modulos'?adminModulos():abaAdmin==='bumps'?adminBumps():adminAlunas()}
@@ -1006,7 +1007,7 @@ function adminModulos(){
     <div class="campo"><label for="nmTitulo">Título</label><input id="nmTitulo"></div>
     <div class="campo"><label for="nmDesc">Descrição</label><textarea id="nmDesc" rows="2"></textarea></div>
     <div class="linha"><div class="campo"><label for="nmNivel">Nível de acesso</label><select id="nmNivel">
-      <option value="1">1, desafio R$19,90</option><option value="2">2, desafio + complemento 1, mais R$9,90</option><option value="3">3, tudo, mais R$14,90</option></select></div>
+      <option value="1">1, desafio R$19,90</option><option value="2">2, acesso ao complemento 1</option><option value="3">3, oferta Completa R$24,90</option></select></div>
     <div class="campo"><label for="nmCapa">Capa, subir imagem</label><input type="file" id="nmCapa" accept="image/*"></div></div>
     <button type="button" class="btn" onclick="criarModulo()">Criar módulo</button></div>
   ${content.modules.map(m=>`<div class="cartao">
@@ -1060,7 +1061,7 @@ function adminAlunas(){
     <div class="linha"><div class="campo"><label for="naNome">Nome</label><input id="naNome" name="name" autocomplete="off"></div>
     <div class="campo"><label for="naEmail">E-mail</label><input id="naEmail" type="email" name="email" autocomplete="off" autocapitalize="none" spellcheck="false"></div></div>
     <div class="linha"><div class="campo"><label for="naFone">WhatsApp</label><input id="naFone" type="tel" name="phone" autocomplete="off" inputmode="tel"></div>
-    <div class="campo"><label for="naNivel">Nível</label><select id="naNivel"><option value="1">1, desafio R$19,90</option><option value="2">2, desafio + complemento 1, mais R$9,90</option><option value="3">3, tudo, mais R$14,90</option></select></div></div>
+    <div class="campo"><label for="naNivel">Nível</label><select id="naNivel"><option value="1">1, desafio R$19,90</option><option value="2">2, acesso ao complemento 1</option><option value="3">3, oferta Completa R$24,90</option></select></div></div>
     <button type="button" class="btn" onclick="criarAluna()">Criar aluna e gerar senha</button>
     <div id="novaSenha"></div></div>
   <div class="cartao"><h2>Alunas (${alunos.length})</h3>
