@@ -38,11 +38,6 @@ p{margin:0 0 14px}.lead{font-size:20px;color:#4a382a}
 .numrow{display:flex;gap:10px}.numrow input{flex:1;min-width:0;font-size:24px;padding:16px;border:2px solid var(--line);border-radius:16px;background:#fff}
 .unit{align-self:center;font-weight:800;color:var(--muted)}
 .note{background:#eef6ef;border:1px solid #cfe3d3;border-radius:16px;padding:14px 16px;margin-top:6px}
-.vsl{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--shadow);margin:14px 0;background:#20392c}
-.vsl img{width:100%;height:430px;object-fit:cover;object-position:center 22%;opacity:.94}
-.play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent 45%,#1e4d36cc);border:0;width:100%}
-.play span{width:92px;height:92px;border-radius:50%;background:var(--terra);color:#fff;display:grid;place-items:center;font-size:38px;box-shadow:0 8px 24px #0005}
-.play b{position:absolute;bottom:22px;left:18px;right:18px;color:#fff;font-size:21px;text-align:left}
 .loadbar{height:16px;background:#ead9c2;border-radius:99px;overflow:hidden;margin:18px 0}
 .loadbar i{display:block;height:100%;width:0;background:var(--terra);transition:width .5s}
 .steps div{opacity:.35;font-weight:750;padding:6px 0}.steps div.on{opacity:1;color:var(--green2)}
@@ -79,7 +74,7 @@ summary{font-weight:850;cursor:pointer;font-size:19px}
 .guarantee{background:#eef6ef;border:2px dashed var(--green);border-radius:20px;padding:20px;text-align:center;margin:16px 0}
 .graph{background:linear-gradient(180deg,#fffdf8,#fff7ea);border:1px solid var(--line);border-radius:20px 20px 20px 7px;padding:14px 10px 10px;margin:12px 0 2px;overflow:hidden;box-shadow:inset 0 1px 0 #fff}.graph svg{display:block;width:100%;height:auto}.graph .area{opacity:0}.graph .line{stroke-dasharray:430;stroke-dashoffset:430}.graph .dot{transform-box:fill-box;transform-origin:center;transform:scale(0)}.graph .fade{opacity:0}.screen.on .graph .area{animation:graphArea 1.1s ease .55s forwards}.screen.on .graph .line{animation:graphDraw 1.7s cubic-bezier(.22,.8,.25,1) .15s forwards}.screen.on .graph .dot{animation:graphDot .45s cubic-bezier(.2,1.6,.4,1) forwards}.screen.on .graph .d1{animation-delay:.25s}.screen.on .graph .d2{animation-delay:.72s}.screen.on .graph .d3{animation-delay:1.18s}.screen.on .graph .d4{animation-delay:1.62s}.screen.on .graph .fade{animation:graphFade .7s ease 1.35s forwards}@keyframes graphDraw{to{stroke-dashoffset:0}}@keyframes graphArea{to{opacity:1}}@keyframes graphDot{to{transform:scale(1)}}@keyframes graphFade{to{opacity:1}}.graph-note{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:750;color:var(--muted);padding:2px 4px 0}.milestones{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}.milestone{background:#fff;border:1px solid var(--line);border-radius:15px;padding:11px 12px}.milestone b{display:block;color:var(--terra2);font-size:15px}.milestone span{font-size:16px;font-weight:700;line-height:1.3;display:block}.legend span{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 11px 6px 8px}.legend small{color:var(--muted);font-size:13px;font-weight:800}@media(prefers-reduced-motion:reduce){.graph .area,.graph .fade{opacity:1!important;animation:none!important}.graph .line{stroke-dashoffset:0!important;animation:none!important}.graph .dot{transform:scale(1)!important;animation:none!important}}
 .value-list{list-style:none;padding:0;margin:14px 0 0}.value-list li{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px dashed var(--line)}.value-list li:first-child{border-top:0}.value-list .name{font-weight:800;line-height:1.35}.value-list .desc{display:block;color:var(--muted);font-size:15px;font-weight:650;margin-top:2px}.value-price{text-align:right;white-space:nowrap}.value-price s{display:block;color:#9a8069;font-weight:750}.value-price b{color:var(--green);font-size:18px}.value-price .paid{color:var(--terra2)}.bonus-tag{display:inline-block;background:#eef6ef;color:var(--green2);border:1px solid #bcd8c3;border-radius:99px;padding:2px 8px;font-size:12px;font-weight:900;letter-spacing:.3px;margin-left:5px;vertical-align:2px}.value-total{background:#fff7ea;border:2px dashed var(--gold);border-radius:16px;padding:14px;margin-top:14px;text-align:center}.value-total s{color:#9a8069;font-weight:850}.value-total strong{color:var(--terra2);font-size:24px}.discount{display:inline-block;background:var(--terra);color:#fff;border-radius:99px;padding:3px 9px;font-size:13px;font-weight:900;margin-left:6px}footer{color:var(--muted);font-size:14px;text-align:center;padding:28px 0 130px}
-.avatar{overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.testi-photo{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #fff;box-shadow:0 3px 10px #2d211822}.result-photo{border-radius:22px 22px 22px 6px;overflow:hidden;border:2px solid #fff;box-shadow:var(--shadow);margin:16px 0}.result-photo img{width:100%;height:auto}.result-photo figcaption,.carousel .item{flex-basis:58%}.carousel .item img{height:auto;aspect-ratio:3/4;object-fit:cover}.carousel .item div{padding:12px 14px}.carousel .item h3{font-size:18px}.carousel .item p{font-size:15px;margin:0}@media(max-width:380px){h1{font-size:30px}.hero-img img{height:300px}.vsl img{height:390px}}
+.avatar{overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.testi-photo{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;border:2px solid #fff;box-shadow:0 3px 10px #2d211822}.result-photo{border-radius:22px 22px 22px 6px;overflow:hidden;border:2px solid #fff;box-shadow:var(--shadow);margin:16px 0}.result-photo img{width:100%;height:auto}.result-photo figcaption,.carousel .item{flex-basis:58%}.carousel .item img{height:auto;aspect-ratio:3/4;object-fit:cover}.carousel .item div{padding:12px 14px}.carousel .item h3{font-size:18px}.carousel .item p{font-size:15px;margin:0}@media(max-width:380px){h1{font-size:30px}.hero-img img{height:300px}}
 </style>
 </head>
 <body>
@@ -103,19 +98,6 @@ summary{font-weight:850;cursor:pointer;font-size:19px}
 <div class="qcount" id="qcount"></div>
 <div class="progress" aria-hidden="true"><i id="qbar"></i></div>
 <div id="qbody"></div>
-</main>
-
-<!-- VSL NO MEIO -->
-<main id="screen-vsl" class="screen">
-<h2>Um recado rápido da Eliana para você 💛</h2>
-<p>Você já me contou seu objetivo. Antes de terminar, ouça isso com calma.</p>
-<div class="vsl"><img src="/api/quiz-image?name=eliana-capa-vsl" width="720" height="1279" loading="lazy" alt="Eliana, especialista em Pilates de Parede"><button class="play" id="btn-play" type="button" aria-label="Ouvir o recado da Eliana"><span>▶</span><b id="vsl-caption">Eliana, especialista em Pilates de Parede há mais de 8 anos</b></button></div>
-<div class="card" id="vsl-text" hidden>
-<p>“Oie, eu sou a Eliana. Se o seu corpo anda travado, o problema não é a sua idade. É que ninguém te mostrou um jeito de se movimentar que cabe no seu corpo de hoje.</p>
-<p>Na parede, em pé, você tem apoio, não desce no chão e não força o joelho. São poucos minutos por manhã, com versículo e oração junto do movimento, para cuidar do corpo e do coração.</p>
-<p>Termina de responder que eu já deixo o seu plano pronto, do seu jeito.”</p>
-</div>
-<div class="fixed-cta"><div class="inner"><button class="btn green" id="btn-vsl-continue" type="button">CONTINUAR MEU PLANO 👉</button></div></div>
 </main>
 
 <!-- CARREGAMENTO -->
@@ -399,7 +381,7 @@ const testimonials=[
 ];
 const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const session=crypto.randomUUID();let sequence=0,lastStage="opening",lastQuestion=null;
-const answers=new Array(questions.length).fill(null);let current=0,vslSeen=false;
+const answers=new Array(questions.length).fill(null);let current=0;
 const $=id=>document.getElementById(id);
 function record(event,extra={}){
   if(event!=="exit"){lastStage=event;if(extra.question)lastQuestion=extra.question}
@@ -445,7 +427,6 @@ function answer(value){
   answers[current]=value;
   if(first){record("quiz_start");track("QuizStart")}
   record("answer",{question:current+1,answer:value});
-  if(current===6&&!vslSeen){vslSeen=true;record("vsl_shown");show("screen-vsl");return}
   next();
 }
 function next(){
@@ -454,8 +435,6 @@ function next(){
 }
 $("btn-start").addEventListener("click",()=>{current=0;show("screen-quiz");renderQuestion()});
 $("btn-back").addEventListener("click",()=>{if(current>0){current--;renderQuestion()}});
-$("btn-play").addEventListener("click",()=>{record("vsl_play");$("vsl-text").hidden=false;$("vsl-caption").textContent="Recado da Eliana para você 💛";$("vsl-text").scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"})});
-$("btn-vsl-continue").addEventListener("click",()=>{current=7;show("screen-quiz");renderQuestion()});
 function testiCard(t){return '<div class="testi"><div class="who"><img class="testi-photo" src="'+t.img+'" width="560" height="560" loading="lazy" alt="Retrato"><div><strong>'+t.name+'</strong><div class="stars">★★★★★</div></div></div><p>“'+t.text+'”</p></div>'}
 function loading(){
   show("screen-loading");record("building_plan");
