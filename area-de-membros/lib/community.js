@@ -10,7 +10,8 @@ const OFFERS = [
     description: 'Treine pernas, abdômen e postura em pé, com a parede de casa como apoio.',
     includes: ['Calendário de 30 manhãs', 'Fichas de movimentos na parede', 'Progressão semanal e um versículo por manhã'],
     original: 2700, total: 1890, result: '30% OFF', segment: 2,
-    env: 'DESTRAVA_30', pdf: 'destrava-30.pdf'
+    env: 'DESTRAVA_30', pdf: 'destrava-30.pdf',
+    productId: 'fb9bc2c1-e71e-4312-b3f3-7fb6f1f6346d', checkout: 'https://pay.cakto.com.br/gscyfqk'
   },
   {
     id: 'manhas-com-deus-audio', name: 'Manhãs com Deus em Áudio',
@@ -18,7 +19,8 @@ const OFFERS = [
     description: 'Ouça um versículo, uma oração curta e uma frase enquanto se arruma.',
     includes: ['90 manhãs de áudio', 'Uma faixa curta por dia', 'Dias organizados por tema'],
     original: 1990, total: 1490, result: 'Cupom especial de R$ 5,00', segment: 5,
-    env: 'MANHAS_AUDIO'
+    env: 'MANHAS_AUDIO',
+    productId: '2e4dbd9c-df56-4983-a89c-0129ee90ae3e', checkout: 'https://pay.cakto.com.br/qx4uetb'
   },
   {
     id: 'escada-e-cadeira-firme', name: 'Escada e Cadeira Firme',
@@ -26,7 +28,8 @@ const OFFERS = [
     description: 'Pratique levantar da cadeira, usar o degrau e carregar compras com apoio.',
     includes: ['Calendário de 14 dias', 'Fichas de movimentos em pé', 'Progressão com cuidados para joelho e coluna'],
     original: 2700, total: 1690, result: 'A roleta parou no setor 40%', savings: 'Economia no preço final de R$ 10,10 (37,4%).', segment: 3,
-    env: 'ESCADA_CADEIRA', pdf: 'escada-e-cadeira-firme.pdf'
+    env: 'ESCADA_CADEIRA', pdf: 'escada-e-cadeira-firme.pdf',
+    productId: '5775593b-d182-4921-a341-970552034b78', checkout: 'https://pay.cakto.com.br/zpr7w8e'
   }
 ];
 const SIMPLE_WALL = {
@@ -44,8 +47,8 @@ function daySince(enteredOn, now) {
 
 function checkoutFor(offer, day, email, fullPrice = false) {
   if (process.env.COMMUNITY_CHECKOUT_ENABLED !== 'true') return null;
-  if (!fullPrice && process.env.COMMUNITY_CHECKOUT_ENFORCES_EXPIRY !== 'true') return null;
-  const promotion = process.env['COMMUNITY_CHECKOUT_' + offer.env];
+  if (offer.id === 'manhas-com-deus-audio' && Number(process.env.COMMUNITY_AUDIO_EPISODES || 0)<90) return null;
+  const promotion = process.env['COMMUNITY_CHECKOUT_' + offer.env] || offer.checkout;
   const configured = fullPrice ? process.env['COMMUNITY_LIST_CHECKOUT_' + offer.env] : promotion;
   if (!configured || !URL.canParse(configured)) return null;
   const url = new URL(configured);
@@ -116,12 +119,12 @@ async function handle({store, user, path, req, url, send, res, signR2Download, s
   }
   if (action === 'checkout') {
     const offer = OFFERS.find(x => x.id === state.checkout);
-    const target = offer && checkoutFor(offer, day, user.email);
+    const target = offer && checkoutFor(offer, state.checkoutDay||day, user.email);
     if (!target) return send(res, 409, {error:'Este checkout ainda não está disponível.'});
     return send(res, 200, {url:target});
   }
   const offer = OFFERS.find(x => x.id === state.spin?.offer && !state.owned.includes(x.id) && Date.parse(state.spin.expiresAt)>now.getTime());
-  const promotion = offer ? {id:offer.id,checkoutReady:!!checkoutFor(offer,day,user.email)} : null;
+  const promotion = offer ? {id:offer.id,checkoutReady:!!checkoutFor(offer,state.spin.day||day,user.email)} : null;
   const catalog = CATALOG.map(item=>catalogEntry(item,promotion,state.owned.includes(item.id),user.email));
   if (action === 'catalog-checkout') {
     const selected = OFFERS.find(item=>item.id===requested);

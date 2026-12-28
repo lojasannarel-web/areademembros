@@ -60,7 +60,7 @@ async function handleEvent(store,req,raw,hashPassword){
     const productId=d?.product?.id;
     if(productId===TEST_PRODUCT_ID ? !testSignature : !productionSignature)continue;
     const level=PRODUCTS.get(productId);
-    const communityOffer=COMMUNITY_OFFERS.find(offer => productId && productId===process.env['COMMUNITY_PRODUCT_'+offer.env]);
+    const communityOffer=COMMUNITY_OFFERS.find(offer => productId && productId===(process.env['COMMUNITY_PRODUCT_'+offer.env]||offer.productId));
     const miniProduct=productId && productId===process.env.COMMUNITY_PRODUCT_DESTRAVA_FICHAS;
     if(!level&&!communityOffer&&!miniProduct)continue;
     const email=String(d.customer?.email||'').trim().toLowerCase();

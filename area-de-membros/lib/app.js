@@ -327,8 +327,9 @@ async function handler(req, res) {
           };
         }));
         const all = modules.filter(m => !m.locked && m.kind !== 'material').flatMap(m => m.lessons);
-        const materials = MATERIALS.map(mat => ({
+        const materials = MATERIALS.map((mat,index) => ({
           level: mat.level, title: mat.title, locked: !canAccessLevel(user, mat.level),
+          cover: '/pc-material-' + String(index+1).padStart(2,'0') + '.jpg',
           url: canAccessLevel(user, mat.level) ? '/api/material?key=' + encodeURIComponent(mat.key) : ''
         }));
         const bumps = canAccessLevel(user, 1) ? [2, 3].map(level => ({

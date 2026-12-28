@@ -44,6 +44,7 @@ declare
   elapsed integer;
   candidate text;
   today public.community_spins%rowtype;
+  live public.community_spins%rowtype;
   owned text[];
   audio_paid_at timestamptz;
   response jsonb;
@@ -60,6 +61,9 @@ begin
          min(event_at) filter (where offer='manhas-com-deus-audio')
     into owned,audio_paid_at from public.community_orders where user_id=p_user and status='paid';
   elapsed:=local_date-entered;
+  select * into live from public.community_spins
+    where user_id=p_user and expires_at>at_time and not (offer=any(owned))
+    order by spun_at desc limit 1;
   if elapsed between 1 and 7 then
     select * into today from public.community_spins where user_id=p_user and local_day=local_date;
     select offers.id into candidate
@@ -72,22 +76,22 @@ begin
   end if;
   if p_action='spin' then
     if today.user_id is not null then return jsonb_build_object('error','Você já girou hoje.'); end if;
+    if live.user_id is not null then return jsonb_build_object('error','Seu prêmio anterior ainda está disponível.'); end if;
     if candidate is null then return jsonb_build_object('error','A roleta de hoje não está disponível.'); end if;
     insert into public.community_spins(user_id,local_day,offer,spun_at,expires_at)
-      values(p_user,local_date,candidate,at_time,((local_date+1)::timestamp at time zone 'America/Sao_Paulo'))
-      returning * into today;
+      values(p_user,local_date,candidate,at_time,at_time+interval '24 hours')
+      returning * into live;
   end if;
   if p_action='checkout' then
-    if not p_checkout_enabled or today.user_id is null or today.offer is distinct from p_offer
-       or today.expires_at<=at_time or today.offer=any(owned) then
+    if not p_checkout_enabled or live.user_id is null or live.offer is distinct from p_offer then
       return jsonb_build_object('error','Este desconto não está disponível.');
     end if;
-    update public.community_spins set checkout_clicks=checkout_clicks+1 where user_id=p_user and local_day=local_date;
-    return jsonb_build_object('now',at_time,'enteredOn',entered,'checkout',today.offer);
+    update public.community_spins set checkout_clicks=checkout_clicks+1 where user_id=p_user and local_day=live.local_day;
+    return jsonb_build_object('now',at_time,'enteredOn',entered,'checkout',live.offer,'checkoutDay',live.local_day-entered);
   end if;
   response:=jsonb_build_object('now',at_time,'enteredOn',entered,'owned',owned,'audioPaidAt',audio_paid_at,
-    'canSpin',candidate is not null and today.user_id is null,
-    'spin',case when today.user_id is not null then jsonb_build_object('offer',today.offer,'expiresAt',today.expires_at) end);
+    'canSpin',candidate is not null and today.user_id is null and live.user_id is null,
+    'spin',case when live.user_id is not null then jsonb_build_object('offer',live.offer,'day',live.local_day-entered,'expiresAt',live.expires_at) end);
   return response;
 end;
 $$;

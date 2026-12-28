@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Suas aulas e materiais do Desafio Pilates Cristão, para fazer em casa, em pé, encostada na parede.">
-<meta name="theme-color" content="#a84a26">
+<meta name="theme-color" content="#254536">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="/api/icon?size=192&v=2">
-<link rel="apple-touch-icon" sizes="180x180" href="/api/icon?size=180&v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="/pc-marca.png">
+<link rel="apple-touch-icon" sizes="192x192" href="/pc-marca.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -503,12 +503,16 @@ td select{width:100%;min-height:52px}
 .nav-inferior button{font-size:13px}
 }
 </style>
+<link rel="stylesheet" href="/membros-visual.css">
+<script src="/pc-ui.js"></script>
+<script src="/pc-extras.js"></script>
 </head>
 <body>
 <div id="app"></div>
 <script>
 const app=document.getElementById('app');
-let me=null, content=null, abaAdmin='modulos', aulaAberta=null, secao='inicio', modulosAbertos={};
+const entrada=new URLSearchParams(location.search);
+let me=null, content=null, abaAdmin='modulos', aulaAberta=null, secao=entrada.get('secao')==='extras'?'extras':'inicio', modulosAbertos={};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 async function api(path,opts={}){
   const r=await fetch(path,{headers:{'Content-Type':'application/json'},...opts});
@@ -526,17 +530,18 @@ function videoHtml(url,isAudio=false){
   return `<div class="player"><video controls playsinline preload="metadata" src="${esc(url)}"></video></div>`;
 }
 function telaLogin(msg){
+  document.body.classList.remove('pc-members');
   app.innerHTML=`<div class="login-wrap"><div class="login-card">
-    <img src="/kit.png" alt="Desafio Pilates Cristão" width="920" height="575" fetchpriority="high">
+    <img class="pc-login-photo" src="/pc-hero.jpg" alt="" width="1500" height="1000" fetchpriority="high">
     <div class="login-body">
-      <span class="selo">Suas manhãs com Deus</span>
-      <h1>Que bom te ver por aqui</h1>
-      <p>Entra com seu Gmail e sua senha para ver suas aulas. Seu acesso fica guardado no seu Gmail.</p>
+      <div class="pc-brand"><img src="/pc-marca.png" width="43" height="43" alt="">Pilates Cristão</div>
+      <h1>Entre na sua área</h1>
+      <p>Use o e-mail da compra e a senha da sua conta para acessar as aulas.</p>
       ${msg?`<div class="erro" role="alert">${esc(msg)}</div>`:''}
       <form id="formLogin">
-        <div class="campo"><label for="email">Seu Gmail</label><input type="email" id="email" name="email" required autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="voce@gmail.com…"></div>
+        <div class="campo"><label for="email">E-mail da compra</label><input type="email" id="email" name="email" required autocomplete="email" autocapitalize="none" spellcheck="false"></div>
         <div class="campo"><label for="senha">Sua senha</label><input type="password" id="senha" name="password" required autocomplete="current-password"></div>
-        <button class="btn" type="submit" id="btnEntrar">Entrar nas minhas aulas</button>
+        <button class="pc-action" type="submit" id="btnEntrar">Entrar na área de membros</button>
       </form>
       <p style="margin-top:18px;font-size:16px">Esqueceu a senha? Chama a gente no WhatsApp que a gente resolve juntas.</p>
     </div></div></div>`;
@@ -545,7 +550,7 @@ function telaLogin(msg){
     const btn=document.getElementById('btnEntrar'); btn.disabled=true; btn.textContent='Entrando…';
     try{
       const d=await api('/api/login',{method:'POST',body:JSON.stringify({email:email.value,password:senha.value})});
-      me=d.user; await carregar();
+      me=d.user; await carregar(); abrirEntrada();
     }catch(err){ telaLogin(err.message); }
   };
 }
@@ -555,57 +560,50 @@ async function carregar(){
   render();
 }
 function topo(){
-  return `<a class="pular" href="#conteudo">Pular para o conteúdo</a><header class="topo"><div class="marca"><span class="dot" aria-hidden="true">✿</span>Desafio Pilates Cristão</div><div class="espaco"></div>
+  return `<a class="pular" href="#conteudo">Pular para o conteúdo</a><header class="topo"><a class="pc-brand" href="/"><img src="/pc-marca.png" width="43" height="43" alt="">Pilates Cristão</a><div class="espaco"></div>
   <div class="quem">${esc(me.name)}${me.role==='admin'?' (admin)':''}</div>
   ${me.role==='admin'?`<button type="button" class="btn2" onclick="abaAdmin=abaAdmin==='aluna'?'modulos':'aluna';render()">${abaAdmin==='aluna'?'Ver admin':'Ver como aluna'}</button>`:''}
   <button type="button" class="btn3" onclick="sair()">Sair</button></header>`;
 }
 async function sair(){ await api('/api/logout',{method:'POST'}); me=null; telaLogin(); }
 
-const CORES=['linear-gradient(140deg,#9c4423,#b4552d)','linear-gradient(140deg,#3d5736,#4a6741)','linear-gradient(140deg,#7c4c22,#8f5a2b)','linear-gradient(140deg,#633c4c,#7a4a5e)','linear-gradient(140deg,#46536e,#5d6b8a)','linear-gradient(140deg,#7d4f2d,#96613a)','linear-gradient(140deg,#425a48,#516b57)'];
-function iconeMaterial(titulo){
-  const t=(titulo||'').toLowerCase();
-  if(t.includes('destrava 21')||t.includes('desafio completo')) return '🌅';
-  if(t.includes('biblioteca')||t.includes('movimentos')) return '🤸‍♀️';
-  if(t.includes('mapa')) return '🗺️';
-  if(t.includes('manhãs com deus')||t.includes('manhas com deus')) return '☀️';
-  if(t.includes('aperta o play')) return '▶️';
-  if(t.includes('sos')) return '🛟';
-  if(t.includes('coluna')) return '🌿';
-  if(t.includes('pernas')) return '🦵';
-  if(t.includes('barriga')) return '🍃';
-  if(t.includes('365')||t.includes('devocional')||t.includes('mulheres da bíblia')||t.includes('mulheres da biblia')) return '📖';
-  if(t.includes('oraç')||t.includes('orac')||t.includes('família')||t.includes('familia')) return '🏡';
-  return '📄';
+const courseCovers=['fundamentos','desafio','mobilidade','abdomen','pernas','fortalecimento','ritmo'];
+function moduleCover(m,i){
+  const position=Number(m.title?.match(/^0?([1-7])\s*[-–]/)?.[1]||i+1)-1;
+  return '/pc-'+(courseCovers[position]||'fundamentos')+'.jpg';
 }
-function iconeModulo(titulo){
-  const t=(titulo||'').toLowerCase();
-  if(t.includes('fundamento')||t.includes('progress')) return '🌱';
-  if(t.includes('21 dias')||t.includes('desafio')) return '🌅';
-  if(t.includes('mobilidade')||t.includes('equil')) return '🌀';
-  if(t.includes('abd')||t.includes('cintura')||t.includes('barriga')) return '🎯';
-  if(t.includes('perna')||t.includes('glúteo')||t.includes('gluteo')) return '🦵';
-  if(t.includes('fortalec')||t.includes('corpo todo')) return '💪';
-  if(t.includes('emagrec')) return '✨';
-  if(t.includes('coluna')||t.includes('costas')) return '🌿';
-  if(t.includes('joelho')) return '🛟';
-  if(t.includes('parede')) return '🧱';
-  if(t.includes('manhã')||t.includes('manha')) return '☀️';
-  return '🌸';
+function cardLock(){return `<span class="pc-lock" aria-hidden="true">${PilatesUI.lock}</span>`;}
+function modulePicture(m,i){
+  return `<span class="card-capa"><img class="pc-card-photo" src="${moduleCover(m,i)}" width="800" height="533" loading="lazy" alt=""><span class="num">Módulo ${i+1}</span><h3>${esc(m.title.replace(/^\s*\d+\s*[-–.]\s*/,''))}</h3></span>`;
 }
 function modulosCurso(){ return content.modules.filter(m=>m.kind!=='material'); }
 function nivelTexto(n){ return n===1?'Liberado para você':n===2?'Complemento 1':'Complemento 2'; }
-function botaoComprar(nivel){
-  return (content.bumps||[]).filter(b=>b.level===nivel&&!b.owned).map(b=>`<a class="comprar" href="${esc(b.checkoutUrl)}" target="_blank" rel="noopener" aria-label="Quero liberar ${esc(b.name)} por ${esc(b.price)}, abre em nova guia">Quero a ${esc(b.name)} por mais ${esc(b.price)}</a>`).join('');
+function ofertaComplemento(nivel, titulo, imagem, documentCover=false){
+  const oferta=(content.bumps||[]).find(b=>b.level===Number(nivel)&&!b.owned);
+  PilatesUI.offer({
+    title:titulo,
+    description:'Continue sua rotina com os módulos e materiais do Pilates Cristão Completa. O acesso é liberado na mesma conta após a compra.',
+    highlights:['Aperta o Play e SOS Joelho e Coluna','Destrava Coluna, Pernas Firmes e Barriga Leve','Devocionais para acompanhar sua rotina'],
+    image:imagem, documentCover,
+    ...(oferta?{href:oferta.checkoutUrl,label:'Ver oferta Completa',openInNewTab:true}:{})
+  });
+}
+function abrirModulo(id, abrirTela){
+  const modulos=modulosCurso();
+  const i=modulos.findIndex(m=>m.id===id);
+  if(i<0) return;
+  const m=modulos[i];
+  if(m.locked) return ofertaComplemento(m.level,m.title.replace(/^\s*\d+\s*[-–.]\s*/,''),moduleCover(m,i));
+  if(abrirTela) return irPara('curso',id);
+  alternarModulo(id);
 }
 function irPara(nova,moduloId){
-  if(nova==='comunidade'){window.location.assign('/comunidade.html');return;}
   secao=nova;
   if(moduloId) modulosAbertos[moduloId]=true;
   render();
   const suave=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.scrollTo({top:0,behavior:suave?'smooth':'auto'});
-  const titulo=document.querySelector('.secao-titulo,.hero h1');
+  const titulo=document.querySelector('.secao-titulo,.pc-hero h1');
   if(titulo){ titulo.setAttribute('tabindex','-1'); titulo.focus({preventScroll:true}); }
 }
 function alternarModulo(id){
@@ -623,14 +621,15 @@ function navInferior(){
     curso:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor" stroke="none"/></svg>',
     materiais:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
     perfil:'<svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>'};
-  const itens=[['inicio','Início'],['curso','Curso'],['materiais','Materiais'],['comunidade','Comunidade'],['perfil','Perfil']];
+  ico.extras=ico.comunidade;
+  const itens=[['inicio','Início'],['curso','Curso'],['materiais','Materiais'],['extras','Extras'],['perfil','Perfil']];
   return `<nav class="nav-inferior" aria-label="Navegação principal">${itens.map(([id,nome])=>`<button type="button" class="${secao===id?'ativa':''}" onclick="irPara('${id}')"${secao===id?' aria-current="page"':''}>${ico[id]}${nome}</button>`).join('')}</nav>`;
 }
 function cardModulo(m,i){
   const feitas=m.lessons.filter(l=>l.done).length;
-  return `<button type="button" class="card-modulo" onclick="irPara('curso','${m.id}')"><span class="card-capa" style="background:${CORES[i%CORES.length]}"><span class="modulo-icone" aria-hidden="true">${iconeModulo(m.title)}</span><span class="num">Módulo ${i+1}${m.locked?' · Ainda não liberado':''}</span><h3>${esc(m.title)}</h3></span>
+  return `<button type="button" class="card-modulo pc-card-link ${m.locked?'pc-locked':''}" onclick="abrirModulo('${m.id}',true)">${modulePicture(m,i)}${m.locked?cardLock():''}
     <span class="card-corpo"><p>${esc(m.description||'Aulas para fazer em pé, encostada na parede, no seu ritmo.')}</p>
-    <span class="meta"><span class="pilula">${m.lessons.length} aulas</span><span class="pilula ${m.locked?'':'verde'}">${m.locked?'Ainda não liberado':feitas+' de '+m.lessons.length+' feitas'}</span><span class="abrir">Abrir ›</span></span></span>
+    <span class="pc-card-cta">${m.locked?'Ver oferta Completa':'Abrir módulo'}<span>${m.locked?'':feitas+'/'+m.lessons.length+' feitas'} <span aria-hidden="true">›</span></span></span></span>
   </button>`;
 }
 
@@ -899,32 +898,29 @@ function telaInicio(){
   const pct=content.totalLessons?Math.round(content.doneLessons/content.totalLessons*100):0;
   let proxima=null, moduloProxima=null;
   for(const m of mods){ if(m.locked) continue; const l=m.lessons.find(x=>!x.done&&!x.locked); if(l){proxima=l;moduloProxima=m;break;} }
-  return `${tutorialHtml()}<div class="hero"><h1>Bom dia, ${esc(me.name.split(' ')[0])}</h1>
-    <p>Que bom te ver por aqui. Você já fez ${content.doneLessons} de ${content.totalLessons} aulas.</p>
-    <div class="progresso" role="progressbar" aria-label="Progresso do curso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div style="width:${pct}%"></div></div><div class="pct">${pct}% do curso feito. Sem pressa, um dia de cada vez.</div></div>
-    ${proxima?`<section class="continuar"><span class="pilula verde">Continue de onde parou</span>
-      <h2>${esc(proxima.title)}</h2><p class="desc">${esc(moduloProxima.title)}</p>
-      <button type="button" class="btn" onclick="aulaAberta='${proxima.id}';irPara('curso','${moduloProxima.id}')">Assistir agora</button></section>`
-      :`<section class="continuar"><h2>Você concluiu suas aulas liberadas</h2><p class="desc">Pode rever quando quiser, no seu ritmo.</p><button type="button" class="btn" onclick="irPara('curso')">Ver o curso</button></section>`}
-    <h2 class="secao-titulo">Seu curso</h2><p class="secao-sub">Toque em um módulo para abrir e ver as aulas.</p>
+  return `<div class="pc-save-top"><span>Tenha suas aulas na tela do celular</span><button type="button" class="pc-action-secondary" onclick="reverTutorial()">Como salvar no celular</button></div>
+    ${tutorialEstado()==='aberto'?tutorialHtml():''}<section class="pc-hero"><img class="pc-hero-photo" src="/pc-hero.jpg" width="1500" height="1000" fetchpriority="high" alt=""><div class="pc-hero-copy">
+    <p class="pc-hero-greeting">Bem-vinda, ${esc(me.name.split(' ')[0])}</p><h1>Fé e movimento nas suas manhãs</h1>
+    <p>Aulas em pé na parede e materiais para acompanhar sua prática.</p>
+    <div class="pc-hero-actions">${proxima?`<button type="button" class="pc-action" onclick="aulaAberta='${proxima.id}';irPara('curso','${moduloProxima.id}')">Continuar minha aula <span class="pc-arrow" aria-hidden="true">›</span></button>`:`<button type="button" class="pc-action" onclick="irPara('curso')">Ver minhas aulas <span class="pc-arrow" aria-hidden="true">›</span></button>`}
+    <button type="button" class="pc-action-secondary" onclick="irPara('extras')">Ver materiais extras</button></div></div></section>
+    <section class="pc-home-progress"><div><h2>Seu progresso</h2><p>${proxima?esc(proxima.title):'Você pode rever suas aulas quando quiser.'}</p></div><div><div class="progresso" role="progressbar" aria-label="Progresso do curso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}"><div style="width:${pct}%"></div></div><p>${content.doneLessons} de ${content.totalLessons} aulas feitas</p></div></section>
+    <h2 class="pc-heading">Seu curso</h2><p class="pc-intro">Escolha um módulo para praticar hoje.</p>
     <div class="grade">${mods.length?mods.map(cardModulo).join(''):'<p class="vazio">Suas aulas chegam em breve.</p>'}</div>
-    <section class="continuar" style="margin-top:24px"><h2>Seus materiais</h2>
-      <p class="desc">Para baixar e ler com calma, quando quiser.</p>
-      <button type="button" class="btn2" onclick="irPara('materiais')">Ver materiais</button></section>`;
+    <div class="pc-section-links"><button type="button" class="pc-action-secondary" onclick="irPara('materiais')">Ver meus materiais</button></div>`;
 }
 function telaCurso(){
   const mods=modulosCurso();
-  return `<h1 class="secao-titulo">Curso</h1><p class="secao-sub">Abra um módulo de cada vez e escolha sua aula de hoje.</p>${mods.length?'':'<p class="vazio">Suas aulas chegam em breve.</p>'}
+  return `<h1 class="pc-heading secao-titulo">Curso</h1><p class="pc-intro">Escolha uma aula para continuar sua prática.</p>${mods.length?'':'<p class="vazio">Suas aulas chegam em breve.</p>'}<div class="pc-course-list">
   ${mods.map((m,i)=>{
-    const aberto=!!modulosAbertos[m.id];
+    const aberto=!m.locked&&!!modulosAbertos[m.id];
     const feitas=m.lessons.filter(l=>l.done).length;
     return `<section class="acordeao">
-      <button type="button" class="acordeao-cabeca" data-modulo="${m.id}" onclick="alternarModulo('${m.id}')" aria-expanded="${aberto}"><span class="card-capa" style="background:${CORES[i%CORES.length]}"><span class="modulo-icone" aria-hidden="true">${iconeModulo(m.title)}</span><span class="num">Módulo ${i+1}${m.locked?' · Ainda não liberado':''}<span class="seta" aria-hidden="true">${aberto?'⌃':'⌄'}</span></span><h3>${esc(m.title)}</h3></span>
+      <button type="button" class="acordeao-cabeca pc-card-link ${m.locked?'pc-locked':''}" data-modulo="${m.id}" onclick="abrirModulo('${m.id}',false)" ${m.locked?'aria-haspopup="dialog"':`aria-expanded="${aberto}"`}>${modulePicture(m,i)}${m.locked?cardLock():''}
       </button>
       ${aberto?`<div class="acordeao-corpo">
         <p class="desc" style="padding-top:14px">${esc(m.description||'')}</p>
         <div class="meta"><span class="pilula">${m.lessons.length} aulas</span><span class="pilula ${m.locked?'':'verde'}">${m.locked?nivelTexto(m.level):feitas+' de '+m.lessons.length+' feitas'}</span></div>
-        ${m.locked?`<p class="desc" style="margin-top:14px">Este módulo faz parte da oferta Completa. Libere todos os complementos por mais R$5,00.</p>${botaoComprar(m.level)}`:''}
         ${m.lessons.length?m.lessons.map((l,j)=>`<div>
           <div class="aula ${l.done?'feita':''}">
             ${l.locked?'<span class="cadeado"><span aria-hidden="true">🔒</span><span class="sr-only">Aula travada</span></span>':`<button type="button" class="check" aria-pressed="${l.done}" aria-label="${l.done?'Desmarcar':'Marcar'} a aula ${esc(l.title)} como feita" onclick="marcar('${l.id}',${!l.done})"><span aria-hidden="true">${l.done?'✓':''}</span></button>`}
@@ -935,22 +931,26 @@ function telaCurso(){
         </div>`).join(''):'<p class="vazio">As aulas deste módulo chegam em breve.</p>'}
       </div>`:''}
     </section>`;
-  }).join('')}`;
+  }).join('')}</div>`;
 }
 
 function telaMateriais(){
   const grupos=[1,2,3].map(nivel=>({nivel,itens:(content.materials||[]).filter(m=>m.level===nivel)})).filter(g=>g.itens.length);
-  return `<h1 class="secao-titulo">Materiais</h1><p class="secao-sub">Baixe e guarde no celular para ler com calma.</p>${grupos.length?'':'<p class="vazio">Seus materiais chegam em breve.</p>'}
-  ${grupos.map(g=>`<section class="modulo">
-    <span class="nivel">${g.nivel===1?'Liberado para você':g.nivel===2?'Complemento 1':'Complemento 2'}</span>
-    <h2>${g.nivel===1?'Materiais do desafio':g.nivel===2?'Aperta o Play + SOS Joelho e Coluna':'Coluna, pernas, barriga e devocional'}</h2>
-    ${g.itens.some(m=>m.locked)?`<p class="desc">Estes materiais fazem parte da oferta Completa. Libere todos os complementos por mais R$5,00.</p>${botaoComprar(g.nivel)}`:''}
-    ${g.itens.map(mat=>`<div class="aula material-card">
-      <span class="material-icone"><span aria-hidden="true">${iconeMaterial(mat.title)}</span>${mat.locked?'<span class="mini-cadeado" aria-hidden="true">🔒</span><span class="sr-only">Material travado</span>':''}</span>
-      <div class="titulo">${esc(mat.title)}</div>
-      ${mat.locked?'':`<a class="btn2" style="text-decoration:none" href="${esc(mat.url)}" target="_blank" rel="noopener" aria-label="Abrir ${esc(mat.title)}, em nova guia">Abrir</a>`}
-    </div>`).join('')}
-  </section>`).join('')}`;
+  return `<h1 class="pc-heading secao-titulo">Materiais</h1><p class="pc-intro">Abra os PDFs para acompanhar a prática ou guarde para ler no celular.</p>${grupos.length?'':'<p class="vazio">Seus materiais chegam em breve.</p>'}
+  ${grupos.map(g=>`<section class="pc-material-group">
+    <h2>${g.nivel===1?'Materiais do desafio':g.nivel===2?'Aperta o Play e SOS Joelho e Coluna':'Coluna, pernas, barriga e devocionais'}</h2>
+    <div class="pc-material-grid">${g.itens.map(mat=>{
+      const capa=mat.cover||'/pc-material-01.jpg';
+      const corpo=`<span class="pc-material-figure"><img src="${esc(capa)}" class="pc-material-cover" width="94" height="132" alt="" loading="lazy"></span>
+        <span class="pc-material-caption"><strong>${esc(mat.title)}</strong><span class="pc-card-cta">${mat.locked?'Ver oferta Completa':'Abrir PDF'} <span aria-hidden="true">›</span></span></span>`;
+      return mat.locked
+        ? `<button class="pc-material-card pc-card-link pc-locked" type="button" aria-haspopup="dialog" data-title="${esc(mat.title)}" data-cover="${esc(capa)}" onclick="ofertaComplemento(${g.nivel},this.dataset.title,this.dataset.cover,true)">${corpo}${cardLock()}</button>`
+        : `<a class="pc-material-card pc-card-link" href="${esc(mat.url)}" target="_blank" rel="noopener" aria-label="Abrir ${esc(mat.title)}, em nova guia">${corpo}</a>`;
+    }).join('')}</div></section>`).join('')}
+    <div class="pc-section-links"><button type="button" class="pc-action" onclick="irPara('extras')">Conhecer materiais extras <span class="pc-arrow" aria-hidden="true">›</span></button></div>`;
+}
+function telaExtras(){
+  return '<h1 class="pc-heading secao-titulo">Materiais extras</h1><div id="pc-extras-list" aria-live="polite">Carregando materiais…</div>';
 }
 function telaPerfil(){
   const inicial=(me.name||'A').trim().charAt(0).toUpperCase();
@@ -972,9 +972,12 @@ function telaPerfil(){
     <button type="button" class="btn2" onclick="sair()">Sair</button></section>`;
 }
 function render(){
+  document.body.classList.toggle('pc-members',!(me.role==='admin'&&abaAdmin!=='aluna'));
   if(me.role==='admin'&&abaAdmin!=='aluna') return renderAdmin();
-  const tela=secao==='curso'?telaCurso():secao==='materiais'?telaMateriais():secao==='perfil'?telaPerfil():telaInicio();
-  app.innerHTML=topo()+`<main class="conteudo" id="conteudo" tabindex="-1">${tela}</main>`+navInferior();
+  const tela=secao==='curso'?telaCurso():secao==='materiais'?telaMateriais():secao==='extras'?telaExtras():secao==='perfil'?telaPerfil():telaInicio();
+  app.innerHTML=topo()+`<main class="conteudo" id="conteudo" tabindex="-1">${tela}</main>`+navInferior()+
+    '<button type="button" class="pc-trail-launch" aria-haspopup="dialog" onclick="PilatesExtras.openTrail()"><span aria-hidden="true">✦</span> Minha trilha</button>';
+  if(secao==='extras') PilatesExtras.mountExtras();
   agendarPopupSalvar();
   const fs=document.getElementById('formSenha');
   if(fs) fs.onsubmit=e=>{e.preventDefault();trocarSenha();};
@@ -1138,8 +1141,13 @@ async function resetSenha(id){
   const d=await api('/api/admin/students/'+id,{method:'PUT',body:JSON.stringify({resetPassword:true})});
   document.getElementById('resetMsg').innerHTML=`<div class="ok" role="status">Nova senha de ${esc(d.student.email)}: <strong>${esc(d.password)}</strong></div>`;
 }
+function abrirEntrada(){
+  if(me.role!=='aluna')return;
+  if(entrada.has('oferta')&&secao==='extras')PilatesExtras.openById(entrada.get('oferta')).catch(()=>{});
+  else if(entrada.get('trilha')==='1')PilatesExtras.openTrail();
+}
 (async()=>{
-  try{ const d=await api('/api/me'); me=d.user; await carregar(); }
+  try{ const d=await api('/api/me'); me=d.user; await carregar(); abrirEntrada(); }
   catch{ telaLogin(); }
 })();
 </script>

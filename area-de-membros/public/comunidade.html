@@ -4,6 +4,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#254536">
+<link rel="icon" type="image/png" href="/pc-marca.png">
 <title>Comunidade · Pilates Cristão</title>
 <style>
   :root{font:19px/1.5 Georgia,serif;color:#39251a;background:#fcf4e8}
@@ -40,12 +42,30 @@
   @media(min-width:580px){.extras{grid-template-columns:repeat(2,minmax(0,1fr))}.calendar{grid-template-columns:repeat(7,minmax(0,1fr))}}
   @media(prefers-reduced-motion:reduce){.wheel{transition:none}}
 </style>
+<link rel="stylesheet" href="/membros-visual.css">
+<link rel="stylesheet" href="/comunidade-visual.css">
+<script src="/pc-ui.js" defer></script>
+<script>
+  const originalCommunityQuery=new URLSearchParams(location.search);
+  if(!originalCommunityQuery.has('admin')){
+    const mainQuery=new URLSearchParams({secao:'extras'});
+    if(originalCommunityQuery.has('oferta')) mainQuery.set('oferta',originalCommunityQuery.get('oferta'));
+    if(!originalCommunityQuery.has('oferta')&&!originalCommunityQuery.has('modulo')) mainQuery.set('trilha','1');
+    location.replace('./index.html?'+mainQuery);
+  }
+</script>
+<body class="pc-community">
+<header class="pc-community-top">
+  <div class="pc-community-inner">
+    <a href="/" class="pc-brand"><img src="/pc-marca.png" width="43" height="43" alt="">Pilates Cristão</a>
+    <a href="/" class="pc-home-link">Área de membros <span aria-hidden="true">›</span></a>
+  </div>
+</header>
 <main>
-  <header>
-    <a href="/" class="back">‹ Voltar à área de membros</a>
-    <p class="brand">Pilates Cristão</p>
-    <h1>Comunidade</h1>
-  </header>
+  <nav class="pc-community-nav" aria-label="Navegação da comunidade">
+    <a data-tab="community" href="/comunidade.html">Comunidade</a>
+    <a data-tab="extras" href="/comunidade.html?modulo=extras">Materiais extras</a>
+  </nav>
   <p id="status" role="status" aria-live="polite"></p>
   <div id="content" aria-busy="true"></div>
 </main>

@@ -3,20 +3,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/png" href="/pc-marca.png">
+<link rel="stylesheet" href="/membros-visual.css">
 <title>Prévia de pós-compra · Pilates Cristão</title>
 <style>
-  *{box-sizing:border-box}body{background:#fcf4e8;color:#39251a;font:20px/1.5 Georgia,serif;margin:0}
-  main{width:min(100% - 32px,560px);margin:0 auto;padding:24px 0}
-  article{background:#fffaf3;border:1px solid #e9d5bd;border-radius:22px;padding:clamp(18px,5vw,32px)}
-  h1{font-size:clamp(32px,8vw,48px);line-height:1.08;margin:.35em 0}p{margin:.5em 0 1em}
-  .brand{font-weight:700;color:#843d24}.total{color:#315941;font-size:38px;font-weight:700;margin-bottom:.3em}
-  button{border:0;border-radius:14px;padding:15px;width:100%;min-height:54px;background:#943f24;color:#fff;font:700 20px Georgia,serif;opacity:.65}
-  a{display:block;padding:14px 0;color:#674a39;text-align:center}
-  .meta{font-size:17px}.menu a{text-align:left}del{color:#674a39}
+  *{box-sizing:border-box}body{background:var(--pc-cream);color:var(--pc-ink);font:17px/1.55 var(--pc-sans);margin:0}
+  main{width:min(100% - 26px,590px);margin:0 auto;padding:20px 0 38px}
+  article{background:var(--pc-paper);border:1px solid var(--pc-line);border-radius:21px;overflow:hidden;margin-top:17px}
+  .post-photo{width:100%;display:block;max-height:258px;aspect-ratio:1.85;object-fit:cover;object-position:center 36%}
+  .post-copy{padding:clamp(17px,5vw,29px)}
+  .post-copy h1{font:700 clamp(32px,7vw,46px)/1.03 var(--pc-serif);letter-spacing:-.04em;margin:0 0 10px;color:var(--pc-deep)}
+  .post-copy p{margin:0 0 13px}
+  .post-copy .total{color:var(--pc-green);font:700 43px/1.15 var(--pc-serif);margin:2px 0 10px}
+  .post-copy .pc-action{width:100%;margin-bottom:5px}
+  .post-copy a{display:block;min-height:45px;padding:11px 0;color:var(--pc-green);text-align:center}
+  .post-copy .meta,.post-copy del{color:var(--pc-muted);font-size:15px}
+  .menu a{text-align:left;border-bottom:1px solid var(--pc-line)}
 </style>
 <main>
-  <p class="brand">Pilates Cristão · Pós-compra</p>
-  <article id="card"></article>
+  <a href="/" class="pc-brand"><img src="/pc-marca.png" width="43" height="43" alt="">Pilates Cristão</a>
+  <article><img id="post-photo" class="post-photo" src="/pc-hero.jpg" alt=""><div id="card" class="post-copy"></div></article>
 </main>
 <script>
 const flows={
@@ -42,18 +48,20 @@ function link(text,step) {
   a.href=step?'?etapa='+step:target;
 }
 if(current){
+  const image=route==='completa-audio'?'/comunidade-manhas-com-deus-audio.jpg':route.includes('destrava')||route==='completa-fichas'?'/comunidade-destrava-30.jpg':'/pc-hero.jpg';
+  document.querySelector('#post-photo').src=image;
   add('h1',current.name);
   add('p',current.body);
   if(current.original) add('del','R$ '+current.original);
   if(current.comparison) add('p',current.comparison,'meta');
   add('p','R$ '+current.price,'total');
   add('p','Pagamento único. Prazo de 7 dias para solicitar reembolso após a compra.','meta');
-  const accept=add('button','Quero adicionar por R$ '+current.price);
+  const accept=add('button','Quero adicionar por R$ '+current.price,'pc-action');
   accept.disabled=true;
   add('p','Prévia da oferta. Cobrança indisponível.','meta');
   link('Continuar sem adicionar',current.next);
 } else {
-  card.className='menu';
+  card.classList.add('menu');
   add('h1','Prévia das ofertas');
   for(const [step,offer] of Object.entries(flows)){
     link((step.startsWith('basica')?'Básica · ':'Completa · ')+offer.name,step);

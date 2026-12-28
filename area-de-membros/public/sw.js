@@ -1,8 +1,8 @@
 /* Service worker da área Pilates Cristão.
    Cache só da casca pública do app. Nada de dado de aluna,
    nada de rota /api/ autenticada, nada de material. */
-const CACHE = 'pilates-cristao-casca-v3';
-const CASCA = ['/', '/manifest.webmanifest', '/api/icon?size=192&v=2'];
+const CACHE = 'pilates-cristao-casca-v5';
+const CASCA = ['/', '/manifest.webmanifest', '/pc-marca.png', '/membros-visual.css', '/pc-ui.js', '/pc-extras.js'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -29,13 +29,15 @@ self.addEventListener('fetch', (event) => {
   if (url.pathname.startsWith('/api/') && url.pathname !== '/api/icon') return;
   if (url.pathname === '/quiz.html') return;
 
-  if (req.mode === 'navigate') {
+  if (req.mode === 'navigate' && (url.pathname === '/' || url.pathname === '/index.html')) {
     /* Rede primeiro para nunca prender versão velha. */
     event.respondWith(
       fetch(req)
         .then((resp) => {
-          const copia = resp.clone();
-          event.waitUntil(caches.open(CACHE).then((cache) => cache.put('/', copia)));
+          if(resp.ok && resp.type==='basic') {
+            const copia = resp.clone();
+            event.waitUntil(caches.open(CACHE).then((cache) => cache.put('/', copia)));
+          }
           return resp;
         })
         .catch(() => caches.match('/'))

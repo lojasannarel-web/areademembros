@@ -12,18 +12,18 @@ function node(tag,text,parent,className) {
   parent?.append(el);
   return el;
 }
-function link(parent,text,href,className='button soft') {
+function link(parent,text,href,className='pc-action-secondary') {
   const a=node('a',text,parent,className);
   a.href=href;
   return a;
 }
-function box(title) {
-  const el=node('section',null,content);
+function box(title,parent=content,className='') {
+  const el=node('section',null,parent,className);
   if(title) node('h2',title,el);
   return el;
 }
 function button(parent,text,action) {
-  const el=node('button',text,parent);
+  const el=node('button',text,parent,'pc-action');
   el.type='button';
   el.onclick=async()=>{
     el.disabled=true;
@@ -42,6 +42,32 @@ async function request(action,method='GET',query='') {
   return data;
 }
 function cta(path,text,parent) {link(parent,text,'/api/community/material?key='+encodeURIComponent(path));}
+function offerPhoto(item) {
+  return item.id==='destrava-30-fichas'?'/pc-destrava-30-fichas.jpg':'/comunidade-'+item.cover+'.jpg';
+}
+function hero() {
+  const band=box(null,content,'pc-hero');
+  const photo=node('img',null,band,'pc-hero-photo');
+  photo.src='/pc-hero.jpg';
+  photo.alt='';
+  photo.fetchPriority='high';
+  const copy=node('div',null,band,'pc-hero-copy');
+  node('h1','Uma manhã de cada vez',copy);
+  node('p','Seu kit de boas-vindas, a trilha de 7 dias e materiais para continuar praticando em casa.',copy);
+  return node('div',null,copy,'pc-hero-actions');
+}
+function kitCard(grid,key,title,cover,available=true) {
+  const card=node(available?'a':'article',null,grid,'pc-kit-card pc-card-link');
+  if(available) card.href='/api/community/material?key='+encodeURIComponent(key);
+  const audio=key==='oracao-boas-vindas';
+  const frame=node('div',null,card,'pc-kit-cover'+(audio?' pc-audio':''));
+  const image=node('img',null,frame,audio?'pc-audio-cover':'');
+  image.src=cover;
+  image.alt='';
+  const copy=node('div',null,card,'pc-kit-copy');
+  node('strong',title,copy);
+  node('small',available?(audio?'Ouvir áudio':'Abrir PDF'):'Áudio em preparação',copy);
+}
 function startPixel() {
   if(window.fbq) return;
   const fbq=window.fbq=function() {
@@ -85,10 +111,14 @@ function renderOffer(state) {
     return;
   }
   document.title=offer.name+' · Pilates Cristão';
-  const el=box(offer.headline);
-  const photo=node('img',null,el,'cover');
-  photo.src='/comunidade-'+offer.cover+'.jpg';
+  link(content,'‹ Voltar aos materiais extras','/comunidade.html?modulo=extras','pc-back');
+  const card=box(null,content,'pc-offer');
+  const photo=node('img',null,card,'cover');
+  photo.src=offerPhoto(offer);
+  if(offer.id==='destrava-30-fichas') photo.classList.add('pc-extra-document');
   photo.alt='';
+  const el=node('div',null,card,'pc-offer-copy');
+  node('h1',offer.headline,el);
   node('p',offer.description,el);
   node('h3','O que você recebe',el);
   const list=node('ul',null,el);
@@ -96,7 +126,6 @@ function renderOffer(state) {
   if(offer.owned){
     node('p','Liberado para você',el,'brand');
     ownedMaterial(el,offer,state.episodes);
-    link(el,'Voltar aos materiais extras','/comunidade.html?modulo=extras');
     return;
   }
   if(offer.promotional){
@@ -131,27 +160,25 @@ function renderOffer(state) {
       location.assign(result.url);
     });
   }
-  link(el,'Voltar aos materiais extras','/comunidade.html?modulo=extras');
 }
 function render(state) {
   content.replaceChildren();
   if(params.has('oferta')) return renderOffer(state);
   if(params.get('modulo')==='extras') return renderExtras(state);
-  if(state.day===null){
-    const el=box('Bem-vinda, minha irmã');
-    node('p','Aqui você não caminha sozinha. Entre para abrir o Kit Boas-Vindas. Amanhã cedo chega sua primeira roleta.',el);
-    button(el,'Entrar na comunidade',async()=>render(await request('join','POST')));
-    link(el,'Ver materiais extras','/comunidade.html?modulo=extras');
-    return;
-  }
+  const actions=hero();
+  if(state.day===null) button(actions,'Entrar na comunidade',async()=>render(await request('join','POST')));
+  else link(actions,'Ver minha trilha','#minha-trilha','pc-action');
+  link(actions,'Ver materiais extras','/comunidade.html?modulo=extras');
+  if(state.day===null) return;
   const welcome=box('Kit Boas-Vindas');
-  node('p',state.day===0?'Bem-vinda à comunidade, minha irmã. Aqui você não caminha sozinha. Seu bônus de entrada já está liberado. Amanhã cedo chega sua primeira roleta. Gira e vê o desconto daquele dia.':'Faça o seu check-in e separe um momento para orar.',welcome);
-  cta('checkin-21-manhas','Calendário das 21 manhãs',welcome);
-  cta('checklist-da-manha','Checklist da manhã',welcome);
-  if(state.welcomeAudio) cta('oracao-boas-vindas','Ouvir oração de boas-vindas',welcome);
-  else node('p','Oração de boas-vindas em preparação.',welcome,'meta');
-  link(welcome,'Ver materiais extras','/comunidade.html?modulo=extras');
-  const calendar=box('Sua trilha de 7 dias');
+  if(state.day===0) node('p','Seu kit já está liberado. A primeira roleta abre amanhã.',welcome,'meta');
+  const kit=node('div',null,welcome,'pc-library');
+  kitCard(kit,'checkin-21-manhas','Calendário das 21 manhãs','/pc-checkin-21-manhas.jpg');
+  kitCard(kit,'checklist-da-manha','Checklist da manhã','/pc-checklist-da-manha.jpg');
+  kitCard(kit,'oracao-boas-vindas','Oração de boas-vindas','/comunidade-manhas-com-deus-audio.jpg',state.welcomeAudio);
+  const path=node('div',null,content,'pc-trail');
+  path.id='minha-trilha';
+  const calendar=box('Sua trilha de 7 dias',path);
   const days=node('ol',null,calendar,'calendar');
   for(let i=1;i<=state.totalDays;i++){
     const selected=i===state.day;
@@ -161,7 +188,7 @@ function render(state) {
     node('small',i>state.scheduledDays?(selected?'Hoje · Em preparação':'Em preparação'):dateStatus,day);
   }
   if(state.day>0&&state.day<=state.totalDays){
-    const el=box('Roleta de hoje');
+    const el=box('Roleta de hoje',path,'pc-wheel');
     if(state.canSpin) {
       const disk=wheel(el);
       node('p',state.evening?'A roleta ainda está aberta. Gire antes da meia-noite.':'Um giro por dia. Gire para ver o seu desconto.',el);
@@ -180,7 +207,7 @@ function render(state) {
       result.id='wheel-result';
       result.tabIndex=-1;
       node('p',state.evening?'O desconto de hoje termina à meia-noite.':'Seu desconto de hoje está liberado.',el);
-      link(el,'Ver oferta de '+money.format(state.offer.total/100),'/comunidade.html?oferta='+state.offer.id,'button');
+      link(el,'Ver oferta de '+money.format(state.offer.total/100),'/comunidade.html?oferta='+state.offer.id,'pc-action');
     } else {
       node('p',state.day>state.scheduledDays?'A oferta deste dia está em preparação.':state.spin?'O giro de hoje já foi usado.':'Não há uma oferta para girar hoje.',el);
     }
@@ -188,36 +215,44 @@ function render(state) {
 }
 function renderExtras(state) {
   const heading=node('header',null,content);
-  link(heading,'‹ Voltar à comunidade','/comunidade.html','back');
-  node('h2','Materiais extras',heading);
-  const cards=node('div',null,content,'extras');
+  node('h1','Materiais extras',heading,'pc-heading');
+  node('p','Abra o que você já comprou ou conheça os programas que pode adicionar à sua rotina.',heading,'pc-intro');
+  const cards=node('div',null,content,'pc-extra-grid');
   for(const item of state.catalog){
-    const card=node('article',null,cards,'extra');
-    const photo=node('img',null,card,'cover');
-    photo.src='/comunidade-'+item.cover+'.jpg';
-    photo.alt='';
-    const status=node('div',null,card,'extra-status'+(item.owned?' is-owned':''));
-    const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
-    icon.setAttribute('viewBox','0 0 24 24');
-    icon.setAttribute('aria-hidden','true');
-    const shape=document.createElementNS('http://www.w3.org/2000/svg','path');
-    shape.setAttribute('d',item.owned?'M5 12l4 4L19 6':'M7 11V8a5 5 0 0110 0v3M5 11h14v10H5z');
-    icon.append(shape);
-    status.append(icon,document.createTextNode(item.owned?'Liberado':'Bloqueado'));
-    node('h3',item.name,card);
-    node('p',item.description,card,'meta');
-    if(!item.owned){
-      if(item.promotional){
-        const price=node('p',null,card,'extra-price');
-        node('del',money.format(item.original/100),price);
-        node('strong',money.format(item.price/100),price);
-        node('p','Seu desconto de hoje',card,'meta');
-      } else {
-        node('strong',money.format(item.price/100),card,'extra-price');
-        if(item.comparison) node('p',item.comparison.name+' · '+money.format(item.comparison.price/100),card,'meta');
-      }
+    const href='/comunidade.html?oferta='+encodeURIComponent(item.id);
+    const coverUrl=offerPhoto(item);
+    const card=node(item.owned?'a':'button',null,cards,'pc-extra pc-card-link'+(item.owned?'':' pc-locked'));
+    if(item.owned) card.href=href;
+    else {
+      card.type='button';
+      card.setAttribute('aria-haspopup','dialog');
+      card.addEventListener('click',()=>{
+        const price=item.promotional?`De ${money.format(item.original/100)} por ${money.format(item.price/100)} hoje`:money.format(item.price/100);
+        PilatesUI.offer({title:item.headline,description:item.description,image:coverUrl,documentCover:item.id==='destrava-30-fichas',highlights:item.includes,price,href,label:item.promotional?'Ver oferta de hoje':'Ver oferta e condições'});
+      });
     }
-    link(card,item.owned?'Abrir material':'Ver detalhes','/comunidade.html?oferta='+encodeURIComponent(item.id),item.owned?'button':'button soft');
+    const photo=node('img',null,card,'pc-card-photo pc-extra-photo'+(item.id==='destrava-30-fichas'?' pc-extra-document':''));
+    photo.src=coverUrl;
+    photo.alt='';
+    photo.loading='lazy';
+    if(!item.owned){
+      const badge=node('span',null,card,'pc-lock');
+      badge.innerHTML=PilatesUI.lock;
+    }
+    const copy=node('span',null,card,'pc-extra-copy');
+    node('span',item.owned?'Liberado':'Bloqueado',copy,'pc-extra-state');
+    node('strong',item.name,copy,'pc-extra-title');
+    node('span',item.description,copy,'pc-extra-description');
+    if(!item.owned){
+      const price=node('span',null,copy,'pc-extra-prices');
+      if(item.promotional){
+        node('del',money.format(item.original/100),price);
+      }
+      node('strong',money.format(item.price/100),price);
+      if(item.promotional) node('span','Seu desconto de hoje',copy,'pc-extra-description');
+      if(item.comparison) node('span',item.comparison.name+' · '+money.format(item.comparison.price/100),copy,'pc-extra-description');
+    }
+    node('span',item.owned?'Abrir material ›':item.promotional?'Ver oferta de hoje ›':'Conhecer a oferta ›',copy,item.owned?'pc-action pc-card-cta':'pc-action-secondary pc-card-cta');
   }
 }
 function ownedMaterial(parent,item,episodes) {
@@ -259,10 +294,16 @@ async function renderAdmin(offset=0) {
 }
 
 (async()=>{
+  const tab=params.has('oferta')||params.get('modulo')==='extras'?'extras':'community';
+  document.querySelector('[data-tab="'+tab+'"]').setAttribute('aria-current','page');
   try{
     if(params.has('admin')) await renderAdmin();
     else await request('state').then(render);
   } catch(error) {
+    if(!params.has('admin')) {
+      const actions=hero();
+      link(actions,'Entrar na área de membros','/','pc-action');
+    }
     statusLine.textContent=error.message;
   } finally {
     content.removeAttribute('aria-busy');
