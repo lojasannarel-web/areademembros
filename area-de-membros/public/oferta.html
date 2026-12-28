@@ -64,6 +64,7 @@ figure:has(video) .vsl-caption{display:none}
 .item{flex:0 0 clamp(152px,46vw,210px);scroll-snap-align:start}
 .cover{border:1px solid var(--line);background:#f7ebdf;padding:9px;border-radius:10px;color:var(--plum);width:100%;height:100%;text-align:left;font:700 16px/1.3 var(--sans)}
 .cover:hover{background:var(--peach)}
+.cover b{display:block;margin-bottom:4px}
 .cover img{width:100%;aspect-ratio:3/4;object-fit:contain;margin-bottom:10px}
 dialog{width:min(92%,600px);max-height:90dvh;border:0;border-radius:14px;padding:14px;color:var(--plum);background:var(--cream)}
 dialog::backdrop{background:#271510c9}
@@ -278,7 +279,7 @@ gallery.querySelectorAll('.cover').forEach(button => {
     const previewImage = coverPreview.querySelector('img');
     previewImage.src = cover.src;
     previewImage.alt = cover.alt;
-    coverPreview.querySelector('p').textContent = button.textContent.trim();
+    coverPreview.querySelector('p').textContent = button.querySelector("b").textContent;
     coverPreview.showModal();
   });
 });
