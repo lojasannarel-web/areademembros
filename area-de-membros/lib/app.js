@@ -15,6 +15,7 @@ const SESSION_DAYS = 30;
 
 const store = createStore();
 const cakto = require('./cakto');
+const community = require('./community');
 
 function hashPassword(pw) {
   const salt = crypto.randomBytes(16).toString('hex');
@@ -254,6 +255,13 @@ async function handler(req, res) {
       const user = await currentUser(req);
       if (!user) return send(res, 401, { error: 'faça login' });
       const admin = user.role === 'admin';
+
+      if (p.startsWith('/api/community/')) {
+        const origin = req.headers.origin;
+        const sameOrigin = origin === 'https://' + req.headers.host
+          || (process.env.NODE_ENV !== 'production' && origin === 'http://' + req.headers.host);
+        return await community.handle({store, user, path:p, req, url, send, res, signR2Download, sameOrigin});
+      }
 
       if (p === '/api/video' && (req.method === 'GET' || req.method === 'HEAD')) {
         const lessonId = url.searchParams.get('lesson') || '';

@@ -1,0 +1,116 @@
+const ZONE = 'America/Sao_Paulo';
+const dateLabel = new Intl.DateTimeFormat('sv-SE', {timeZone: ZONE});
+const hourLabel = new Intl.DateTimeFormat('pt-BR', {timeZone: ZONE, hour: 'numeric', hourCycle: 'h23'});
+
+const OFFERS = [
+  {
+    id: 'destrava-30', name: 'Destrava 30, Nível 2 na Parede',
+    headline: 'Mais 30 manhãs para seguir em movimento',
+    description: 'Treine pernas, abdômen e postura em pé, com a parede de casa como apoio.',
+    includes: ['Calendário de 30 manhãs', 'Fichas de movimentos na parede', 'Progressão semanal e um versículo por manhã'],
+    original: 2700, total: 1890, result: '30% OFF', segment: 2,
+    env: 'DESTRAVA_30', pdf: 'destrava-30.pdf'
+  },
+  {
+    id: 'manhas-com-deus-audio', name: 'Manhãs com Deus em Áudio',
+    headline: 'Comece a manhã ouvindo uma palavra de fé',
+    description: 'Ouça um versículo, uma oração curta e uma frase enquanto se arruma.',
+    includes: ['90 manhãs de áudio', 'Uma faixa curta por dia', 'Dias organizados por tema'],
+    original: 1990, total: 1490, result: 'Cupom especial de R$ 5,00', segment: 5,
+    env: 'MANHAS_AUDIO'
+  },
+  {
+    id: 'escada-e-cadeira-firme', name: 'Escada e Cadeira Firme',
+    headline: 'Treine os movimentos que você usa todo dia',
+    description: 'Pratique levantar da cadeira, usar o degrau e carregar compras com apoio.',
+    includes: ['Calendário de 14 dias', 'Fichas de movimentos em pé', 'Progressão com cuidados para joelho e coluna'],
+    original: 2700, total: 1690, result: '40% na roleta + R$ 0,70 no total', segment: 3,
+    env: 'ESCADA_CADEIRA', pdf: 'escada-e-cadeira-firme.pdf'
+  }
+];
+const SIMPLE_WALL = {id:'destrava-30-fichas',name:'Destrava 30, Calendário e Fichas',pdf:'destrava-30-fichas.pdf'};
+
+function daySince(enteredOn, now) {
+  return Math.round((Date.parse(dateLabel.format(now)) - Date.parse(enteredOn)) / 86400000);
+}
+
+function checkoutFor(offer, day, email) {
+  if (process.env.COMMUNITY_CHECKOUT_ENABLED !== 'true' || process.env.COMMUNITY_CHECKOUT_ENFORCES_EXPIRY !== 'true') return null;
+  const configured = process.env['COMMUNITY_CHECKOUT_' + offer.env];
+  if (!configured) return null;
+  const url = new URL(configured);
+  if (url.protocol !== 'https:' || url.hostname !== 'pay.cakto.com.br') return null;
+  url.searchParams.set('email', email);
+  url.searchParams.set('utm_source', 'comunidade');
+  url.searchParams.set('utm_medium', 'area_de_membros');
+  url.searchParams.set('utm_campaign', 'roleta_3_dias');
+  url.searchParams.set('utm_content', 'dia_' + day + '_' + offer.id);
+  return url.href;
+}
+
+function publicOffer(offer) {
+  const {env, pdf, ...visible} = offer;
+  return visible;
+}
+
+async function handle({store, user, path, req, url, send, res, signR2Download, sameOrigin}) {
+  if (store.mode !== 'supabase') return send(res, 503, {error:'Comunidade indisponível agora.'});
+  const action = path.slice('/api/community/'.length);
+  if (action === 'admin') {
+    if (user.role !== 'admin') return send(res, 403, {error:'Acesso reservado.'});
+    if (req.method !== 'GET') return send(res, 405, {error:'Método não permitido.'});
+    const offset = Number(url.searchParams.get('offset') || 0);
+    if (!Number.isSafeInteger(offset) || offset < 0) return send(res, 400, {error:'Página inválida.'});
+    const report = await store.rest('POST', '/rest/v1/rpc/community_report', {p_offset:offset});
+    return send(res, 200, report);
+  }
+  if (user.role !== 'aluna' || user.level < 1) return send(res, 403, {error:'A comunidade é para alunas do Pilates Cristão.'});
+  const method = {state:'GET', join:'POST', spin:'POST', checkout:'POST', material:'GET'}[action];
+  if (!method) return send(res, 404, {error:'Página não encontrada.'});
+  if (req.method !== method) return send(res, 405, {error:'Método não permitido.'});
+  if (method === 'POST' && !sameOrigin) return send(res, 403, {error:'Abra a própria área para tentar novamente.'});
+  const requested = url.searchParams.get('oferta');
+  const state = await store.rest('POST', '/rest/v1/rpc/community_step', {
+    p_user:user.id, p_action:action === 'material' ? 'state' : action, p_offer:requested,
+    p_checkout_enabled:OFFERS.some(offer => offer.id === requested && !!checkoutFor(offer, 1, user.email))
+  });
+  if (state.error) return send(res, 409, {error:state.error});
+  const now = new Date(state.now);
+  const day = state.enteredOn ? daySince(state.enteredOn, now) : null;
+  if (action === 'material') {
+    const key = url.searchParams.get('key');
+    let file;
+    if (state.enteredOn && ['checkin-21-manhas','checklist-da-manha'].includes(key)) file = key + '.pdf';
+    const owned = [...OFFERS,SIMPLE_WALL].find(offer => offer.id === key && state.owned.includes(offer.id));
+    if (owned?.pdf) file = owned.pdf;
+    if (state.enteredOn && key === 'oracao-boas-vindas' && process.env.COMMUNITY_WELCOME_AUDIO === 'true') file = key + '.mp3';
+    const episode = Number(url.searchParams.get('episode'));
+    const available = Number(process.env.COMMUNITY_AUDIO_EPISODES || 0);
+    if (owned?.id === 'manhas-com-deus-audio' && Number.isInteger(episode) && episode >= 1 && episode <= Math.min(available, 90)) {
+      const paidAt = new Date(state.audioPaidAt);
+      if (daySince(dateLabel.format(paidAt), now) >= episode - 1) file = 'manhas-audio/' + String(episode).padStart(2,'0') + '.mp3';
+    }
+    if (!file) return send(res, 404, {error:'Material indisponível.'});
+    const signed = signR2Download('comunidade/' + file, 'GET');
+    if (!signed) return send(res, 503, {error:'Material indisponível agora.'});
+    res.writeHead(307, {Location:signed, 'Cache-Control':'private, no-store', 'Referrer-Policy':'no-referrer'});
+    return res.end();
+  }
+  if (action === 'checkout') {
+    const offer = OFFERS.find(x => x.id === state.checkout);
+    const target = offer && checkoutFor(offer, day, user.email);
+    if (!target) return send(res, 409, {error:'Este checkout ainda não está disponível.'});
+    return send(res, 200, {url:target});
+  }
+  const offer = OFFERS.find(x => x.id === state.spin?.offer && !state.owned.includes(x.id));
+  const audioDays = state.audioPaidAt ? daySince(dateLabel.format(new Date(state.audioPaidAt)), now) + 1 : 0;
+  return send(res, 200, {
+    day, totalDays:OFFERS.length, welcomeAudio:process.env.COMMUNITY_WELCOME_AUDIO === 'true',
+    evening:Number(hourLabel.format(now)) >= 18, spin:state.spin, canSpin:state.canSpin,
+    offer:offer ? {...publicOffer(offer), checkoutReady:!!checkoutFor(offer, day, user.email)} : null,
+    owned:[...OFFERS,SIMPLE_WALL].filter(x => state.owned.includes(x.id)).map(publicOffer),
+    episodes:Math.max(0, Math.min(audioDays, Number(process.env.COMMUNITY_AUDIO_EPISODES) || 0, 90))
+  });
+}
+
+module.exports = {handle, OFFERS, daySince};

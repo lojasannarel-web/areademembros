@@ -1,4 +1,5 @@
 const crypto = require('crypto');
+const {OFFERS: COMMUNITY_OFFERS} = require('./community');
 const TEST_PRODUCT_ID = 'f66304cf-ed1d-46a1-9a1a-8dac1403d020';
 const PRODUCTS = new Map([
   [TEST_PRODUCT_ID,1],
@@ -59,11 +60,25 @@ async function handleEvent(store,req,raw,hashPassword){
     const productId=d?.product?.id;
     if(productId===TEST_PRODUCT_ID ? !testSignature : !productionSignature)continue;
     const level=PRODUCTS.get(productId);
-    if(!level)continue;
+    const communityOffer=COMMUNITY_OFFERS.find(offer => productId && productId===process.env['COMMUNITY_PRODUCT_'+offer.env]);
+    const miniProduct=productId && productId===process.env.COMMUNITY_PRODUCT_DESTRAVA_FICHAS;
+    if(!level&&!communityOffer&&!miniProduct)continue;
     const email=String(d.customer?.email||'').trim().toLowerCase();
     if(!UUID.test(d.id||'')||!/^\S+@\S+\.\S+$/.test(email)||!d.refId || !d.status || (status==='paid' && d.status!=='paid')) return {status:400,body:{error:'pedido inválido'}};
     const timestamp=status==='paid'?d.paidAt:status==='refunded'?d.refundedAt:d.chargedbackAt;
     if(!timestamp || !Number.isFinite(Date.parse(timestamp)))return {status:400,body:{error:'data do evento inválida'}};
+    if(!level){
+      const orderAt=Number.isFinite(Date.parse(d.createdAt))?d.createdAt:null;
+      const linked=await store.rest('POST','/rest/v1/rpc/community_apply_order',{
+        p_id:d.id,p_email:email,p_offer:communityOffer?.id||'destrava-30-fichas',
+        p_origin:d.parent_order||miniProduct?'upsell':'community',
+        p_status:status,p_event_at:timestamp,p_order_at:orderAt,
+        p_amount:Number.isFinite(d.amount)?d.amount:null
+      });
+      if(!linked)return {status:409,body:{error:'conta de aluna ainda não localizada'}};
+      processed++;
+      continue;
+    }
     const result=await store.rest('POST','/rest/v1/rpc/apply_cakto_order',{
       p_id:d.id,p_email:email,p_name:String(d.customer?.name||'Aluna').slice(0,255),
       p_password_hash:hashPassword(crypto.randomBytes(32).toString('hex')),p_level:level,p_status:status,

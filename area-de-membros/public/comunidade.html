@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Comunidade · Pilates Cristão</title>
+<style>
+  :root{font:19px/1.5 Georgia,serif;color:#39251a;background:#fcf4e8}
+  *{box-sizing:border-box}body{margin:0}
+  main{width:min(100% - 30px,690px);margin:auto;padding:22px 0 44px}
+  header{margin-bottom:25px}h1,h2,h3,p{margin:0 0 .65em}h1{font-size:clamp(36px,7vw,54px);line-height:1.08}h2{font-size:29px;line-height:1.15}
+  section,article{background:#fffaf3;border:1px solid #e9d5bd;border-radius:22px;padding:clamp(17px,4vw,27px);margin:0 0 16px}
+  a{color:#874025;text-underline-offset:3px}.back{display:inline-block;padding:10px 0;margin-bottom:14px}
+  button,.button{display:block;border:0;border-radius:14px;padding:13px 16px;min-height:53px;width:100%;font:700 19px/1.3 Georgia,serif;text-align:center;background:#943f24;color:white;text-decoration:none;cursor:pointer;margin:8px 0}
+  button:disabled{cursor:default;opacity:.65}button:focus-visible,a:focus-visible{outline:3px solid #2b5c44;outline-offset:4px}
+  .soft{background:#f4e4d1;color:#682f1e}.brand{color:#824329;font-weight:700;margin-bottom:4px}
+  .calendar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;list-style:none;padding:0}
+  .calendar li{border-radius:13px;padding:9px 3px;background:#efe3d1;text-align:center}
+  .calendar .today{background:#315941;color:#fff;font-weight:700}
+  .calendar small{display:block;font:15px/1.25 Georgia,serif}.wheel-wrap{position:relative;width:min(83vw,300px);margin:22px auto}
+  .arrow{position:absolute;top:-9px;left:calc(50% - 13px);z-index:1;border-left:13px solid transparent;border-right:13px solid transparent;border-top:24px solid #39251a}
+  .wheel{width:100%;aspect-ratio:1;position:relative;border-radius:50%;border:7px solid #e9d5bd;
+    background:conic-gradient(from -30deg,#f9dca5 0 60deg,#eac2ab 60deg 120deg,#bcd1ad 120deg 180deg,#f9dca5 180deg 240deg,#eac2ab 240deg 300deg,#bcd1ad 300deg);
+    transition:transform 2s cubic-bezier(.14,.61,.23,1)}
+  .wheel span{position:absolute;left:50%;top:50%;width:90px;text-align:center;font-size:clamp(12px,4vw,16px);font-weight:700;line-height:1.05}
+  .total{font-weight:700;font-size:40px;display:block;color:#315941}.meta{color:#624c3c;font-size:17px}
+  #status{color:#822a20}ul{padding-left:23px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:7px;border-bottom:1px solid #e9d5bd}
+  audio{width:100%;margin-bottom:8px}details{padding:8px 0}summary{cursor:pointer}
+  @media(prefers-reduced-motion:reduce){.wheel{transition:none}}
+</style>
+<main>
+  <header>
+    <a href="/" class="back">‹ Voltar à área de membros</a>
+    <p class="brand">Pilates Cristão</p>
+    <h1>Comunidade</h1>
+  </header>
+  <p id="status" role="status" aria-live="polite"></p>
+  <div id="content" aria-busy="true"></div>
+</main>
+<script src="/comunidade.js" defer></script>
+</html>
