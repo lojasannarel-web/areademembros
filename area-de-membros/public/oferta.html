@@ -2,42 +2,105 @@
 <title>Desafio Pilates Cristão | 21 manhãs na parede de casa</title>
 <meta name="description" content="Pilates Cristão em pé, na parede da sua casa, poucos minutos por manhã. Sem descer no chão, sem academia, sem aparelho.">
 <style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:18px/1.5 Arial,sans-serif;color:#222;background:#fff}main{max-width:560px;margin:auto;padding:16px 16px 110px}h1{font-size:34px;line-height:1.1;text-align:center;margin:18px 0 10px}h2{font-size:28px;line-height:1.15;margin:38px 0 12px}h3{margin:8px 0}p{margin:10px 0}.sub{text-align:center;font-size:20px}.center{text-align:center}.small{font-size:15px;color:#555}.vsl{position:relative;background:#111;border-radius:8px;overflow:hidden;aspect-ratio:9/12}.vsl img{width:100%;height:100%;object-fit:cover;object-position:center 20%;opacity:.92}.play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:#c0392b;color:#fff;font-size:34px;cursor:pointer}.btn{display:block;text-align:center;background:#1e8e3e;color:#fff;text-decoration:none;font-weight:bold;font-size:20px;padding:18px 12px;border-radius:8px;margin:14px 0}.btn.red{background:#c0392b}.box{border:2px solid #ddd;border-radius:8px;padding:16px;margin:14px 0}.warn{background:#fff3f3;border-color:#e5a3a3}.good{background:#f2fff5;border-color:#9fd3ae}.price{font-size:38px;font-weight:bold}.old{text-decoration:line-through;color:#777}.carousel{display:flex;gap:12px;overflow-x:auto;padding:8px 2px 16px;scroll-snap-type:x mandatory}.item{flex:0 0 150px;scroll-snap-align:start}.item img{width:150px;height:200px;object-fit:cover;border-radius:6px;background:#eee}.item b{display:block;margin-top:6px}.testi{border-top:1px solid #ddd;padding:16px 0}.testi img{width:72px;height:72px;border-radius:50%;object-fit:cover;float:left;margin:0 12px 8px 0}.stars{color:#e6a817}.faq{border-top:1px solid #ddd;padding:12px 0}.anchor{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid #ddd;padding:10px 16px;z-index:9}.anchor a{max-width:528px;margin:auto}.steps li{margin:14px 0}.tag{display:inline-block;background:#c0392b;color:#fff;font-weight:bold;padding:4px 10px;border-radius:20px}img.mock{width:100%;border-radius:8px}
+*{box-sizing:border-box}
+:root{--wine:#682536;--rose:#a33d30;--paper:#fffaf2;--leaf:#14563f;--line:#e3cfc0}
+body{margin:0;background:var(--paper);color:#362b27;font:19px/1.55 Arial,sans-serif}
+section{padding:clamp(42px,6vw,78px) max(5vw,(100% - 680px)/2)}
+h1,h2,h3{font: bold clamp(32px,5vw,44px)/1.1 Georgia,serif;color:var(--wine);letter-spacing:-.035em;margin:0 0 22px;text-wrap:balance}
+p{margin:14px 0}p:last-child{margin-bottom:0}
+.hero,.close,.plans,.compare .good{text-align:center}
+.hero{padding-top:20px;background:#faecdf}
+.hero p:first-child{display:flex;align-items:center;gap:14px;font:20px Georgia;color:var(--wine);margin:0 auto 20px}
+.hero p:first-child:before,.hero p:first-child:after{content:"";height:1px;flex:1;background:#ce9c83}
+h1{font-size:clamp(35px,9vw,54px);margin-bottom:14px}
+em{display:block;color:var(--rose)}
+.sub{line-height:1.42;text-wrap:pretty}.sub b{display:block}
+.vsl{position:relative;overflow:hidden;border-radius:90px 90px 16px 16px;max-width:408px;margin:22px auto 0;aspect-ratio:1.12;background:#e5cab6}
+.vsl img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
+.vsl:has(video){aspect-ratio:9/16;border-radius:14px;background:black}
+.play{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);border:3px solid white;background:var(--wine);color:white;font-size:30px;border-radius:50%;width:72px;height:72px;cursor:pointer;padding:0 0 0 5px}
+.small{font-size:17px;line-height:1.42;margin:10px 0}
+.btn{display:flex;justify-content:center;align-items:center;min-height:62px;background:var(--leaf);color:white;font:bold 18px/1.3 Arial;text-decoration:none;padding:15px 12px;border-radius:12px;text-wrap:balance;margin:18px auto 0;max-width:470px;box-shadow:0 3px #0a3829}
+.btn:hover{background:#093a2b}
+.warn{border-left:4px solid var(--rose);padding:6px 0 6px 19px;margin:26px 0}
+ul{padding-left:20px;margin-bottom:0}li{margin:10px 0}li::marker{color:var(--rose)}
+.bio,.close{background:var(--wine);color:white}
+.bio h2,.close h2{color:#ffe1bc}
+.bio img{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:center 12%;margin-bottom:16px}
+.compare .good{background:#f6e5d5;padding:18px;border-radius:16px;margin-top:25px}
+.price{font:bold 52px/1.05 Georgia;color:var(--leaf);letter-spacing:-.04em;margin:6px 0}
+.price span{display:block;letter-spacing:0;font: bold 20px Arial}
+.how,.reviews{background:#f6e7da}
+.steps{list-style:none;padding:0;counter-reset:step}
+.steps li{position:relative;padding:18px 0 18px 62px;border-top:1px solid #ceb6a3;counter-increment:step}
+.steps li:before{position:absolute;left:0;content:counter(step,decimal-leading-zero);color:var(--rose);font:italic 34px Georgia}
+.steps b,.faq b{display:block;font-size:21px;color:var(--wine)}
+.mock{display:block;width:100%;max-height:460px;object-fit:contain}
+.carousel{display:flex;overflow:auto;gap:18px;scroll-snap-type:x mandatory;padding:14px 0}
+.item{flex:0 0 192px;scroll-snap-align:start;font-size:17px;text-align:center}
+.item img{width:100%;height:265px;object-fit:contain;display:block;margin-bottom:12px}
+.plans{background:#f1ded0;padding-inline:max(4vw,(100% - 560px)/2)}
+#oferta{scroll-margin-top:18px;margin-bottom:6px}
+.plans h2+p{margin:0 0 22px}
+.plans .box{background:white;padding:22px 5%;border-radius:20px;margin-top:22px}
+.plans .good{border:3px solid var(--leaf);padding-top:0;overflow:hidden}
+.tag{display:block;background:var(--leaf);color:white;margin:0 -7% 20px;padding:10px;font-weight:bold;letter-spacing:.05em;font-size:16px}
+h3{margin:0;font-size:32px}
+.plans .box p{line-height:1.4;margin:10px 0}
+.plans .box .price{line-height:1;margin:0}
+.plans h3+p{text-align:left;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.plans .box:last-child{background:transparent;padding-bottom:0}
+.plans .box:last-child p{text-align:center;border:0}
+.old{text-decoration:line-through}
+#buy-basic{color:var(--leaf);background:white;border:2px solid;box-shadow:none}
+.testi,.faq{padding:24px 0;border-top:1px solid #c9af9f}
+.testi img{float:left;width:64px;height:64px;object-fit:cover;border-radius:50%;margin-right:16px}
+.stars{color:#944508}.testi p{clear:both;font:22px/1.5 Georgia}
+.close .btn{background:#ffdfac;color:#50212b;box-shadow:0 3px #cd9667}
+.anchor{position:fixed;bottom:0;width:100%;background:white;padding:8px 4vw max(10px,env(safe-area-inset-bottom));box-shadow:0 -3px 15px #44221118}
+.anchor .btn{margin:auto;font-size:17px;min-height:56px;padding:10px}
+html{scroll-padding-bottom:96px}
+@media(min-width:950px){.hero{display:grid;grid-template-columns:1.25fr 1fr;column-gap:50px;align-content:center;padding:65px max(5vw,(100% - 1100px)/2)}.hero>*{grid-column:1}.hero .vsl{grid-column:2;grid-row:1/6;width:100%;aspect-ratio:4/5;margin:auto}.hero .vsl+p{grid-column:2;grid-row:6}.hero .btn{grid-row:4}.hero p:first-child{width:100%}.hero .btn+p{grid-row:5}.hero .vsl:has(video){aspect-ratio:9/16}}
 </style></head><body><main>
-<!-- 1 HERO -->
+<!-- 1 HERO --><section class="hero">
 <p class="center"><b>🌺 Desafio Pilates Cristão</b></p>
-<h1>Seu corpo não está acabado. Ele pode destravar.</h1>
+<h1>Seu corpo não está acabado. <em>Ele pode destravar.</em></h1>
 <p class="sub">21 manhãs de Pilates Cristão em pé, na parede da sua casa, poucos minutos por dia. <b>Sem descer no chão, sem academia, sem aparelho.</b></p>
 <div class="vsl" id="vsl-slot"><img src="/api/quiz-image?name=eliana-capa-vsl" alt="Eliana, especialista em Pilates de Parede"><button class="play" id="vsl-play" aria-label="Assistir ao vídeo">▶</button></div>
 <p class="center small">Eliana explica em poucos minutos 👇</p>
 <a class="btn" href="#oferta">QUERO COMEÇAR MINHAS 21 MANHÃS 👉</a>
 <p class="center small">Pagamento único. Garantia de 30 dias.</p>
 
-<!-- 2 PROBLEMA -->
+</section>
+<!-- 2 PROBLEMA --><section class="problem">
 <h2>Você não está ficando velha. Seu corpo foi travando.</h2>
 <p>Você senta na beira da cama, coloca o pé no chão e já sente o corpo pesado. Levanta segurando nos móveis. O joelho reclama na escada. A coluna acorda dura. Você evita sair, evita foto, ajeita a blusa larga no espelho e desvia o olhar.</p>
 <p><b>E o pior:</b> você foi se acostumando. Foi chamando de idade. Foi deixando pra depois, porque cuidou da casa, dos filhos, de todo mundo, e quase nada de você.</p>
 <div class="box warn"><b>Reconhece alguma dessas?</b><ul><li>Dor ao levantar da cama ou da cadeira</li><li>Joelho e coluna reclamando todo dia</li><li>Acorda cansada, sem disposição</li><li>Não se reconhece mais no espelho</li><li>Quer cuidar do corpo sem deixar Deus de lado</li></ul></div>
 <p>Isso tem nome: <b>corpo travado</b>. Não é falta de força de vontade. Não é preguiça. E corpo travado destrava com movimento leve, com apoio, no seu ritmo.</p>
 
-<!-- 3 AUTORIDADE -->
-<h2>Quem vai te guiar</h2>
+</section>
+<!-- 3 AUTORIDADE --><section class="bio">
+<img src="/api/quiz-image?name=eliana-capa-vsl" alt=""><h2>Quem vai te guiar</h2>
 <p><b>Eliana, especialista em Pilates de Parede há mais de 8 anos.</b></p>
 <p>Ela trabalha com mulheres que cuidaram de todo mundo a vida inteira e foram se deixando por último. Mulheres que não querem academia, não querem descer no chão e não querem exercício de mulher de vinte anos.</p>
 <p>O método dela é simples: parede da sua casa como apoio, poucos minutos por manhã, versículo e oração junto do movimento.</p>
 
-<!-- 4 ANCORAGEM -->
+</section>
+<!-- 4 ANCORAGEM --><section class="compare">
 <h2>Quanto custa tentar do jeito caro?</h2>
 <p>Academia todo mês, deslocamento, roupa, vergonha de entrar e não acompanhar. Pilates em estúdio, mensalidade alta e horário marcado. Aplicativo com assinatura que renova e você nem percebe.</p>
 <p>E no fim, muita mulher paga caro e continua travada, porque o exercício não foi feito pra idade dela, nem pra rotina dela.</p>
 <div class="box good"><p>Aqui não tem mensalidade. Não tem assinatura. Não tem aparelho.</p><p class="price">R$19,90 <span class="small">ou R$24,90 a completa</span></p><p><b>Pagamento único, acesso para sempre.</b> Menos que uma pizza, pra cuidar do corpo e começar o dia com Deus por 21 manhãs.</p></div>
 
-<!-- 5 PRODUTO EM 3 PASSOS -->
+</section>
+<!-- 5 PRODUTO EM 3 PASSOS --><section class="how">
 <h2>Funciona em 3 passos</h2>
 <ol class="steps"><li><b>Encoste na parede.</b> A parede da sua casa te apoia. Em pé, sem chão e sem aparelho.</li><li><b>Aperte o play.</b> Poucos minutos por manhã, no seu ritmo, por 21 manhãs guiadas.</li><li><b>Comece o dia com Deus.</b> Versículo e oração curta junto do movimento, toda manhã.</li></ol>
 <p><b>45 aulas em vídeo, mais de 10 horas</b> para assistir no celular, no seu horário.</p>
 
-<!-- 6 CONTEÚDO -->
+</section>
+<!-- 6 CONTEÚDO --><section class="content">
 <h2>Olha tudo que você recebe</h2>
 <img class="mock" src="/api/quiz-image?name=mockup-produto-celular-web" alt="Celular com a área do Desafio Pilates Cristão">
 <p class="small">Arraste pro lado 👉</p>
@@ -56,20 +119,23 @@
 <div class="item"><img src="/api/quiz-image?name=capa-oracoes-familia" alt="Orações pela Família"><b>Orações pela Família</b>Ore por quem você ama</div>
 </div>
 
-<!-- 7 CARD OFERTA -->
+</section>
+<!-- 7 CARD OFERTA --><section class="plans">
 <h2 id="oferta">Escolha o seu plano</h2>
 <p>Pagamento único. Sem assinatura.</p>
 <div class="box good"><span class="tag">⭐ MAIS ESCOLHIDA</span><h3>Oferta Completa</h3><p><b>Só R$5 a mais</b> que a Básica. Tudo da Básica, mais Aperta o Play, SOS Joelho e Coluna, Destrava Coluna, Pernas Firmes, Barriga Leve, Devocional 365 e Orações pela Família.</p><p>Tudo isso vale <span class="old">R$743,00</span></p><p class="price">R$24,90</p><p>Pagamento único, acesso para sempre.</p><a class="btn" id="buy-complete" href="https://pay.cakto.com.br/34oka5e">QUERO A COMPLETA 👉</a><p class="small">Pix ou cartão. Acesso no seu Gmail. 🛡️ 30 dias de garantia, devolvo o valor inteiro.</p></div>
 <div class="box"><h3>Oferta Básica</h3><p>Desafio Pilates Cristão, Destrava 21, Biblioteca de Movimentos na Parede, Mapa das 21 Manhãs, Manhãs com Deus e mais de 10 horas de aulas em vídeo.</p><p>Tudo isso vale <span class="old">R$448,00</span></p><p class="price">R$19,90</p><p>Pagamento único, acesso para sempre.</p><a class="btn" id="buy-basic" href="https://pay.cakto.com.br/9mkb4h3">QUERO A BÁSICA 👉</a><p class="small">Pix ou cartão. Acesso no seu Gmail. 🛡️ 30 dias de garantia, devolvo o valor inteiro.</p></div>
 <div class="box"><h3>🛡️ 30 dias de garantia</h3><p>Não percebeu mudança? <b>Devolvo o valor inteiro.</b> O risco é meu, não seu.</p></div>
 
-<!-- 8 RESULTADOS -->
+</section>
+<!-- 8 RESULTADOS --><section class="reviews">
 <h2>Quem já começou, conta</h2>
 <div class="testi"><img src="/api/quiz-image?name=depoimento-01-marcia" alt="Márcia"><b>Márcia, 54 anos</b><div class="stars">★★★★★</div><p>“Na primeira semana, separei um tempinho antes do café para me movimentar e orar. Aos poucos, levantei da cama com mais facilidade e comecei o dia com calma.”</p></div>
 <div class="testi"><img src="/api/quiz-image?name=depoimento-02-rosangela" alt="Rosângela"><b>Rosângela, 62 anos</b><div class="stars">★★★★★</div><p>“O joelho reclamava na escada. Fui fazendo os movimentos com a parede de apoio, no meu ritmo, e comecei a encarar os degraus com mais confiança.”</p></div>
 <div class="testi"><img src="/api/quiz-image?name=depoimento-03-sandra" alt="Sandra"><b>Sandra, 49 anos</b><div class="stars">★★★★★</div><p>“Eu cuidava de todo mundo e deixava meu cuidado para depois. Separei alguns minutos para movimento e oração e passei a começar a manhã mais animada.”</p></div>
 
-<!-- 9 FAQ -->
+</section>
+<!-- 9 FAQ --><section class="questions">
 <h2>Perguntas de quem vai começar</h2>
 <div class="faq"><b>E se eu não conseguir acompanhar, nunca fiz Pilates?</b><p>É justamente pra você. Tudo em pé, com apoio da parede, poucos minutos, no seu ritmo. Você não desce no chão, não usa aparelho e pode pausar a aula quando quiser.</p></div>
 <div class="faq"><b>Preciso descer no chão?</b><p>Não. Tudo em pé, com apoio.</p></div>
@@ -77,12 +143,13 @@
 <div class="faq"><b>É assinatura? Vou pagar todo mês?</b><p>Não. Pagamento único, acesso para sempre.</p></div>
 <div class="faq"><b>E se não for para mim?</b><p>Você tem 30 dias de garantia. Devolvo o valor inteiro.</p></div>
 
-<!-- 10 BOTÃO ÂNCORA -->
+</section>
+<!-- 10 BOTÃO ÂNCORA --><section class="close">
 <h2>A gente se vê na sua primeira manhã 🌺</h2>
 <p>Escolha a Completa por só R$5 a mais, ou comece pela Básica. Pagamento único, acesso para sempre e 30 dias de garantia.</p>
 <a class="btn red" href="#oferta">QUERO COMEÇAR AGORA 👉</a>
-</main>
-<div class="anchor"><a class="btn" href="#oferta">QUERO COMEÇAR MINHAS 21 MANHÃS 👉</a></div>
+</section></main>
+<div class="anchor" hidden><a class="btn" href="#oferta">QUERO COMEÇAR MINHAS 21 MANHÃS 👉</a></div>
 <script>
 const CONFIG={pixel:"2327705491416939",vslUrl:"",checkout:{basic:"https://pay.cakto.com.br/9mkb4h3",complete:"https://pay.cakto.com.br/34oka5e"}};
 const KEYS=["utm_source","utm_medium","utm_campaign","utm_term","utm_content","src","sck","fbclid"];
@@ -112,4 +179,15 @@ document.getElementById("vsl-play").addEventListener("click",()=>{
   }
 });
 </script>
-</body></html>
+<script>
+const bar=document.querySelector('.anchor');
+function updateBar(){
+ const plans=document.querySelector('.plans').getBoundingClientRect();
+ bar.hidden=document.querySelector('.hero').getBoundingClientRect().bottom>0 ||
+ (plans.top<innerHeight && plans.bottom>0) || document.querySelector('.close').getBoundingClientRect().top<innerHeight;
+}
+addEventListener('scroll',updateBar,{passive:true});
+addEventListener('resize',updateBar);
+addEventListener('load',updateBar);
+updateBar();
+</script></body></html>
