@@ -24,7 +24,7 @@ const OFFERS = [
     headline: 'Treine os movimentos que você usa todo dia',
     description: 'Pratique levantar da cadeira, usar o degrau e carregar compras com apoio.',
     includes: ['Calendário de 14 dias', 'Fichas de movimentos em pé', 'Progressão com cuidados para joelho e coluna'],
-    original: 2700, total: 1690, result: '40% na roleta + R$ 0,70 no total', segment: 3,
+    original: 2700, total: 1690, result: 'A roleta parou no setor 40%', savings: 'Economia no preço final de R$ 10,10 (37,4%).', segment: 3,
     env: 'ESCADA_CADEIRA', pdf: 'escada-e-cadeira-firme.pdf'
   }
 ];

@@ -96,6 +96,7 @@ function renderOffer(state) {
   node('p',offer.result,el,'brand');
   node('del',money.format(offer.original/100),el);
   node('strong',money.format(offer.total/100),el,'total');
+  if(offer.savings) node('p',offer.savings,el,'meta');
   node('p','Pagamento único. O desconto termina à meia-noite, no horário de Brasília.',el,'meta');
   node('p','Prazo de 7 dias para solicitar reembolso após a compra.',el,'meta');
   const fields={offer:offer.id,day:state.day,value:offer.total/100,currency:'BRL',utm_source:'comunidade',utm_content:'dia_'+state.day+'_'+offer.id};
