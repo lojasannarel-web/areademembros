@@ -12,7 +12,7 @@
   .brand{font-weight:700;color:#843d24}.total{color:#315941;font-size:38px;font-weight:700;margin-bottom:.3em}
   button{border:0;border-radius:14px;padding:15px;width:100%;min-height:54px;background:#943f24;color:#fff;font:700 20px Georgia,serif;opacity:.65}
   a{display:block;padding:14px 0;color:#674a39;text-align:center}
-  .meta{font-size:17px}.menu a{text-align:left}
+  .meta{font-size:17px}.menu a{text-align:left}del{color:#674a39}
 </style>
 <main>
   <p class="brand">Pilates Cristão · Pós-compra</p>
@@ -20,12 +20,12 @@
 </main>
 <script>
 const flows={
-  'basica-completa':{name:'Complete seu acesso ao Pilates Cristão',body:'Abra os níveis 2 e 3, as aulas e os complementos incluídos no acesso Completa.',price:'9,90',next:'basica-complementos'},
+  'basica-completa':{name:'Complete seu acesso ao Pilates Cristão',body:'Abra os níveis 2 e 3, as aulas e os complementos incluídos no acesso Completa.',price:'9,90',comparison:'Acesso Completa na compra inicial · R$ 24,90',next:'basica-complementos'},
   'basica-complementos':{name:'Receba dois materiais de apoio',body:'Aperta o Play guia os exercícios. SOS Joelho e Coluna oferece fichas para consultar durante a prática.',price:'9,90',next:'basica-destrava'},
-  'basica-destrava':{name:'Continue por mais 30 manhãs',body:'Destrava 30 traz um calendário, fichas de movimentos em pé na parede e uma progressão para seguir no seu ritmo.',price:'18,90'},
-  'completa-destrava':{name:'Continue por mais 30 manhãs',body:'Destrava 30 traz um calendário, fichas de movimentos em pé na parede e uma progressão para seguir no seu ritmo.',price:'18,90',next:'completa-fichas'},
-  'completa-fichas':{name:'Fique com o calendário e as fichas',body:'Leve a versão enxuta do Destrava 30 com o calendário e as fichas dos exercícios na parede.',price:'14,90',next:'completa-audio'},
-  'completa-audio':{name:'Ouça uma oração curta a cada manhã',body:'Manhãs com Deus em Áudio reúne 90 dias de versículo, oração e uma frase para levar com você.',price:'14,90'}
+  'basica-destrava':{name:'Continue por mais 30 manhãs',body:'Destrava 30 traz um calendário, fichas de movimentos em pé na parede e uma progressão para seguir no seu ritmo.',price:'18,90',original:'27,00'},
+  'completa-destrava':{name:'Continue por mais 30 manhãs',body:'Destrava 30 traz um calendário, fichas de movimentos em pé na parede e uma progressão para seguir no seu ritmo.',price:'18,90',original:'27,00',next:'completa-fichas'},
+  'completa-fichas':{name:'Fique com o calendário e as fichas',body:'Leve a versão enxuta do Destrava 30 com o calendário e as fichas dos exercícios na parede.',price:'14,90',comparison:'Programa completo Destrava 30 · R$ 27,00',next:'completa-audio'},
+  'completa-audio':{name:'Ouça uma oração curta a cada manhã',body:'Manhãs com Deus em Áudio reúne 90 dias de versículo, oração e uma frase para levar com você.',price:'14,90',original:'19,90'}
 };
 const card=document.querySelector('#card');
 const route=new URLSearchParams(location.search).get('etapa');
@@ -44,6 +44,8 @@ function link(text,step) {
 if(current){
   add('h1',current.name);
   add('p',current.body);
+  if(current.original) add('del','R$ '+current.original);
+  if(current.comparison) add('p',current.comparison,'meta');
   add('p','R$ '+current.price,'total');
   add('p','Pagamento único. Prazo de 7 dias para solicitar reembolso após a compra.','meta');
   const accept=add('button','Quero adicionar por R$ '+current.price);

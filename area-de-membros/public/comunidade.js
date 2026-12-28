@@ -77,8 +77,8 @@ function wheel(parent,current) {
   return disk;
 }
 function renderOffer(state) {
-  const offer=state.offer;
-  if(!offer||offer.id!==params.get('oferta')){
+  const offer=state.catalog.find(item=>item.id===params.get('oferta'));
+  if(!offer){
     const el=box('Oferta indisponível');
     node('p','Veja na comunidade se a roleta de hoje está liberada.',el);
     link(el,'Abrir comunidade','/comunidade.html');
@@ -87,40 +87,61 @@ function renderOffer(state) {
   document.title=offer.name+' · Pilates Cristão';
   const el=box(offer.headline);
   const photo=node('img',null,el,'cover');
-  photo.src='/comunidade-'+offer.id+'.jpg';
+  photo.src='/comunidade-'+offer.cover+'.jpg';
   photo.alt='';
   node('p',offer.description,el);
   node('h3','O que você recebe',el);
   const list=node('ul',null,el);
   offer.includes.forEach(item=>node('li',item,list));
-  node('p',offer.result,el,'brand');
-  node('del',money.format(offer.original/100),el);
-  node('strong',money.format(offer.total/100),el,'total');
+  if(offer.owned){
+    node('p','Liberado para você',el,'brand');
+    ownedMaterial(el,offer,state.episodes);
+    link(el,'Voltar aos materiais extras','/comunidade.html?modulo=extras');
+    return;
+  }
+  if(offer.promotional){
+    node('p',offer.result,el,'brand');
+    node('del',money.format(offer.original/100),el);
+  }
+  if(offer.comparison){
+    node('p','Valor da edição enxuta',el,'brand');
+    node('p','O '+offer.comparison.name+' custa '+money.format(offer.comparison.price/100)+'.',el,'meta');
+  }
+  node('strong',money.format(offer.price/100),el,'total');
   if(offer.savings) node('p',offer.savings,el,'meta');
-  node('p','Pagamento único. O desconto termina à meia-noite, no horário de Brasília.',el,'meta');
+  if(offer.promotional) node('p','Seu desconto termina à meia-noite, no horário de Brasília.',el,'meta');
+  else if(offer.mode==='trail') node('p','O desconto aparece aqui quando esta oferta é liberada na sua trilha.',el,'meta');
+  else node('p','Disponível no pós-compra da oferta Completa.',el,'meta');
   node('p','Prazo de 7 dias para solicitar reembolso após a compra.',el,'meta');
-  const fields={offer:offer.id,day:state.day,value:offer.total/100,currency:'BRL',utm_source:'comunidade',utm_content:'dia_'+state.day+'_'+offer.id};
-  startPixel();
-  pixel('CommunityOfferView',fields);
-  if(!offer.checkoutReady) {
-    node('p','O checkout desta oferta ainda está indisponível.',el);
-  } else {
-    button(el,'Ir para o pagamento',async()=>{
-      const result=await request('checkout','POST','?oferta='+encodeURIComponent(offer.id));
-      pixel('CommunityCheckoutClick',fields);
+  if(offer.promotional){
+    const fields={offer:offer.id,day:state.day,value:offer.price/100,currency:'BRL',utm_source:'comunidade',utm_content:'dia_'+state.day+'_'+offer.id};
+    startPixel();
+    pixel('CommunityOfferView',fields);
+    if(!offer.checkoutReady) node('p','O checkout desta oferta ainda está indisponível.',el);
+    else {
+      button(el,'Ir para o pagamento',async()=>{
+        const result=await request('checkout','POST','?oferta='+encodeURIComponent(offer.id));
+        pixel('CommunityCheckoutClick',fields);
+        location.assign(result.url);
+      });
+    }
+  } else if(offer.checkoutReady){
+    button(el,'Comprar por '+money.format(offer.price/100),async()=>{
+      const result=await request('catalog-checkout','POST','?oferta='+encodeURIComponent(offer.id));
       location.assign(result.url);
     });
   }
-  link(el,'Voltar à comunidade','/comunidade.html');
+  link(el,'Voltar aos materiais extras','/comunidade.html?modulo=extras');
 }
 function render(state) {
   content.replaceChildren();
   if(params.has('oferta')) return renderOffer(state);
+  if(params.get('modulo')==='extras') return renderExtras(state);
   if(state.day===null){
     const el=box('Bem-vinda, minha irmã');
     node('p','Aqui você não caminha sozinha. Entre para abrir o Kit Boas-Vindas. Amanhã cedo chega sua primeira roleta.',el);
     button(el,'Entrar na comunidade',async()=>render(await request('join','POST')));
-    if(state.owned.length) ownedMaterials(state);
+    link(el,'Ver materiais extras','/comunidade.html?modulo=extras');
     return;
   }
   const welcome=box('Kit Boas-Vindas');
@@ -129,13 +150,15 @@ function render(state) {
   cta('checklist-da-manha','Checklist da manhã',welcome);
   if(state.welcomeAudio) cta('oracao-boas-vindas','Ouvir oração de boas-vindas',welcome);
   else node('p','Oração de boas-vindas em preparação.',welcome,'meta');
-  const calendar=box('Suas três manhãs');
+  link(welcome,'Ver materiais extras','/comunidade.html?modulo=extras');
+  const calendar=box('Sua trilha de 7 dias');
   const days=node('ol',null,calendar,'calendar');
   for(let i=1;i<=state.totalDays;i++){
     const selected=i===state.day;
     const day=node('li','Dia '+i,days,selected?'today':'');
     if(selected) day.setAttribute('aria-current','date');
-    node('small',selected?'Hoje':i<state.day?'Passou':'Em breve',day);
+    const dateStatus=selected?'Hoje':i<state.day?'Passou':'Em breve';
+    node('small',i>state.scheduledDays?(selected?'Hoje · Em preparação':'Em preparação'):dateStatus,day);
   }
   if(state.day>0&&state.day<=state.totalDays){
     const el=box('Roleta de hoje');
@@ -159,30 +182,58 @@ function render(state) {
       node('p',state.evening?'O desconto de hoje termina à meia-noite.':'Seu desconto de hoje está liberado.',el);
       link(el,'Ver oferta de '+money.format(state.offer.total/100),'/comunidade.html?oferta='+state.offer.id,'button');
     } else {
-      node('p',state.spin?'O giro de hoje já foi usado.':'Você já tem os materiais disponíveis para hoje.',el);
+      node('p',state.day>state.scheduledDays?'A oferta deste dia está em preparação.':state.spin?'O giro de hoje já foi usado.':'Não há uma oferta para girar hoje.',el);
     }
   }
-  ownedMaterials(state);
 }
-function ownedMaterials(state) {
-  if(!state.owned.length) return;
-  const owned=box('Suas compras');
-  state.owned.forEach(item=>{
-    node('h3',item.name,owned);
-    if(item.id!=='manhas-com-deus-audio') return cta(item.id,'Abrir material',owned);
-    if(!state.episodes) return node('p','Os áudios estão em preparação.',owned);
-    for(let i=1;i<=state.episodes;i++){
-      const part=node('details',null,owned);
-      node('summary','Manhã '+i,part);
-      part.addEventListener('toggle',()=>{
-        if(!part.open||part.querySelector('audio')) return;
-        const audio=node('audio',null,part);
-        audio.controls=true;
-        audio.preload='none';
-        audio.src='/api/community/material?key=manhas-com-deus-audio&episode='+i;
-      });
+function renderExtras(state) {
+  const heading=node('header',null,content);
+  link(heading,'‹ Voltar à comunidade','/comunidade.html','back');
+  node('h2','Materiais extras',heading);
+  const cards=node('div',null,content,'extras');
+  for(const item of state.catalog){
+    const card=node('article',null,cards,'extra');
+    const photo=node('img',null,card,'cover');
+    photo.src='/comunidade-'+item.cover+'.jpg';
+    photo.alt='';
+    const status=node('div',null,card,'extra-status'+(item.owned?' is-owned':''));
+    const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    icon.setAttribute('viewBox','0 0 24 24');
+    icon.setAttribute('aria-hidden','true');
+    const shape=document.createElementNS('http://www.w3.org/2000/svg','path');
+    shape.setAttribute('d',item.owned?'M5 12l4 4L19 6':'M7 11V8a5 5 0 0110 0v3M5 11h14v10H5z');
+    icon.append(shape);
+    status.append(icon,document.createTextNode(item.owned?'Liberado':'Bloqueado'));
+    node('h3',item.name,card);
+    node('p',item.description,card,'meta');
+    if(!item.owned){
+      if(item.promotional){
+        const price=node('p',null,card,'extra-price');
+        node('del',money.format(item.original/100),price);
+        node('strong',money.format(item.price/100),price);
+        node('p','Seu desconto de hoje',card,'meta');
+      } else {
+        node('strong',money.format(item.price/100),card,'extra-price');
+        if(item.comparison) node('p',item.comparison.name+' · '+money.format(item.comparison.price/100),card,'meta');
+      }
     }
-  });
+    link(card,item.owned?'Abrir material':'Ver detalhes','/comunidade.html?oferta='+encodeURIComponent(item.id),item.owned?'button':'button soft');
+  }
+}
+function ownedMaterial(parent,item,episodes) {
+  if(item.id!=='manhas-com-deus-audio') return cta(item.id,'Abrir material',parent);
+  if(!episodes) return node('p','Os áudios estão em preparação.',parent);
+  for(let i=1;i<=episodes;i++){
+    const part=node('details',null,parent);
+    node('summary','Manhã '+i,part);
+    part.addEventListener('toggle',()=>{
+      if(!part.open||part.querySelector('audio')) return;
+      const audio=node('audio',null,part);
+      audio.controls=true;
+      audio.preload='none';
+      audio.src='/api/community/material?key=manhas-com-deus-audio&episode='+i;
+    });
+  }
 }
 function table(parent,headers,rows) {
   const el=node('table',null,node('div',null,parent,'table-wrap'));

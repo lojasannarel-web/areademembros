@@ -60,7 +60,7 @@ begin
          min(event_at) filter (where offer='manhas-com-deus-audio')
     into owned,audio_paid_at from public.community_orders where user_id=p_user and status='paid';
   elapsed:=local_date-entered;
-  if elapsed between 1 and 3 then
+  if elapsed between 1 and 7 then
     select * into today from public.community_spins where user_id=p_user and local_day=local_date;
     select offers.id into candidate
       from unnest(array['destrava-30','manhas-com-deus-audio','escada-e-cadeira-firme'])

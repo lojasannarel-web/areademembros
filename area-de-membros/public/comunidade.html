@@ -15,7 +15,7 @@
   button,.button{display:block;border:0;border-radius:14px;padding:13px 16px;min-height:53px;width:100%;font:700 19px/1.3 Georgia,serif;text-align:center;background:#943f24;color:white;text-decoration:none;cursor:pointer;margin:8px 0}
   button:disabled{cursor:default;opacity:.65}button:focus-visible,a:focus-visible{outline:3px solid #2b5c44;outline-offset:4px}
   .soft{background:#f4e4d1;color:#682f1e}.brand{color:#824329;font-weight:700;margin-bottom:4px}
-  .calendar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;list-style:none;padding:0}
+  .calendar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;list-style:none;padding:0}
   .calendar li{border-radius:13px;padding:9px 3px;background:#efe3d1;text-align:center}
   .calendar .today{background:#315941;color:#fff;font-weight:700}
   .calendar small{display:block;font:15px/1.25 Georgia,serif}.wheel-wrap{position:relative;width:min(83vw,300px);margin:22px auto}
@@ -28,6 +28,16 @@
   #status{color:#822a20}ul{padding-left:23px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:7px;border-bottom:1px solid #e9d5bd}
   audio{width:100%;margin-bottom:8px}details{padding:8px 0}summary{cursor:pointer}
   .cover{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px;display:block;margin-bottom:15px}
+  .extras{display:grid;gap:14px}
+  .extra{margin:0;display:flex;flex-direction:column}
+  .extra .button{margin-top:auto}
+  .extra h3{font-size:24px;line-height:1.15;margin-top:8px}
+  .extra-status{display:flex;align-items:center;gap:6px;font-size:16px;color:#6a4434}
+  .extra-status.is-owned{color:#315941;font-weight:700}
+  .extra-status svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .extra-price{display:flex;gap:9px;align-items:baseline;margin:0 0 12px;color:#315941;font-size:25px}
+  .extra-price del{color:#624c3c;font-size:18px}
+  @media(min-width:580px){.extras{grid-template-columns:repeat(2,minmax(0,1fr))}.calendar{grid-template-columns:repeat(7,minmax(0,1fr))}}
   @media(prefers-reduced-motion:reduce){.wheel{transition:none}}
 </style>
 <main>
