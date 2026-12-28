@@ -86,6 +86,9 @@ function renderOffer(state) {
   }
   document.title=offer.name+' · Pilates Cristão';
   const el=box(offer.headline);
+  const photo=node('img',null,el,'cover');
+  photo.src='/comunidade-'+offer.id+'.jpg';
+  photo.alt='';
   node('p',offer.description,el);
   node('h3','O que você recebe',el);
   const list=node('ul',null,el);
