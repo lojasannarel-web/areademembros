@@ -32,6 +32,10 @@
     const available=item.checkoutReady&&!item.owned;
     const preview=item.promotional&&state.checkoutPreview?.[item.id];
     const file=item.owned&&item.id!=='manhas-com-deus-audio';
+    if(item.owned&&item.guidance){
+      openAudio(item,item.guidance,!!item.hasPdf);
+      return;
+    }
     if(item.owned&&item.id==='manhas-com-deus-audio'&&state.episodes){
       openAudio(item,state.episodes);
       return;
@@ -55,8 +59,15 @@
       }:undefined
     });
   }
-  function openAudio(item,episodes) {
+  function openAudio(item,episodes,hasPdf=false) {
     const dialog=createDialog(item.name);
+    if(hasPdf){
+      const pdf=el(dialog.body,'a','Abrir PDF','pc-action-secondary');
+      pdf.href=material(item.id);
+      pdf.target='_blank';
+      pdf.rel='noopener';
+      el(dialog.body,'p','Áudios de orientação','pc-trail-message');
+    }
     for(let day=1;day<=episodes;day++){
       const entry=el(dialog.body,'details');
       el(entry,'summary','Manhã '+day);
