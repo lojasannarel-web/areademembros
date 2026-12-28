@@ -2,153 +2,209 @@
 <title>Desafio Pilates Cristão | 21 manhãs na parede de casa</title>
 <meta name="description" content="Pilates Cristão em pé, na parede da sua casa, poucos minutos por manhã. Sem descer no chão, sem academia, sem aparelho.">
 <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,750&display=swap');
+:root{--ink:#372820;--plum:#512624;--brick:#943d30;--peach:#f5d9c6;--cream:#fffbf4;--line:#dbc0aa;--accent:#ffd58e;--serif:Fraunces,Georgia,serif;--sans:"DM Sans",system-ui,sans-serif}
 *{box-sizing:border-box}
-:root{--wine:#682536;--rose:#a33d30;--paper:#fffaf2;--leaf:#14563f;--line:#e3cfc0}
-body{margin:0;background:var(--paper);color:#362b27;font:19px/1.55 Arial,sans-serif}
-section{padding:clamp(42px,6vw,78px) max(5vw,(100% - 680px)/2)}
-h1,h2,h3{font: bold clamp(32px,5vw,44px)/1.1 Georgia,serif;color:var(--wine);letter-spacing:-.035em;margin:0 0 22px;text-wrap:balance}
-p{margin:14px 0}p:last-child{margin-bottom:0}
-.hero,.close,.plans,.compare .good{text-align:center}
-.hero{padding-top:20px;background:#faecdf}
-.hero p:first-child{display:flex;align-items:center;gap:14px;font:20px Georgia;color:var(--wine);margin:0 auto 20px}
-.hero p:first-child:before,.hero p:first-child:after{content:"";height:1px;flex:1;background:#ce9c83}
-h1{font-size:clamp(35px,9vw,54px);margin-bottom:14px}
-em{display:block;color:var(--rose)}
-.sub{line-height:1.42;text-wrap:pretty}.sub b{display:block}
-.vsl{position:relative;overflow:hidden;border-radius:90px 90px 16px 16px;max-width:408px;margin:22px auto 0;aspect-ratio:1.12;background:#e5cab6}
-.vsl img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
-.vsl:has(video){aspect-ratio:9/16;border-radius:14px;background:black}
-.play{position:absolute;bottom:8%;left:50%;transform:translateX(-50%);border:3px solid white;background:var(--wine);color:white;font-size:30px;border-radius:50%;width:72px;height:72px;cursor:pointer;padding:0 0 0 5px}
-.small{font-size:17px;line-height:1.42;margin:10px 0}
-.btn{display:flex;justify-content:center;align-items:center;min-height:62px;background:var(--leaf);color:white;font:bold 18px/1.3 Arial;text-decoration:none;padding:15px 12px;border-radius:12px;text-wrap:balance;margin:18px auto 0;max-width:470px;box-shadow:0 3px #0a3829}
-.btn:hover{background:#093a2b}
-.warn{border-left:4px solid var(--rose);padding:6px 0 6px 19px;margin:26px 0}
-ul{padding-left:20px;margin-bottom:0}li{margin:10px 0}li::marker{color:var(--rose)}
-.bio,.close{background:var(--wine);color:white}
-.bio h2,.close h2{color:#ffe1bc}
-.bio img{width:96px;height:96px;border-radius:50%;object-fit:cover;object-position:center 12%;margin-bottom:16px}
-.compare .good{background:#f6e5d5;padding:18px;border-radius:16px;margin-top:25px}
-.price{font:bold 52px/1.05 Georgia;color:var(--leaf);letter-spacing:-.04em;margin:6px 0}
-.price span{display:block;letter-spacing:0;font: bold 20px Arial}
-.how,.reviews{background:#f6e7da}
-.steps{list-style:none;padding:0;counter-reset:step}
-.steps li{position:relative;padding:18px 0 18px 62px;border-top:1px solid #ceb6a3;counter-increment:step}
-.steps li:before{position:absolute;left:0;content:counter(step,decimal-leading-zero);color:var(--rose);font:italic 34px Georgia}
-.steps b,.faq b{display:block;font-size:21px;color:var(--wine)}
-.mock{display:block;width:100%;max-height:460px;object-fit:contain}
-.carousel{display:flex;overflow:auto;gap:18px;scroll-snap-type:x mandatory;padding:14px 0}
-.item{flex:0 0 192px;scroll-snap-align:start;font-size:17px;text-align:center}
-.item img{width:100%;height:265px;object-fit:contain;display:block;margin-bottom:12px}
-.plans{background:#f1ded0;padding-inline:max(4vw,(100% - 560px)/2)}
-#oferta{scroll-margin-top:18px;margin-bottom:6px}
-.plans h2+p{margin:0 0 22px}
-.plans .box{background:white;padding:22px 5%;border-radius:20px;margin-top:22px}
-.plans .good{border:3px solid var(--leaf);padding-top:0;overflow:hidden}
-.tag{display:block;background:var(--leaf);color:white;margin:0 -7% 20px;padding:10px;font-weight:bold;letter-spacing:.05em;font-size:16px}
-h3{margin:0;font-size:32px}
-.plans .box p{line-height:1.4;margin:10px 0}
-.plans .box .price{line-height:1;margin:0}
-.plans h3+p{text-align:left;padding-bottom:16px;border-bottom:1px solid var(--line)}
-.plans .box:last-child{background:transparent;padding-bottom:0}
-.plans .box:last-child p{text-align:center;border:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:19px/1.55 var(--sans)}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #9e531d;outline-offset:4px}
+h1,h2,h3,p,figure{margin:0}
+p+p{margin-top:16px}
+img{display:block;max-width:100%}
+button,summary{cursor:pointer}
+button{font:inherit}
+h1,h2,h3{font:750 clamp(35px,7vw,61px)/1.02 var(--serif);letter-spacing:-.048em;color:var(--plum);text-wrap:balance}
+h3{font-size:30px}
+h1{font-size:clamp(40px,10.2vw,78px)}
+em{color:var(--brick);font-style:normal}
+section{padding:clamp(48px,8vw,104px) 0}
+.wrap{width:min(100% - 40px,1080px);margin:auto}
+.section-title{margin-bottom:26px}
+.split{display:grid;gap:24px;align-items:center}
+.btn{display:flex;justify-content:center;align-items:center;text-align:center;background:var(--plum);color:#fff;border:2px solid transparent;border-radius:8px;text-decoration:none;min-height:60px;padding:14px;font:800 17px/1.25 var(--sans);text-wrap:balance;transition:background .2s,color .2s}
+.btn:hover{background:#73352d}
+.small{font-size:16px;line-height:1.45}
+.hero{background:#f7e2d1;padding:0 0 36px}
+.wordmark{font:750 20px var(--serif);border-bottom:1px solid var(--line);padding:16px 0;margin-bottom:26px}
+.hero .split{gap:18px}
+.hero h1 em{display:block}
+.sub{margin-top:14px;line-height:1.42}
+.sub b{display:block;margin-top:5px}
+.hero-actions .small{margin-top:9px;text-align:center}
+.vsl{position:relative;background:#d7ae88;overflow:hidden;aspect-ratio:1.38;isolation:isolate;border-radius:12px}
+.vsl img{height:100%;width:100%;object-fit:cover;object-position:50% 17%}
+.vsl:has(video){aspect-ratio:9/16;background:#1b1010}
+.play{position:absolute;left:14px;bottom:14px;border:0;border-radius:50%;width:62px;height:62px;background:var(--accent);color:var(--plum);font-size:24px;box-shadow:0 2px 8px #2a170849}
+.vsl:has(.play:hover) img{filter:brightness(1.08)}
+.vsl-caption{position:absolute;right:12px;bottom:18px;background:#fff9ee;color:var(--plum);border-radius:6px;padding:8px 11px;max-width:calc(100% - 92px);font-weight:700}
+figure:has(video) .vsl-caption{display:none}
+.problem .warn{padding:20px;background:#fae8d7;border:1px solid var(--line);border-radius:12px}
+.warn ul{margin:12px 0 0;padding:0;list-style:none}
+.warn li{padding:10px 0 10px 25px;border-top:1px solid var(--line);position:relative}
+.warn li:before{content:"•";position:absolute;left:5px;color:var(--brick)}
+.bio{background:var(--plum);color:#fff2e5}
+.bio h2{color:var(--accent)}
+.bio img{width:100%;aspect-ratio:1.25;object-fit:cover;object-position:center 20%;border-radius:100px 100px 12px 12px}
+.bio b{color:#fff}
+.compare .good{border:1px solid var(--line);background:#f7e2cb;padding:24px;border-radius:12px}
+.price{font:750 clamp(44px,12vw,64px)/1 var(--serif);color:var(--plum);margin:12px 0;letter-spacing:-.065em}
+.price span{font:700 18px var(--sans);display:block;letter-spacing:0;margin-top:8px}
+.how{background:#f1e6d5}
+.steps{display:grid;gap:12px;padding:0;margin:0 0 24px;list-style:none;counter-reset:step}
+.steps li{counter-increment:step;background:var(--cream);border-radius:12px;padding:20px}
+.steps li:before{content:counter(step);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--peach);font:750 23px var(--serif);color:var(--plum);margin-bottom:12px}
+.steps b{display:block;font-size:22px;color:var(--plum)}
+.mock{width:100%;max-height:400px;object-fit:contain}
+.content-intro{background:#f5ddce;border-radius:12px;padding:24px;margin-bottom:24px}
+.gallery-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.controls{display:flex;gap:8px}
+.round{border:1px solid #a47d67;background:var(--cream);color:var(--plum);min-width:48px;min-height:48px;border-radius:50%;font-size:22px}
+.round:disabled{opacity:.4;cursor:default}
+.carousel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:2px 4px 14px;scrollbar-color:#a97860 #f5e3d4}
+.item{flex:0 0 clamp(152px,46vw,210px);scroll-snap-align:start}
+.cover{border:1px solid var(--line);background:#f7ebdf;padding:9px;border-radius:10px;color:var(--plum);width:100%;height:100%;text-align:left;font:700 16px/1.3 var(--sans)}
+.cover:hover{background:var(--peach)}
+.cover img{width:100%;aspect-ratio:3/4;object-fit:contain;margin-bottom:10px}
+dialog{width:min(92%,600px);max-height:90dvh;border:0;border-radius:14px;padding:14px;color:var(--plum);background:var(--cream)}
+dialog::backdrop{background:#271510c9}
+dialog .round{display:block;margin:0 0 10px auto}
+dialog img{margin:auto;max-height:65dvh;object-fit:contain}
+dialog p{text-align:center;margin:10px 0}
+.plans{background:#f5ddce;text-align:center}
+#oferta{scroll-margin-top:12px;margin-bottom:8px}
+.plan-grid{display:grid;gap:18px;margin:24px auto 0;max-width:910px}
+.plans .box{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:left}
+.plan-grid .box{display:flex;flex-direction:column;gap:10px}
+.plan-grid .good{background:var(--plum);border-color:var(--plum);color:#fff4e5}
+.plan-grid .good h3,.plan-grid .good .price{color:#fff4e5}
+.tag{background:var(--accent);align-self:flex-start;color:var(--plum);padding:5px 10px;border-radius:4px;font-size:15px;font-weight:800}
+.plan-grid p{margin:0}
+.plan-grid .terms{border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
 .old{text-decoration:line-through}
-#buy-basic{color:var(--leaf);background:white;border:2px solid;box-shadow:none}
-.testi,.faq{padding:24px 0;border-top:1px solid #c9af9f}
-.testi img{float:left;width:64px;height:64px;object-fit:cover;border-radius:50%;margin-right:16px}
-.stars{color:#944508}.testi p{clear:both;font:22px/1.5 Georgia}
-.close .btn{background:#ffdfac;color:#50212b;box-shadow:0 3px #cd9667}
-.anchor{position:fixed;bottom:0;width:100%;background:white;padding:8px 4vw max(10px,env(safe-area-inset-bottom));box-shadow:0 -3px 15px #44221118}
-.anchor .btn{margin:auto;font-size:17px;min-height:56px;padding:10px}
-html{scroll-padding-bottom:96px}
-@media(min-width:950px){.hero{display:grid;grid-template-columns:1.25fr 1fr;column-gap:50px;align-content:center;padding:65px max(5vw,(100% - 1100px)/2)}.hero>*{grid-column:1}.hero .vsl{grid-column:2;grid-row:1/6;width:100%;aspect-ratio:4/5;margin:auto}.hero .vsl+p{grid-column:2;grid-row:6}.hero .btn{grid-row:4}.hero p:first-child{width:100%}.hero .btn+p{grid-row:5}.hero .vsl:has(video){aspect-ratio:9/16}}
+.plan-grid .good .btn,.close .btn{background:var(--accent);color:var(--plum)}
+.plan-grid .good .btn:hover,.close .btn:hover{background:#ffe7bb}
+#buy-basic{background:transparent;border-color:var(--plum);color:var(--plum)}
+#buy-basic:hover{background:var(--peach)}
+.plans .guarantee{margin:18px auto 0;max-width:910px;text-align:center}
+.guarantee p{margin-top:8px}
+.review-grid{display:grid;gap:16px}
+.testi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;grid-template-columns:58px 1fr;gap:0 14px;align-items:center}
+.testi img{height:58px;width:58px;object-fit:cover;border-radius:50%;grid-row:span 2}
+.stars{color:#9b481b;letter-spacing:.13em}
+.testi p{grid-column:1/-1;margin-top:14px}
+.questions{background:#f1e6d5}
+.questions .wrap,.close .wrap{max-width:680px}
+.faq{background:var(--cream);border:1px solid var(--line);border-radius:10px;margin:10px 0}
+.faq summary{list-style:none;display:flex;gap:15px;justify-content:space-between;align-items:center;padding:16px;color:var(--plum);font-weight:800}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-size:26px;line-height:1}
+.faq[open] summary:after{content:"−"}
+.faq p{padding:0 16px 18px}
+.close{background:var(--plum);color:#fff4e5;text-align:center}
+.close h2{color:var(--accent);margin-bottom:16px}
+.close .btn{margin:22px auto 0;max-width:420px}
+.anchor{position:fixed;z-index:2;bottom:0;inset-inline:0;background:var(--cream);border-top:1px solid var(--line);padding:9px 18px max(9px,env(safe-area-inset-bottom))}
+.anchor .btn{max-width:480px;margin:auto;min-height:54px}
+@media(min-width:760px){
+  .hero{padding-bottom:56px}
+  .hero .split{grid-template-columns:1.1fr .9fr;gap:16px 48px}
+  .hero figure{grid-column:2;grid-row:1/3}
+  .hero-actions{align-self:start}
+  .hero h1{font-size:clamp(52px,5.7vw,78px)}
+  .vsl{aspect-ratio:1}
+  .split{grid-template-columns:1fr 1fr;gap:44px}
+  .bio img{max-width:460px}
+  .steps,.review-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .plan-grid{grid-template-columns:1fr 1fr}
+  .plans .box{padding:26px}
+  .content-intro{padding:30px 40px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style></head><body><main>
-<!-- 1 HERO --><section class="hero">
-<p class="center"><b>🌺 Desafio Pilates Cristão</b></p>
+<!-- 1 HERO --><section class="hero"><div class="wrap">
+<p class="wordmark"><b>🌺 Desafio Pilates Cristão</b></p><div class="split"><div>
 <h1>Seu corpo não está acabado. <em>Ele pode destravar.</em></h1>
 <p class="sub">21 manhãs de Pilates Cristão em pé, na parede da sua casa, poucos minutos por dia. <b>Sem descer no chão, sem academia, sem aparelho.</b></p>
-<div class="vsl" id="vsl-slot"><img src="/api/quiz-image?name=eliana-capa-vsl" alt="Eliana, especialista em Pilates de Parede"><button class="play" id="vsl-play" aria-label="Assistir ao vídeo">▶</button></div>
-<p class="center small">Eliana explica em poucos minutos 👇</p>
+</div><figure><div class="vsl" id="vsl-slot"><img src="/api/quiz-image?name=eliana-capa-vsl" alt="Eliana, especialista em Pilates de Parede"><button class="play" id="vsl-play" aria-label="Assistir ao vídeo">▶</button><span class="vsl-caption small">Eliana explica em poucos minutos 👇</span></div></figure><div class="hero-actions">
 <a class="btn" href="#oferta">QUERO COMEÇAR MINHAS 21 MANHÃS 👉</a>
-<p class="center small">Pagamento único. Garantia de 30 dias.</p>
+<p class="center small">Pagamento único. Garantia de 30 dias.</p></div></div>
 
-</section>
-<!-- 2 PROBLEMA --><section class="problem">
-<h2>Você não está ficando velha. Seu corpo foi travando.</h2>
+</div></section>
+<!-- 2 PROBLEMA --><section class="problem"><div class="wrap"><div class="split"><div><h2 class="section-title">Você não está ficando velha. Seu corpo foi travando.</h2>
 <p>Você senta na beira da cama, coloca o pé no chão e já sente o corpo pesado. Levanta segurando nos móveis. O joelho reclama na escada. A coluna acorda dura. Você evita sair, evita foto, ajeita a blusa larga no espelho e desvia o olhar.</p>
 <p><b>E o pior:</b> você foi se acostumando. Foi chamando de idade. Foi deixando pra depois, porque cuidou da casa, dos filhos, de todo mundo, e quase nada de você.</p>
-<div class="box warn"><b>Reconhece alguma dessas?</b><ul><li>Dor ao levantar da cama ou da cadeira</li><li>Joelho e coluna reclamando todo dia</li><li>Acorda cansada, sem disposição</li><li>Não se reconhece mais no espelho</li><li>Quer cuidar do corpo sem deixar Deus de lado</li></ul></div>
+</div><div class="box warn"><b>Reconhece alguma dessas?</b><ul><li>Dor ao levantar da cama ou da cadeira</li><li>Joelho e coluna reclamando todo dia</li><li>Acorda cansada, sem disposição</li><li>Não se reconhece mais no espelho</li><li>Quer cuidar do corpo sem deixar Deus de lado</li></ul></div></div>
 <p>Isso tem nome: <b>corpo travado</b>. Não é falta de força de vontade. Não é preguiça. E corpo travado destrava com movimento leve, com apoio, no seu ritmo.</p>
 
-</section>
-<!-- 3 AUTORIDADE --><section class="bio">
-<img src="/api/quiz-image?name=eliana-capa-vsl" alt=""><h2>Quem vai te guiar</h2>
+</div></section>
+<!-- 3 AUTORIDADE --><section class="bio"><div class="wrap split">
+<img src="/api/quiz-image?name=eliana-capa-vsl" alt=""><div><h2 class="section-title">Quem vai te guiar</h2>
 <p><b>Eliana, especialista em Pilates de Parede há mais de 8 anos.</b></p>
 <p>Ela trabalha com mulheres que cuidaram de todo mundo a vida inteira e foram se deixando por último. Mulheres que não querem academia, não querem descer no chão e não querem exercício de mulher de vinte anos.</p>
-<p>O método dela é simples: parede da sua casa como apoio, poucos minutos por manhã, versículo e oração junto do movimento.</p>
+<p>O método dela é simples: parede da sua casa como apoio, poucos minutos por manhã, versículo e oração junto do movimento.</p></div>
 
-</section>
-<!-- 4 ANCORAGEM --><section class="compare">
-<h2>Quanto custa tentar do jeito caro?</h2>
+</div></section>
+<!-- 4 ANCORAGEM --><section class="compare"><div class="wrap"><div class="split"><div><h2 class="section-title">Quanto custa tentar do jeito caro?</h2>
 <p>Academia todo mês, deslocamento, roupa, vergonha de entrar e não acompanhar. Pilates em estúdio, mensalidade alta e horário marcado. Aplicativo com assinatura que renova e você nem percebe.</p>
 <p>E no fim, muita mulher paga caro e continua travada, porque o exercício não foi feito pra idade dela, nem pra rotina dela.</p>
-<div class="box good"><p>Aqui não tem mensalidade. Não tem assinatura. Não tem aparelho.</p><p class="price">R$19,90 <span class="small">ou R$24,90 a completa</span></p><p><b>Pagamento único, acesso para sempre.</b> Menos que uma pizza, pra cuidar do corpo e começar o dia com Deus por 21 manhãs.</p></div>
+</div><div class="box good"><p>Aqui não tem mensalidade. Não tem assinatura. Não tem aparelho.</p><p class="price">R$19,90 <span class="small">ou R$24,90 a completa</span></p><p><b>Pagamento único, acesso para sempre.</b> Menos que uma pizza, pra cuidar do corpo e começar o dia com Deus por 21 manhãs.</p></div></div>
 
-</section>
-<!-- 5 PRODUTO EM 3 PASSOS --><section class="how">
-<h2>Funciona em 3 passos</h2>
+</div></section>
+<!-- 5 PRODUTO EM 3 PASSOS --><section class="how"><div class="wrap">
+<h2 class="section-title">Funciona em 3 passos</h2>
 <ol class="steps"><li><b>Encoste na parede.</b> A parede da sua casa te apoia. Em pé, sem chão e sem aparelho.</li><li><b>Aperte o play.</b> Poucos minutos por manhã, no seu ritmo, por 21 manhãs guiadas.</li><li><b>Comece o dia com Deus.</b> Versículo e oração curta junto do movimento, toda manhã.</li></ol>
 <p><b>45 aulas em vídeo, mais de 10 horas</b> para assistir no celular, no seu horário.</p>
 
-</section>
-<!-- 6 CONTEÚDO --><section class="content">
-<h2>Olha tudo que você recebe</h2>
+</div></section>
+<!-- 6 CONTEÚDO --><section class="content"><div class="wrap">
+<div class="split content-intro"><h2>Olha tudo que você recebe</h2>
 <img class="mock" src="/api/quiz-image?name=mockup-produto-celular-web" alt="Celular com a área do Desafio Pilates Cristão">
-<p class="small">Arraste pro lado 👉</p>
-<div class="carousel">
-<div class="item"><img src="/api/quiz-image?name=area-membros-celular" alt="Sua área no celular"><b>Sua área no celular</b>Curso e Materiais</div>
-<div class="item"><img src="/api/quiz-image?name=capa-destrava-21" alt="Destrava 21"><b>Destrava 21</b>Seu plano dia a dia</div>
-<div class="item"><img src="/api/quiz-image?name=capa-biblioteca-movimentos-parede" alt="Biblioteca de Movimentos na Parede"><b>Biblioteca na Parede</b>Movimentos com apoio</div>
-<div class="item"><img src="/api/quiz-image?name=capa-mapa-21-manhas" alt="Mapa das 21 Manhãs"><b>Mapa das 21 Manhãs</b>Marque seu progresso</div>
-<div class="item"><img src="/api/quiz-image?name=capa-manhas-com-deus" alt="Manhãs com Deus"><b>Manhãs com Deus</b>Versículo e oração</div>
-<div class="item"><img src="/api/quiz-image?name=capa-aperta-o-play" alt="Aperta o Play"><b>Aperta o Play</b>21 áudios guiados</div>
-<div class="item"><img src="/api/quiz-image?name=capa-sos-joelho-coluna" alt="SOS Joelho e Coluna"><b>SOS Joelho e Coluna</b>Para os dias difíceis</div>
-<div class="item"><img src="/api/quiz-image?name=capa-destrava-coluna-30-dias" alt="Destrava Coluna em 30 Dias"><b>Destrava Coluna</b>30 dias de cuidado</div>
-<div class="item"><img src="/api/quiz-image?name=capa-pernas-firmes" alt="Pernas Firmes"><b>Pernas Firmes</b>Pernas mais fortes</div>
-<div class="item"><img src="/api/quiz-image?name=capa-barriga-leve" alt="Barriga Leve"><b>Barriga Leve</b>Leveza no corpo</div>
-<div class="item"><img src="/api/quiz-image?name=capa-devocional-365-dias" alt="Devocional 365 Dias"><b>Devocional 365</b>Um ano com Deus</div>
-<div class="item"><img src="/api/quiz-image?name=capa-oracoes-familia" alt="Orações pela Família"><b>Orações pela Família</b>Ore por quem você ama</div>
+</div><div class="gallery-bar"><p>Arraste pro lado 👉</p><div class="controls"><button class="round" id="prev-cover" type="button" aria-label="Material anterior">←</button><button class="round" id="next-cover" type="button" aria-label="Próximo material">→</button></div></div>
+<div class="carousel" tabindex="0" aria-label="Capas dos materiais">
+<div class="item"><button type="button" class="cover" aria-haspopup="dialog"><img src="/api/quiz-image?name=area-membros-celular" alt="Sua área no celular"><b>Sua área no celular</b>Curso e Materiais</button></div>
+<div class="item"><button type="button" class="cover" aria-haspopup="dialog"><img src="/api/quiz-image?name=capa-destrava-21" alt="Destrava 21"><b>Destrava 21</b>Seu plano dia a dia</button></div>
+<div class="item"><button type="button" class="cover" aria-haspopup="dialog"><img src="/api/quiz-image?name=capa-biblioteca-movimentos-parede" alt="Biblioteca de Movimentos na Parede"><b>Biblioteca na Parede</b>Movimentos com apoio</button></div>
+<div class="item"><button type="button" class="cover" aria-haspopup="dialog"><img src="/api/quiz-image?name=capa-mapa-21-manhas" alt="Mapa das 21 Manhãs"><b>Mapa das 21 Manhãs</b>Marque seu progresso</button></div>
+<div class="item"><button type="button" class="cover" aria-haspopup="dialog"><img src="/api/quiz-image?name=capa-manhas-com-deus" alt="Manhãs com Deus"><b>Manhãs com Deus</b>Versículo e oração</button></div>
+<div class="item"><button type="button" class="cover" aria-haspopup="dialog"><img src="/api/quiz-image?name=capa-aperta-o-play" alt="Aperta o Play"><b>Aperta o Play</b>21 áudios guiados</button></div>
+<div class="item"><button type="button" class="cover" aria-haspopup="dialog"><img src="/api/quiz-image?name=capa-sos-joelho-coluna" alt="SOS Joelho e Coluna"><b>SOS Joelho e Coluna</b>Para os dias difíceis</button></div>
+<div class="item"><button type="button" class="cover" aria-haspopup="dialog"><img src="/api/quiz-image?name=capa-destrava-coluna-30-dias" alt="Destrava Coluna em 30 Dias"><b>Destrava Coluna</b>30 dias de cuidado</button></div>
+<div class="item"><button type="button" class="cover" aria-haspopup="dialog"><img src="/api/quiz-image?name=capa-pernas-firmes" alt="Pernas Firmes"><b>Pernas Firmes</b>Pernas mais fortes</button></div>
+<div class="item"><button type="button" class="cover" aria-haspopup="dialog"><img src="/api/quiz-image?name=capa-barriga-leve" alt="Barriga Leve"><b>Barriga Leve</b>Leveza no corpo</button></div>
+<div class="item"><button type="button" class="cover" aria-haspopup="dialog"><img src="/api/quiz-image?name=capa-devocional-365-dias" alt="Devocional 365 Dias"><b>Devocional 365</b>Um ano com Deus</button></div>
+<div class="item"><button type="button" class="cover" aria-haspopup="dialog"><img src="/api/quiz-image?name=capa-oracoes-familia" alt="Orações pela Família"><b>Orações pela Família</b>Ore por quem você ama</button></div>
 </div>
 
-</section>
-<!-- 7 CARD OFERTA --><section class="plans">
+</div></section>
+<!-- 7 CARD OFERTA --><section class="plans"><div class="wrap">
 <h2 id="oferta">Escolha o seu plano</h2>
-<p>Pagamento único. Sem assinatura.</p>
-<div class="box good"><span class="tag">⭐ MAIS ESCOLHIDA</span><h3>Oferta Completa</h3><p><b>Só R$5 a mais</b> que a Básica. Tudo da Básica, mais Aperta o Play, SOS Joelho e Coluna, Destrava Coluna, Pernas Firmes, Barriga Leve, Devocional 365 e Orações pela Família.</p><p>Tudo isso vale <span class="old">R$743,00</span></p><p class="price">R$24,90</p><p>Pagamento único, acesso para sempre.</p><a class="btn" id="buy-complete" href="https://pay.cakto.com.br/34oka5e">QUERO A COMPLETA 👉</a><p class="small">Pix ou cartão. Acesso no seu Gmail. 🛡️ 30 dias de garantia, devolvo o valor inteiro.</p></div>
+<p>Pagamento único. Sem assinatura.</p><div class="plan-grid">
+<div class="box good"><span class="tag">⭐ MAIS ESCOLHIDA</span><h3>Oferta Completa</h3><p><b>Só R$5 a mais</b> que a Básica. Tudo da Básica, mais Aperta o Play, SOS Joelho e Coluna, Destrava Coluna, Pernas Firmes, Barriga Leve, Devocional 365 e Orações pela Família.</p><p class="terms">Tudo isso vale <span class="old">R$743,00</span></p><p class="price">R$24,90</p><p>Pagamento único, acesso para sempre.</p><a class="btn" id="buy-complete" href="https://pay.cakto.com.br/34oka5e">QUERO A COMPLETA 👉</a><p class="small">Pix ou cartão. Acesso no seu Gmail. 🛡️ 30 dias de garantia, devolvo o valor inteiro.</p></div>
 <div class="box"><h3>Oferta Básica</h3><p>Desafio Pilates Cristão, Destrava 21, Biblioteca de Movimentos na Parede, Mapa das 21 Manhãs, Manhãs com Deus e mais de 10 horas de aulas em vídeo.</p><p>Tudo isso vale <span class="old">R$448,00</span></p><p class="price">R$19,90</p><p>Pagamento único, acesso para sempre.</p><a class="btn" id="buy-basic" href="https://pay.cakto.com.br/9mkb4h3">QUERO A BÁSICA 👉</a><p class="small">Pix ou cartão. Acesso no seu Gmail. 🛡️ 30 dias de garantia, devolvo o valor inteiro.</p></div>
-<div class="box"><h3>🛡️ 30 dias de garantia</h3><p>Não percebeu mudança? <b>Devolvo o valor inteiro.</b> O risco é meu, não seu.</p></div>
+</div><div class="box guarantee"><h3>🛡️ 30 dias de garantia</h3><p>Não percebeu mudança? <b>Devolvo o valor inteiro.</b> O risco é meu, não seu.</p></div>
 
-</section>
-<!-- 8 RESULTADOS --><section class="reviews">
-<h2>Quem já começou, conta</h2>
+</div></section>
+<!-- 8 RESULTADOS --><section class="reviews"><div class="wrap">
+<h2 class="section-title">Quem já começou, conta</h2><div class="review-grid">
 <div class="testi"><img src="/api/quiz-image?name=depoimento-01-marcia" alt="Márcia"><b>Márcia, 54 anos</b><div class="stars">★★★★★</div><p>“Na primeira semana, separei um tempinho antes do café para me movimentar e orar. Aos poucos, levantei da cama com mais facilidade e comecei o dia com calma.”</p></div>
 <div class="testi"><img src="/api/quiz-image?name=depoimento-02-rosangela" alt="Rosângela"><b>Rosângela, 62 anos</b><div class="stars">★★★★★</div><p>“O joelho reclamava na escada. Fui fazendo os movimentos com a parede de apoio, no meu ritmo, e comecei a encarar os degraus com mais confiança.”</p></div>
-<div class="testi"><img src="/api/quiz-image?name=depoimento-03-sandra" alt="Sandra"><b>Sandra, 49 anos</b><div class="stars">★★★★★</div><p>“Eu cuidava de todo mundo e deixava meu cuidado para depois. Separei alguns minutos para movimento e oração e passei a começar a manhã mais animada.”</p></div>
+<div class="testi"><img src="/api/quiz-image?name=depoimento-03-sandra" alt="Sandra"><b>Sandra, 49 anos</b><div class="stars">★★★★★</div><p>“Eu cuidava de todo mundo e deixava meu cuidado para depois. Separei alguns minutos para movimento e oração e passei a começar a manhã mais animada.”</p></div></div>
 
-</section>
-<!-- 9 FAQ --><section class="questions">
-<h2>Perguntas de quem vai começar</h2>
-<div class="faq"><b>E se eu não conseguir acompanhar, nunca fiz Pilates?</b><p>É justamente pra você. Tudo em pé, com apoio da parede, poucos minutos, no seu ritmo. Você não desce no chão, não usa aparelho e pode pausar a aula quando quiser.</p></div>
-<div class="faq"><b>Preciso descer no chão?</b><p>Não. Tudo em pé, com apoio.</p></div>
-<div class="faq"><b>Como recebo meu acesso?</b><p>No seu Gmail, logo após pagar. Você entra pelo celular, na sua área, com Curso e Materiais.</p></div>
-<div class="faq"><b>É assinatura? Vou pagar todo mês?</b><p>Não. Pagamento único, acesso para sempre.</p></div>
-<div class="faq"><b>E se não for para mim?</b><p>Você tem 30 dias de garantia. Devolvo o valor inteiro.</p></div>
+</div></section>
+<!-- 9 FAQ --><section class="questions"><div class="wrap">
+<h2 class="section-title">Perguntas de quem vai começar</h2>
+<details class="faq" open><summary>E se eu não conseguir acompanhar, nunca fiz Pilates?</summary><p>É justamente pra você. Tudo em pé, com apoio da parede, poucos minutos, no seu ritmo. Você não desce no chão, não usa aparelho e pode pausar a aula quando quiser.</p></details>
+<details class="faq"><summary>Preciso descer no chão?</summary><p>Não. Tudo em pé, com apoio.</p></details>
+<details class="faq"><summary>Como recebo meu acesso?</summary><p>No seu Gmail, logo após pagar. Você entra pelo celular, na sua área, com Curso e Materiais.</p></details>
+<details class="faq"><summary>É assinatura? Vou pagar todo mês?</summary><p>Não. Pagamento único, acesso para sempre.</p></details>
+<details class="faq"><summary>E se não for para mim?</summary><p>Você tem 30 dias de garantia. Devolvo o valor inteiro.</p></details>
 
-</section>
-<!-- 10 BOTÃO ÂNCORA --><section class="close">
+</div></section>
+<!-- 10 BOTÃO ÂNCORA --><section class="close"><div class="wrap">
 <h2>A gente se vê na sua primeira manhã 🌺</h2>
 <p>Escolha a Completa por só R$5 a mais, ou comece pela Básica. Pagamento único, acesso para sempre e 30 dias de garantia.</p>
 <a class="btn red" href="#oferta">QUERO COMEÇAR AGORA 👉</a>
-</section></main>
+</div></section></main>
 <div class="anchor" hidden><a class="btn" href="#oferta">QUERO COMEÇAR MINHAS 21 MANHÃS 👉</a></div>
 <script>
 const CONFIG={pixel:"2327705491416939",vslUrl:"",checkout:{basic:"https://pay.cakto.com.br/9mkb4h3",complete:"https://pay.cakto.com.br/34oka5e"}};
@@ -190,4 +246,40 @@ addEventListener('scroll',updateBar,{passive:true});
 addEventListener('resize',updateBar);
 addEventListener('load',updateBar);
 updateBar();
+</script><dialog id="cover-preview" aria-label="Prévia do material">
+  <form method="dialog"><button class="round" aria-label="Fechar prévia">×</button></form>
+  <img alt=""><p></p>
+</dialog>
+<script>
+const gallery = document.querySelector('.carousel');
+const previousCover = document.querySelector('#prev-cover');
+const nextCover = document.querySelector('#next-cover');
+const coverPreview = document.querySelector('#cover-preview');
+
+function updateGalleryControls() {
+  previousCover.disabled = gallery.scrollLeft < 2;
+  nextCover.disabled = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 2;
+}
+function moveGallery(direction) {
+  const cards = gallery.querySelectorAll('.item');
+  const step = cards[1].offsetLeft - cards[0].offsetLeft;
+  const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  gallery.scrollBy({left: direction * step, behavior});
+}
+previousCover.addEventListener('click', () => moveGallery(-1));
+nextCover.addEventListener('click', () => moveGallery(1));
+gallery.addEventListener('scroll', updateGalleryControls, {passive:true});
+addEventListener('resize', updateGalleryControls);
+updateGalleryControls();
+
+gallery.querySelectorAll('.cover').forEach(button => {
+  button.addEventListener('click', () => {
+    const cover = button.querySelector('img');
+    const previewImage = coverPreview.querySelector('img');
+    previewImage.src = cover.src;
+    previewImage.alt = cover.alt;
+    coverPreview.querySelector('p').textContent = button.textContent.trim();
+    coverPreview.showModal();
+  });
+});
 </script></body></html>
