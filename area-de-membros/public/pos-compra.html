@@ -11,6 +11,9 @@
   *{box-sizing:border-box}body{background:var(--pc-cream);color:var(--pc-ink);font:17px/1.55 var(--pc-sans);margin:0}
   main{width:min(100% - 26px,590px);margin:0 auto;padding:20px 0 38px}
   article{background:var(--pc-paper);border:1px solid var(--pc-line);border-radius:21px;overflow:hidden;margin-top:17px}
+  .post-notice{margin:14px 0 0;padding:13px 16px;border:1px solid var(--pc-line);border-left:4px solid var(--pc-green);border-radius:12px;background:var(--pc-paper);font-size:15px;line-height:1.45}
+  .post-notice strong{display:block;margin-bottom:3px;color:var(--pc-deep);font-size:17px}
+  .post-notice p{margin:0}
   .post-photo{width:100%;display:block;max-height:258px;aspect-ratio:1.85;object-fit:cover;object-position:center 36%}
   .post-copy{padding:clamp(17px,5vw,29px)}
   .post-copy h1{font:700 clamp(32px,7vw,46px)/1.03 var(--pc-serif);letter-spacing:-.04em;margin:0 0 10px;color:var(--pc-deep)}
@@ -25,6 +28,10 @@
 </style>
 <main>
   <a href="/" class="pc-brand"><img src="/pc-marca.png" width="43" height="43" alt="">Pilates Cristão</a>
+  <aside id="post-notice" class="post-notice" aria-label="Acesso à sua compra" hidden>
+    <strong>O que você já comprou é seu!</strong>
+    <p>Seu link de acesso é enviado para o e-mail usado na compra. Confira seu Gmail ou a caixa de entrada desse e-mail. A oferta abaixo é opcional.</p>
+  </aside>
   <article><img id="post-photo" class="post-photo" src="/pc-hero.jpg" alt=""><div id="card" class="post-copy"></div></article>
 </main>
 <script>
@@ -51,6 +58,7 @@ function link(text,step) {
   a.href=step?'?etapa='+step:target;
 }
 if(current){
+  document.querySelector('#post-notice').hidden=false;
   const image=route==='completa-audio'?'/comunidade-manhas-com-deus-audio.jpg':route.includes('destrava')||route==='completa-fichas'?'/comunidade-destrava-30.jpg':'/pc-hero.jpg';
   document.querySelector('#post-photo').src=image;
   add('h1',current.name);
