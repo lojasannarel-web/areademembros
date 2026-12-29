@@ -10,7 +10,7 @@ const OFFERS = [
     description: 'Treine pernas, abdômen e postura em pé, com a parede de casa como apoio.',
     includes: ['Calendário de 30 manhãs', 'Fichas de movimentos na parede', 'Progressão semanal e um versículo por manhã'],
     original: 2700, total: 1890, result: '30% OFF', segment: 2,
-    env: 'DESTRAVA_30', pdf: 'destrava-30.pdf',
+    env: 'DESTRAVA_30', pdf: 'destrava-30.pdf', guidance:{prefix:'destrava-30-audio',count:30},
     productId: 'fb9bc2c1-e71e-4312-b3f3-7fb6f1f6346d', checkout: 'https://pay.cakto.com.br/gscyfqk'
   },
   {
@@ -28,7 +28,7 @@ const OFFERS = [
     description: 'Pratique levantar da cadeira, usar o degrau e carregar compras com apoio.',
     includes: ['Calendário de 14 dias', 'Fichas de movimentos em pé', 'Progressão com cuidados para joelho e coluna'],
     original: 2700, total: 1690, result: 'A roleta parou no setor 40%', savings: 'Economia no preço final de R$ 10,10 (37,4%).', segment: 3,
-    env: 'ESCADA_CADEIRA', pdf: 'escada-e-cadeira-firme.pdf',
+    env: 'ESCADA_CADEIRA', pdf: 'escada-e-cadeira-firme.pdf', guidance:{prefix:'escada-cadeira-audio',count:14},
     productId: '5775593b-d182-4921-a341-970552034b78', checkout: 'https://pay.cakto.com.br/zpr7w8e'
   }
 ];
@@ -68,7 +68,7 @@ function catalogEntry(offer, promotionalOffer, owned, email) {
   const mode = offer === SIMPLE_WALL ? 'upsell' : 'trail';
   const promotional = promotionalOffer?.id === id;
   const item = {id,name,description,headline,includes,cover:cover||id,mode,owned};
-  if (owned) return item;
+  if (owned) return {...item,hasPdf:!!offer.pdf,guidance:process.env.COMMUNITY_GUIDANCE_AUDIO_ENABLED==='true'?offer.guidance?.count||0:0};
   if (mode === 'upsell') return {...item,price:total,comparison:{name:'Programa completo Destrava 30',price:OFFERS[0].original}};
   if (!promotional) return {...item,price:original,checkoutReady:!!checkoutFor(offer,null,email,true)};
   return {...item,price:total,original,result,savings,promotional:true,checkoutReady:promotionalOffer.checkoutReady};
@@ -107,6 +107,10 @@ async function handle({store, user, path, req, url, send, res, signR2Download, s
     if (state.enteredOn && key === 'oracao-boas-vindas' && process.env.COMMUNITY_WELCOME_AUDIO === 'true') file = key + '.mp3';
     const episode = Number(url.searchParams.get('episode'));
     const available = Number(process.env.COMMUNITY_AUDIO_EPISODES || 0);
+    if(owned?.guidance&&url.searchParams.has('episode')){
+      file=process.env.COMMUNITY_GUIDANCE_AUDIO_ENABLED==='true'&&Number.isInteger(episode)&&episode>=1&&episode<=owned.guidance.count
+        ? owned.guidance.prefix+'/'+String(episode).padStart(2,'0')+'.mp3' : null;
+    }
     if (owned?.id === 'manhas-com-deus-audio' && Number.isInteger(episode) && episode >= 1 && episode <= Math.min(available, 90)) {
       const paidAt = new Date(state.audioPaidAt);
       if (daySince(dateLabel.format(paidAt), now) >= episode - 1) file = 'manhas-audio/' + String(episode).padStart(2,'0') + '.mp3';
