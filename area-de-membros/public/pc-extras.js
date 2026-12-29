@@ -29,7 +29,7 @@
   }
   function openOffer(item,state) {
     const price=item.owned?null:format(item.price);
-    const available=item.checkoutReady&&!item.owned;
+    const available=!state.preview&&item.checkoutReady&&!item.owned;
     const preview=item.promotional&&state.checkoutPreview?.[item.id];
     const file=item.owned&&item.id!=='manhas-com-deus-audio';
     if(item.owned&&item.guidance){
@@ -50,9 +50,10 @@
       highlights:[...(item.includes||[]),detail],price,
       reward:item.promotional?{percent:discount(item),original:format(item.original),current:price,savings:format(item.original-item.price),expiresAt:state.spin?.expiresAt}:undefined,
       href:file?material(item.id):preview||undefined,
-      notice:state.preview?'Prévia do admin: compra e material não são acionados aqui.':preview&&!state.checkoutPreviewActive?'Link real da Cakto. O pagamento desta oferta está inativo.':item.promotional&&!available&&!preview?'O pagamento desta oferta ainda está indisponível.':undefined,
+      notice:state.preview?'Prévia do admin: o botão aparece como a aluna vê, mas a compra não é acionada aqui.':preview&&!state.checkoutPreviewActive?'Link real da Cakto. O pagamento desta oferta está inativo.':!item.owned&&!available?(item.id==='manhas-com-deus-audio'?'Este material ainda está em preparação e a compra abre quando os áudios estiverem prontos.':item.mode==='upsell'?'O checkout desta edição ainda não foi ligado. Assim que ele estiver pronto, este botão abre o pagamento.':'O preço com desconto abre quando esta oferta sair na sua trilha.'):undefined,
       openInNewTab:!!(file||preview),
-      label:file?'Abrir material':preview?'Abrir checkout na Cakto':available?'Ir para o checkout na Cakto':undefined,
+      label:file?'Abrir material':preview?'Abrir checkout na Cakto':available?'Comprar por '+price:undefined,
+      disabledLabel:!item.owned&&!available&&!preview?'Comprar por '+price:undefined,
       action:available?async()=>{
         const target=await request(item.promotional?'checkout':'catalog-checkout','POST',item.id);
         window.location.assign(target.url);
@@ -213,19 +214,69 @@
     trail.title.textContent='Sua trilha de 7 dias';
     el(view,'p','Abra a etapa de hoje e resgate seu prêmio. Volte amanhã para descobrir a próxima oferta da trilha.','pc-trail-message');
     const days=el(view,'ol',null,'pc-trail-calendar');
+    const detail=el(view,'div',null,'pc-trail-detail');
+    detail.setAttribute('aria-live','polite');
+    const trailOffers=state.catalog.filter(item=>item.mode==='trail');
+    const dayButtons=[];
+    function selectDay(day){
+      dayButtons.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i+1===day)));
+      detail.replaceChildren();
+      const item=trailOffers[day-1];
+      if(state.preview){
+        el(detail,'strong','Dia '+day+' · prévia do admin');
+        el(detail,'p',item?item.name+'. Na conta da aluna, este dia abre a roleta e, depois do giro, o prêmio fica aqui até expirar.':'Este dia ainda está em preparação.');
+        if(item) button(detail,'Ver oferta do dia '+day,'pc-action-secondary',()=>{trail.dialog.addEventListener('close',()=>openOffer(item,state),{once:true});trail.dialog.close();});
+        return;
+      }
+      if(day===state.day&&state.offer){
+        el(detail,'strong','Seu prêmio de hoje: '+discount(state.offer)+' de desconto');
+        el(detail,'p',state.offer.name+' de '+format(state.offer.original)+' por '+format(state.offer.price)+'. Fica guardado aqui até expirar.');
+        button(detail,'Ver prêmio e comprar por '+format(state.offer.price),'pc-action',()=>showWinner(trail,state));
+        return;
+      }
+      if(day===state.day&&state.canSpin){
+        el(detail,'strong','Hoje é o dia '+day);
+        el(detail,'p','Gire a roleta para revelar o desconto de hoje. Depois do giro, o prêmio fica visível aqui.');
+        button(detail,'Girar a roleta de hoje','pc-action',()=>claimPrize(trail,state));
+        return;
+      }
+      if(state.day===0&&day===1){
+        el(detail,'strong','Dia 1 abre amanhã');
+        el(detail,'p','Seu kit de boas-vindas já está liberado. Amanhã você gira a primeira roleta aqui.');
+        if(item) button(detail,'Conhecer a oferta do dia 1','pc-action-secondary',()=>{trail.dialog.addEventListener('close',()=>openOffer(item,state),{once:true});trail.dialog.close();});
+        return;
+      }
+      if(day<state.day){
+        el(detail,'strong','Dia '+day+' já passou');
+        el(detail,'p',item?'O desconto daquele dia expirou. Você ainda pode conhecer '+item.name+'.':'Este dia já passou.');
+      }else if(day>state.day){
+        el(detail,'strong','Dia '+day+' ainda vai abrir');
+        el(detail,'p',item?'Quando chegar, você gira a roleta de '+item.name+' e o prêmio fica guardado neste dia até expirar.':'Este dia ainda está em preparação.');
+      }else{
+        el(detail,'strong','Dia '+day);
+        el(detail,'p',state.day>state.scheduledDays?'A oferta deste dia está em preparação.':state.spin?'O giro de hoje já foi usado.':'Hoje não há prêmio para resgatar.');
+      }
+      if(item&&!item.owned) button(detail,'Conhecer a oferta do dia '+day,'pc-action-secondary',()=>{trail.dialog.addEventListener('close',()=>openOffer(item,state),{once:true});trail.dialog.close();});
+    }
     for(let day=1;day<=state.totalDays;day++){
       const current=day===state.day;
       const cell=el(days,'li',null,current?'is-today':'');
-      if(current)cell.setAttribute('aria-current','date');
-      el(cell,'strong','Dia '+day);
-      el(cell,'small',day>state.scheduledDays?'Em preparo':current?'Hoje':state.day>day?'Passou':'Em breve');
+      const btn=button(cell,null,'pc-trail-day',()=>selectDay(day));
+      btn.setAttribute('aria-pressed','false');
+      if(current)btn.setAttribute('aria-current','date');
+      el(btn,'strong','Dia '+day);
+      el(btn,'small',day>state.scheduledDays?'Em preparo':current?(state.offer?'Prêmio liberado':'Hoje'):state.preview?'Ver prévia':state.day>day?'Passou':'Em breve');
+      dayButtons.push(btn);
     }
+    selectDay(state.preview?1:state.day===0?1:Math.min(Math.max(state.day||1,1),state.totalDays));
     if(state.preview){
-      el(view,'p','Prévia do admin, só leitura. Entrar na trilha, girar a roleta e comprar são ações da aluna na conta dela.');
+      el(view,'p','Prévia do admin, só leitura. Toque nos dias para navegar. Girar a roleta e comprar são ações da aluna na conta dela.');
+      button(view,'Fechar','pc-action-secondary',()=>trail.dialog.close());
       return;
     }
     if(state.day===null){
       el(view,'p','Comece a trilha hoje. O primeiro prêmio fica disponível amanhã.');
+      button(view,'Fechar','pc-action-secondary',()=>trail.dialog.close());
       const join=button(view,'Começar minha trilha','pc-action',async()=>{
         join.disabled=true;
         try {renderTrail(trail,await request('join','POST'));}
@@ -235,13 +286,13 @@
     }
     if(!state.canSpin&&!state.offer){
       el(view,'p',state.day===0?'Volte amanhã para resgatar seu primeiro prêmio.':state.day>state.totalDays?'Você chegou ao final da trilha.':state.day>state.scheduledDays?'A oferta desta etapa está em preparação.':'Hoje não há prêmio para resgatar.');
+      button(view,'Fechar','pc-action-secondary',()=>trail.dialog.close());
       return;
     }
-    if(state.offer){
-      displayResult(view,trail,state);
+    if(state.offer||state.canSpin){
+      const close=button(view,'Fechar','pc-action-secondary',()=>trail.dialog.close());
       return;
     }
-    button(view,'Resgatar prêmio de hoje','pc-action',()=>claimPrize(trail,state));
   }
   async function openTrail(){
     const trail=createDialog('Sua trilha de 7 dias');

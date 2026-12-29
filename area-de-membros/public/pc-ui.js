@@ -24,7 +24,7 @@
     box.closest('dialog')?.addEventListener('close',()=>clearInterval(ticker),{once:true});
     update();
   }
-  function offer({title, description, image, documentCover, highlights = [], price, href, label, openInNewTab, action, reward, notice}) {
+  function offer({title, description, image, documentCover, highlights = [], price, href, label, openInNewTab, action, reward, notice, disabledLabel}) {
     const trigger = document.activeElement;
     const dialog = append(document.body, 'dialog', null, 'pc-dialog');
     dialog.setAttribute('aria-labelledby', 'pc-dialog-title');
@@ -77,6 +77,12 @@
         finally{submit.disabled=false;}
       });
     }
+    if(disabledLabel && !href && !action){
+      const disabled=append(copy,'button',disabledLabel,'pc-action');
+      disabled.type='button'; disabled.disabled=true; disabled.setAttribute('aria-disabled','true');
+    }
+    const closeBottom=append(copy,'button','Fechar','pc-action-secondary');
+    closeBottom.type='button'; closeBottom.addEventListener('click',()=>dialog.close());
     if(reward)countdown(copy,reward.expiresAt,()=>{
       if(purchase?.tagName==='A')purchase.removeAttribute('href');
       else if(purchase)purchase.disabled=true;

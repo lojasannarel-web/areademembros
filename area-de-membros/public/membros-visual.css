@@ -180,3 +180,11 @@ body.pc-members,body.pc-community{background:var(--pc-cream);color:var(--pc-ink)
  .pc-trail-calendar{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){.pc-wheel-disk{transition:none}.pc-particle{display:none}}
+.pc-action:disabled{cursor:not-allowed;opacity:.55}
+.pc-trail-day{width:100%;min-height:57px;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;display:grid;justify-content:center;align-content:center;gap:2px;padding:5px 3px;cursor:pointer}
+.pc-trail-day[aria-pressed="true"]{outline:3px solid #a6532f;outline-offset:-3px}
+.pc-trail-day small{font-size:10px;line-height:1.15}
+.pc-trail-detail{display:grid;gap:7px;text-align:left;margin:0 0 14px;padding:13px;border:1px solid var(--pc-line);border-radius:12px;background:#fff8eb}
+.pc-trail-detail p{margin:0;color:var(--pc-muted)}
+.pc-trail-detail .pc-action,.pc-trail-detail .pc-action-secondary{width:100%}
+.pc-dialog-copy .pc-action-secondary{display:flex;width:100%;margin-top:9px}

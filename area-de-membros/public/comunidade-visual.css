@@ -68,3 +68,5 @@
   .pc-community .pc-kit-cover img{height:96px;width:72px}
   .pc-community .pc-kit-copy{padding:8px}
 }
+.pc-community .calendar li{padding:0;overflow:hidden}
+.pc-community .pc-trail-detail{margin-top:12px}

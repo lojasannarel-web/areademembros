@@ -146,19 +146,26 @@ function renderOffer(state) {
     const fields={offer:offer.id,day:state.day,value:offer.price/100,currency:'BRL',utm_source:'comunidade',utm_content:'dia_'+state.day+'_'+offer.id};
     startPixel();
     pixel('CommunityOfferView',fields);
-    if(!offer.checkoutReady) node('p','O checkout desta oferta ainda está indisponível.',el);
-    else {
-      button(el,'Ir para o pagamento',async()=>{
+    if(state.preview||!offer.checkoutReady){
+      const disabled=button(el,'Comprar por '+money.format(offer.price/100),async()=>{});
+      disabled.disabled=true; disabled.setAttribute('aria-disabled','true');
+      node('p',state.preview?'Prévia do admin: a compra não é acionada aqui.':'O checkout desta oferta ainda está indisponível.',el,'meta');
+    } else {
+      button(el,'Comprar por '+money.format(offer.price/100),async()=>{
         const result=await request('checkout','POST','?oferta='+encodeURIComponent(offer.id));
         pixel('CommunityCheckoutClick',fields);
         location.assign(result.url);
       });
     }
-  } else if(offer.checkoutReady){
+  } else if(!state.preview&&offer.checkoutReady){
     button(el,'Comprar por '+money.format(offer.price/100),async()=>{
       const result=await request('catalog-checkout','POST','?oferta='+encodeURIComponent(offer.id));
       location.assign(result.url);
     });
+  } else {
+    const disabled=button(el,'Comprar por '+money.format(offer.price/100),async()=>{});
+    disabled.disabled=true; disabled.setAttribute('aria-disabled','true');
+    node('p',state.preview?'Prévia do admin: o botão aparece como a aluna vê, mas a compra não é acionada aqui.':offer.id==='manhas-com-deus-audio'?'Este material ainda está em preparação e a compra abre quando os áudios estiverem prontos.':offer.mode==='upsell'?'O checkout desta edição ainda não foi ligado. Assim que ele estiver pronto, este botão abre o pagamento.':'O preço com desconto abre quando esta oferta sair na sua trilha.',el,'meta');
   }
 }
 function render(state) {
@@ -166,10 +173,11 @@ function render(state) {
   if(params.has('oferta')) return renderOffer(state);
   if(params.get('modulo')==='extras') return renderExtras(state);
   const actions=hero();
-  if(state.day===null) button(actions,'Entrar na comunidade',async()=>render(await request('join','POST')));
+  if(state.preview) link(actions,'Ver minha trilha','#minha-trilha','pc-action');
+  else if(state.day===null) button(actions,'Entrar na comunidade',async()=>render(await request('join','POST')));
   else link(actions,'Ver minha trilha','#minha-trilha','pc-action');
   link(actions,'Ver materiais extras','/comunidade.html?modulo=extras');
-  if(state.day===null) return;
+  if(state.day===null&&!state.preview) return;
   const welcome=box('Kit Boas-Vindas');
   if(state.day===0) node('p','Seu kit já está liberado. A primeira roleta abre amanhã.',welcome,'meta');
   const kit=node('div',null,welcome,'pc-library');
@@ -180,13 +188,58 @@ function render(state) {
   path.id='minha-trilha';
   const calendar=box('Sua trilha de 7 dias',path);
   const days=node('ol',null,calendar,'calendar');
+  const detail=node('div',null,calendar,'pc-trail-detail');
+  detail.setAttribute('aria-live','polite');
+  const trailOffers=state.catalog.filter(item=>item.mode==='trail');
+  const dayButtons=[];
+  function selectDay(i){
+    dayButtons.forEach((btn,index)=>btn.setAttribute('aria-pressed',String(index+1===i)));
+    detail.replaceChildren();
+    const item=trailOffers[i-1];
+    if(state.preview){
+      node('strong','Dia '+i+' · prévia do admin',detail);
+      node('p',item?item.name+'. Na conta da aluna, este dia abre a roleta e o prêmio fica visível aqui até expirar.':'Este dia ainda está em preparação.',detail);
+      if(item) link(detail,'Ver oferta do dia '+i,'/comunidade.html?oferta='+encodeURIComponent(item.id),'pc-action-secondary');
+      return;
+    }
+    if(i===state.day&&state.offer){
+      node('strong','Seu prêmio de hoje: '+state.offer.result,detail);
+      node('p',state.offer.name+' por '+money.format(state.offer.total/100)+'. Fica guardado aqui até expirar.',detail);
+      link(detail,'Ver prêmio e comprar por '+money.format(state.offer.total/100),'/comunidade.html?oferta='+encodeURIComponent(state.offer.id),'pc-action');
+      return;
+    }
+    if(i===state.day&&state.canSpin){
+      node('strong','Hoje é o dia '+i,detail);
+      node('p','Gire a roleta ao lado para revelar o desconto. Depois do giro, o prêmio fica visível aqui.',detail);
+      return;
+    }
+    if(state.day===0&&i===1){
+      node('strong','Dia 1 abre amanhã',detail);
+      node('p','Seu kit já está liberado. Amanhã você gira a primeira roleta aqui.',detail);
+    }else if(i<state.day){
+      node('strong','Dia '+i+' já passou',detail);
+      node('p',item?'O desconto daquele dia expirou. Você ainda pode conhecer '+item.name+'.':'Este dia já passou.',detail);
+    }else if(i>state.day){
+      node('strong','Dia '+i+' ainda vai abrir',detail);
+      node('p',item?'Quando chegar, você gira a roleta de '+item.name+' e o prêmio fica guardado neste dia até expirar.':'Este dia ainda está em preparação.',detail);
+    }else{
+      node('strong','Dia '+i,detail);
+      node('p',state.day>state.scheduledDays?'A oferta deste dia está em preparação.':'Hoje não há prêmio para resgatar.',detail);
+    }
+    if(item&&!item.owned) link(detail,'Conhecer a oferta do dia '+i,'/comunidade.html?oferta='+encodeURIComponent(item.id),'pc-action-secondary');
+  }
   for(let i=1;i<=state.totalDays;i++){
     const selected=i===state.day;
-    const day=node('li','Dia '+i,days,selected?'today':'');
-    if(selected) day.setAttribute('aria-current','date');
-    const dateStatus=selected?'Hoje':i<state.day?'Passou':'Em breve';
-    node('small',i>state.scheduledDays?(selected?'Hoje · Em preparação':'Em preparação'):dateStatus,day);
+    const day=node('li',null,days,selected?'today':'');
+    const btn=node('button','Dia '+i,day,'pc-trail-day');
+    btn.type='button'; btn.setAttribute('aria-pressed','false');
+    if(selected) btn.setAttribute('aria-current','date');
+    const dateStatus=selected?(state.offer?'Prêmio liberado':'Hoje'):state.preview?'Ver prévia':i<state.day?'Passou':'Em breve';
+    node('small',i>state.scheduledDays?(selected?'Hoje · Em preparação':'Em preparação'):dateStatus,btn);
+    btn.addEventListener('click',()=>selectDay(i));
+    dayButtons.push(btn);
   }
+  selectDay(state.preview?1:state.day===0?1:Math.min(Math.max(state.day||1,1),state.totalDays));
   if(state.day>0&&state.day<=state.totalDays){
     const el=box('Roleta de hoje',path,'pc-wheel');
     if(state.canSpin) {
@@ -228,7 +281,7 @@ function renderExtras(state) {
       card.setAttribute('aria-haspopup','dialog');
       card.addEventListener('click',()=>{
         const price=item.promotional?`De ${money.format(item.original/100)} por ${money.format(item.price/100)} hoje`:money.format(item.price/100);
-        PilatesUI.offer({title:item.headline,description:item.description,image:coverUrl,documentCover:item.id==='destrava-30-fichas',highlights:item.includes,price,href,label:item.promotional?'Ver oferta de hoje':'Ver oferta e condições'});
+        PilatesUI.offer({title:item.headline,description:item.description,image:coverUrl,documentCover:item.id==='destrava-30-fichas',highlights:item.includes,price,href,label:item.promotional?'Ver prêmio e comprar':'Ver oferta e comprar'});
       });
     }
     const photo=node('img',null,card,'pc-card-photo pc-extra-photo'+(item.id==='destrava-30-fichas'?' pc-extra-document':''));

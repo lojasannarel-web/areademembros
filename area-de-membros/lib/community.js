@@ -69,7 +69,7 @@ function catalogEntry(offer, promotionalOffer, owned, email) {
   const promotional = promotionalOffer?.id === id;
   const item = {id,name,description,headline,includes,cover:cover||id,mode,owned};
   if (owned) return {...item,hasPdf:!!offer.pdf,guidance:process.env.COMMUNITY_GUIDANCE_AUDIO_ENABLED==='true'?offer.guidance?.count||0:0};
-  if (mode === 'upsell') return {...item,price:total,comparison:{name:'Programa completo Destrava 30',price:OFFERS[0].original}};
+  if (mode === 'upsell') return {...item,price:total,checkoutReady:!!checkoutFor(offer,null,email),comparison:{name:'Programa completo Destrava 30',price:OFFERS[0].original}};
   if (!promotional) return {...item,price:original,checkoutReady:!!checkoutFor(offer,null,email,true)};
   return {...item,price:total,original,result,savings,promotional:true,checkoutReady:promotionalOffer.checkoutReady};
 }
@@ -91,7 +91,7 @@ async function handle({store, user, path, req, url, send, res, signR2Download, s
     // Não chama o RPC da trilha, então nada é gravado na conta do admin.
     if (action !== 'state') return send(res, 403, {error:'Prévia do admin: esta ação é só para alunas.'});
     if (req.method !== 'GET') return send(res, 405, {error:'Método não permitido.'});
-    const catalog = CATALOG.map(item => ({...catalogEntry(item, null, false, user.email), checkoutReady:false}));
+    const catalog = CATALOG.map(item => catalogEntry(item, null, false, user.email));
     return send(res, 200, {
       preview:true, readOnly:true,
       day:null, totalDays:TRAIL_DAYS, scheduledDays:OFFERS.length,
@@ -148,8 +148,9 @@ async function handle({store, user, path, req, url, send, res, signR2Download, s
   const promotion = offer ? {id:offer.id,checkoutReady:!!checkoutFor(offer,state.spin.day||day,user.email)} : null;
   const catalog = CATALOG.map(item=>catalogEntry(item,promotion,state.owned.includes(item.id),user.email));
   if (action === 'catalog-checkout') {
-    const selected = OFFERS.find(item=>item.id===requested);
-    const target = selected && !state.owned.includes(selected.id) && promotion?.id!==selected.id && checkoutFor(selected,null,user.email,true);
+    const selected = CATALOG.find(item=>item.id===requested);
+    const target = selected && !state.owned.includes(selected.id) && promotion?.id!==selected.id &&
+      checkoutFor(selected,null,user.email,selected!==SIMPLE_WALL);
     if (!target) return send(res,409,{error:'Atualize a página para ver o preço disponível para você.'});
     return send(res,200,{url:target});
   }
