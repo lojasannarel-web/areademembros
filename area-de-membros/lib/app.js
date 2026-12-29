@@ -164,6 +164,26 @@ async function handler(req, res) {
     if (/^[a-z0-9-]+(\/[a-zA-Z0-9-]+)+$/.test(routed)) p = '/api/' + routed;
   }
   try {
+    if (p === '/api/oferta-events' && req.method === 'POST') {
+      const origin = req.headers.origin;
+      if (origin !== 'https://' + req.headers.host && origin !== 'http://' + req.headers.host) {
+        return send(res, 403, { error: 'Origem inválida.' });
+      }
+      let event;
+      try { event = JSON.parse((await readBody(req, 1024)).toString()); }
+      catch { return send(res, 400, { error: 'Evento inválido.' }); }
+      const { name, eventID, plan } = event || {};
+      const isCheckout = name === 'DirectCheckoutClick' || name === 'InitiateCheckout';
+      const allowed = ['VSLPlay', 'VSLProgress25', 'VSLProgress50', 'VSLProgress75', 'OfferView', 'DirectCheckoutClick', 'InitiateCheckout'];
+      const suffix = typeof eventID === 'string' && eventID.match(/^[a-f0-9-]{36}\.([A-Za-z0-9.]+)$/)?.[1];
+      const expected = name === 'DirectCheckoutClick' ? `${name}.${plan}` : name;
+      if (!allowed.includes(name) || suffix !== expected || (isCheckout ? !['basic', 'complete'].includes(plan) : plan !== undefined)) {
+        return send(res, 400, { error: 'Evento inválido.' });
+      }
+      console.info(JSON.stringify({ topic: 'oferta-event', name, eventID, plan }));
+      res.writeHead(204, { 'Cache-Control': 'no-store' });
+      return res.end();
+    }
     if (p.startsWith('/api/')) await ensureInit();
 
     // ---------- Quiz e integração Cakto ----------

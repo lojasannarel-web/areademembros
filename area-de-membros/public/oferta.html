@@ -34,6 +34,10 @@ section{padding:clamp(48px,8vw,104px) 0}
 .hero .vsl{position:relative;width:100%;max-width:420px;margin-inline:auto;aspect-ratio:9/16;overflow:hidden;border-radius:12px;background:#1b1010}
 .vsl video,.vsl-cover,.vsl-cover img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .vsl-cover img{object-fit:cover;object-position:center 20%}
+.hero-purchase{display:grid;gap:8px;max-width:440px;margin:20px 0 10px}
+.hero-purchase .btn{min-height:52px}
+.hero-purchase .hero-basic{display:block;width:fit-content;padding:9px 0;color:var(--plum);font-weight:800;text-underline-offset:3px}
+.hero-purchase .small{margin:0}
 .play{position:absolute;top:52%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;justify-content:center;width:max-content;max-width:calc(100% - 32px);min-height:66px;padding:12px 20px;border:2px solid #fff7e9;border-radius:50px;color:var(--plum);background:var(--accent);box-shadow:0 5px 24px #25100a65;font:800 19px/1.15 var(--sans)}
 .play span{font-size:25px}
 .play:hover{background:#fff1cb}
@@ -157,17 +161,22 @@ dialog p{text-align:center;margin:10px 0}
 <p class="wordmark"><b>🌺 Desafio Pilates Cristão</b></p><div class="split"><div>
 <h1>Pilates na parede para <em>se mover com mais facilidade</em></h1>
 <p class="sub">Mais de 50 aulas em vídeo para fazer em casa, com uma parede de apoio. Siga o plano de 21 manhãs com movimentos leves, versículo e oração. <b>Tudo em pé, sem aparelho.</b></p>
+<div class="hero-purchase" aria-label="Comprar o Desafio Pilates Cristão">
+  <a class="btn" id="hero-buy-complete" data-offer-plan="complete" href="https://pay.cakto.com.br/34oka5e">QUERO A COMPLETA POR R$ 24,90</a>
+  <a class="hero-basic" id="hero-buy-basic" data-offer-plan="basic" href="https://pay.cakto.com.br/9mkb4h3">Quero a Básica por R$ 19,90</a>
+  <p class="small">Pagamento único. Garantia de 30 dias.</p>
+</div>
 </div><figure>
   <div class="vsl" id="vsl-slot">
-    <video id="vsl-video" playsinline preload="metadata" aria-label="Apresentação do Desafio Pilates Cristão"></video>
+    <video id="vsl-video" playsinline preload="none" aria-label="Apresentação do Desafio Pilates Cristão"></video>
     <div class="vsl-cover" id="vsl-cover">
-      <img src="/api/quiz-image?name=eliana-capa-vsl" alt="Eliana, especialista em Pilates de Parede">
+      <img src="/oferta-vsl-capa.webp" alt="Eliana, especialista em Pilates de Parede" width="432" height="768" fetchpriority="high" decoding="async">
       <button type="button" class="play" id="vsl-play"><span aria-hidden="true">▶</span> Assistir ao vídeo</button>
     </div>
   </div>
 </figure><div class="hero-actions">
 <a class="btn" href="#oferta">VER OS PLANOS</a>
-<p class="center small">Pagamento único. Garantia de 30 dias.</p></div></div>
+</div></div>
 
 </div></section>
 <!-- 2 PROBLEMA --><section class="problem"><div class="wrap"><div class="split"><div>
@@ -241,7 +250,7 @@ dialog p{text-align:center;margin:10px 0}
       <span class="community-shot-label"><b>Minha trilha</b><small>Ampliar tela</small></span>
     </button>
     <button type="button" class="inside-card" aria-haspopup="dialog">
-      <img src="/oferta-comunidade-roleta.png" loading="lazy" decoding="async" alt="Roleta parada em 30% e painel com o prêmio e o tempo restante">
+      <img src="/oferta-comunidade-roleta.png" loading="lazy" decoding="async" alt="Roleta parada em 30% e painel com o prêmio">
       <span class="community-shot-label"><b>Roleta e prêmio</b><small>Ampliar tela</small></span>
     </button>
     <button type="button" class="inside-card" aria-haspopup="dialog">
@@ -284,39 +293,37 @@ dialog p{text-align:center;margin:10px 0}
 </div></section></main>
 <div class="anchor" hidden><a class="btn" href="#oferta">VER OS PLANOS</a></div>
 <script>
-const CONFIG={pixel:"2327705491416939",vslUrl:"/pilates-cristao-vsl.mp4",checkout:{basic:"https://pay.cakto.com.br/9mkb4h3",complete:"https://pay.cakto.com.br/34oka5e"}};
+const CONFIG={pixel:"2327705491416939",vslUrl:"/pilates-cristao-vsl-leve.mp4",checkout:{basic:"https://pay.cakto.com.br/9mkb4h3",complete:"https://pay.cakto.com.br/34oka5e"}};
 const KEYS=["utm_source","utm_medium","utm_campaign","utm_term","utm_content","src","sck","fbclid"];
 const attribution={};const q=new URLSearchParams(location.search);
 for(const k of KEYS){const v=q.get(k);if(v)attribution[k]=v}
 function checkoutUrl(base){const u=new URL(base);for(const k of KEYS)if(attribution[k])u.searchParams.set(k,attribution[k]);return u.href}
-function track(e,std=false,p={}){if(typeof window.fbq==="function")window.fbq(std?"track":"trackCustom",e,p)}
 if(CONFIG.pixel&&location.hostname==="area-de-membros-pilates-cristao.vercel.app"){
   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=true;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=true;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
   fbq("init",CONFIG.pixel);fbq("track","PageView");fbq("track","ViewContent",{content_name:"Desafio Pilates Cristão",content_category:"pagina-direta-vsl-10-blocos"});
 }
-document.getElementById("buy-basic").href=checkoutUrl(CONFIG.checkout.basic);
-document.getElementById("buy-complete").href=checkoutUrl(CONFIG.checkout.complete);
-[["buy-basic","basic",19.90,"Oferta Básica"],["buy-complete","complete",24.90,"Oferta Completa"]].forEach(([id,offer,price,title])=>{
-  document.getElementById(id).addEventListener("click",()=>{
-    track("InitiateCheckout",true,{value:price,currency:"BRL",content_name:title,content_ids:[offer]});
-    track("DirectCheckoutClick",false,{value:price,currency:"BRL",content_name:title,content_ids:[offer]});
-  });
-});
+for (const plan of Object.keys(CONFIG.checkout)) {
+  for (const id of [`buy-${plan}`, `hero-buy-${plan}`]) {
+    const link = document.getElementById(id);
+    link.dataset.offerPlan = plan;
+    link.href = checkoutUrl(CONFIG.checkout[plan]);
+  }
+}
 const vslVideo = document.getElementById("vsl-video");
 const vslCover = document.getElementById("vsl-cover");
-if (CONFIG.vslUrl) vslVideo.src = CONFIG.vslUrl;
 
 document.getElementById("vsl-play").addEventListener("click", () => {
-  track("VSLPlayClick");
   if (!CONFIG.vslUrl) {
     document.getElementById("oferta").scrollIntoView({behavior:"smooth"});
     return;
   }
+  if (!vslVideo.getAttribute("src")) vslVideo.src = CONFIG.vslUrl;
   vslVideo.controls = true;
   vslCover.hidden = true;
   vslVideo.play().catch(() => vslVideo.focus());
 });
 </script>
+<script src="/oferta-eventos.js"></script>
 <script>
 const bar=document.querySelector('.anchor');
 function updateBar(){
