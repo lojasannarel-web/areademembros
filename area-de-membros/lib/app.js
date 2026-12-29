@@ -152,7 +152,17 @@ const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': '
 
 async function handler(req, res) {
   const url = new URL(req.url, 'http://localhost');
-  const p = url.pathname;
+  // Na Vercel, api/[...path].js só casa um segmento (/api/me). Rotas com dois
+  // ou mais segmentos (/api/community/state, /api/admin/students/<id>) caíam
+  // no 404 texto puro da Vercel, fora do handler. O rewrite do vercel.json
+  // manda essas rotas para /api/__handler?__path=community/state e aqui o
+  // caminho original é reconstruído. A autenticação abaixo vale igual.
+  let p = url.pathname;
+  if (p === '/api/__handler') {
+    const routed = (url.searchParams.get('__path') || '').replace(/\/+$/, '');
+    url.searchParams.delete('__path');
+    if (/^[a-z0-9-]+(\/[a-zA-Z0-9-]+)+$/.test(routed)) p = '/api/' + routed;
+  }
   try {
     if (p.startsWith('/api/')) await ensureInit();
 

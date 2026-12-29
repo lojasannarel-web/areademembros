@@ -24,7 +24,7 @@
   async function request(action,method='GET',id) {
     const response=await fetch('/api/community/'+action+(id?'?oferta='+encodeURIComponent(id):''),{method,cache:'no-store'});
     const data=await response.json().catch(()=>({}));
-    if(!response.ok) throw new Error(data.error||'Não foi possível abrir agora. Tente novamente.');
+    if(!response.ok) throw new Error(data.error||'Não foi possível abrir agora (erro '+response.status+'). Tente novamente.');
     return data;
   }
   function openOffer(item,state) {
@@ -50,7 +50,7 @@
       highlights:[...(item.includes||[]),detail],price,
       reward:item.promotional?{percent:discount(item),original:format(item.original),current:price,savings:format(item.original-item.price),expiresAt:state.spin?.expiresAt}:undefined,
       href:file?material(item.id):preview||undefined,
-      notice:preview&&!state.checkoutPreviewActive?'Link real da Cakto. O pagamento desta oferta está inativo.':item.promotional&&!available&&!preview?'O pagamento desta oferta ainda está indisponível.':undefined,
+      notice:state.preview?'Prévia do admin: compra e material não são acionados aqui.':preview&&!state.checkoutPreviewActive?'Link real da Cakto. O pagamento desta oferta está inativo.':item.promotional&&!available&&!preview?'O pagamento desta oferta ainda está indisponível.':undefined,
       openInNewTab:!!(file||preview),
       label:file?'Abrir material':preview?'Abrir checkout na Cakto':available?'Ir para o checkout na Cakto':undefined,
       action:available?async()=>{
@@ -103,6 +103,7 @@
     const target=document.querySelector('#pc-extras-list');
     if(!target)return;
     target.replaceChildren();
+    if(state.preview) el(target,'p','Prévia do admin, só leitura. A aluna vê estes materiais na conta dela.','pc-trail-message');
     const cards=el(target,'div',null,'pc-extra-collection');
     state.catalog.forEach(item=>card(cards,item,state));
   }
@@ -218,6 +219,10 @@
       if(current)cell.setAttribute('aria-current','date');
       el(cell,'strong','Dia '+day);
       el(cell,'small',day>state.scheduledDays?'Em preparo':current?'Hoje':state.day>day?'Passou':'Em breve');
+    }
+    if(state.preview){
+      el(view,'p','Prévia do admin, só leitura. Entrar na trilha, girar a roleta e comprar são ações da aluna na conta dela.');
+      return;
     }
     if(state.day===null){
       el(view,'p','Comece a trilha hoje. O primeiro prêmio fica disponível amanhã.');

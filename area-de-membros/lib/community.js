@@ -85,6 +85,21 @@ async function handle({store, user, path, req, url, send, res, signR2Download, s
     const report = await store.rest('POST', '/rest/v1/rpc/community_report', {p_offset:offset});
     return send(res, 200, report);
   }
+  if (user.role === 'admin') {
+    // Prévia de leitura do admin ("Ver como aluna"): abre os Materiais extras
+    // sem entrar na trilha e sem acionar join, spin, checkout ou material.
+    // Não chama o RPC da trilha, então nada é gravado na conta do admin.
+    if (action !== 'state') return send(res, 403, {error:'Prévia do admin: esta ação é só para alunas.'});
+    if (req.method !== 'GET') return send(res, 405, {error:'Método não permitido.'});
+    const catalog = CATALOG.map(item => ({...catalogEntry(item, null, false, user.email), checkoutReady:false}));
+    return send(res, 200, {
+      preview:true, readOnly:true,
+      day:null, totalDays:TRAIL_DAYS, scheduledDays:OFFERS.length,
+      welcomeAudio:process.env.COMMUNITY_WELCOME_AUDIO === 'true',
+      evening:Number(hourLabel.format(new Date())) >= 18,
+      spin:null, canSpin:false, offer:null, catalog, owned:[], episodes:0
+    });
+  }
   if (user.role !== 'aluna' || user.level < 1) return send(res, 403, {error:'A comunidade é para alunas do Pilates Cristão.'});
   const method = {state:'GET', join:'POST', spin:'POST', checkout:'POST', 'catalog-checkout':'POST', material:'GET'}[action];
   if (!method) return send(res, 404, {error:'Página não encontrada.'});
@@ -95,7 +110,9 @@ async function handle({store, user, path, req, url, send, res, signR2Download, s
     p_user:user.id, p_action:['material','catalog-checkout'].includes(action) ? 'state' : action, p_offer:requested,
     p_checkout_enabled:OFFERS.some(offer => offer.id === requested && !!checkoutFor(offer, 1, user.email))
   });
+  if (!state || typeof state !== 'object') return send(res, 502, {error:'Não foi possível abrir agora. Tente novamente.'});
   if (state.error) return send(res, 409, {error:state.error});
+  if (!Array.isArray(state.owned) || !state.now) return send(res, 502, {error:'Não foi possível abrir agora. Tente novamente.'});
   const now = new Date(state.now);
   const day = state.enteredOn ? daySince(state.enteredOn, now) : null;
   if (action === 'material') {
