@@ -112,7 +112,9 @@ async function handle({store, user, path, req, url, send, res, signR2Download, s
   });
   if (!state || typeof state !== 'object') return send(res, 502, {error:'Não foi possível abrir agora. Tente novamente.'});
   if (state.error) return send(res, 409, {error:state.error});
-  if (!Array.isArray(state.owned) || !state.now) return send(res, 502, {error:'Não foi possível abrir agora. Tente novamente.'});
+  if (!state.now || (action !== 'checkout' && !Array.isArray(state.owned))) {
+    return send(res, 502, {error:'Não foi possível abrir agora. Tente novamente.'});
+  }
   const now = new Date(state.now);
   const day = state.enteredOn ? daySince(state.enteredOn, now) : null;
   if (action === 'material') {

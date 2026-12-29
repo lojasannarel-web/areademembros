@@ -5,7 +5,8 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="icon" type="image/png" href="/pc-marca.png">
 <link rel="stylesheet" href="/membros-visual.css">
-<title>Prévia de pós-compra · Pilates Cristão</title>
+<title>Ofertas para alunas · Pilates Cristão</title>
+<script src="/pos-compra-cakto.js"></script>
 <style>
   *{box-sizing:border-box}body{background:var(--pc-cream);color:var(--pc-ink);font:17px/1.55 var(--pc-sans);margin:0}
   main{width:min(100% - 26px,590px);margin:0 auto;padding:20px 0 38px}
@@ -19,6 +20,8 @@
   .post-copy a{display:block;min-height:45px;padding:11px 0;color:var(--pc-green);text-align:center}
   .post-copy .meta,.post-copy del{color:var(--pc-muted);font-size:15px}
   .menu a{text-align:left;border-bottom:1px solid var(--pc-line)}
+  .post-buttons{margin-top:14px}
+  .post-buttons a{font-size:15px}
 </style>
 <main>
   <a href="/" class="pc-brand"><img src="/pc-marca.png" width="43" height="43" alt="">Pilates Cristão</a>
@@ -56,13 +59,39 @@ if(current){
   if(current.comparison) add('p',current.comparison,'meta');
   add('p','R$ '+current.price,'total');
   add('p','Pagamento único. Prazo de 7 dias para solicitar reembolso após a compra.','meta');
-  const accept=add('button','Quero adicionar por R$ '+current.price,'pc-action');
-  accept.disabled=true;
-  add('p','Prévia da oferta. Cobrança indisponível.','meta');
-  link('Continuar sem adicionar',current.next);
+  const native=window.PILATES_CAKTO_UPSELLS?.[route];
+  if(native){
+    const slot=add('div','','post-buttons');
+    const next=step=>step?new URL('/pos-compra.html?etapa='+encodeURIComponent(step),target).href:target;
+    const buttons=document.createElement('cakto-upsell-buttons');
+    const accept=document.createElement('cakto-upsell-accept');
+    accept.setAttribute('bg-color','#254536');
+    accept.setAttribute('text-color','#ffffff');
+    accept.setAttribute('offer-id',native.offer);
+    accept.setAttribute('offer-type',native.type);
+    accept.setAttribute('upsell-accept-url',next(native.accept));
+    accept.setAttribute('upsell-reject-url',next(native.reject));
+    accept.textContent='Quero adicionar por R$ '+current.price;
+    const reject=document.createElement('cakto-upsell-reject');
+    reject.setAttribute('upsell-reject-url',next(native.reject));
+    reject.textContent='Continuar sem adicionar';
+    buttons.append(accept,reject);
+    slot.append(buttons);
+    const loader=document.createElement('script');
+    loader.src='https://caktoscripts.nyc3.cdn.digitaloceanspaces.com/upsell.js';
+    loader.addEventListener('error',()=>{
+      slot.replaceChildren();
+      add('p','Não foi possível abrir o pagamento agora. Você pode continuar para suas aulas.','meta');
+      link('Ir para minhas aulas');
+    });
+    document.body.append(loader);
+  } else {
+    add('p','Esta oferta ainda está em preparação. Você pode continuar para suas aulas.','meta');
+    link('Ir para minhas aulas');
+  }
 } else {
   card.classList.add('menu');
-  add('h1','Prévia das ofertas');
+  add('h1','Ofertas para alunas');
   for(const [step,offer] of Object.entries(flows)){
     link((step.startsWith('basica')?'Básica · ':'Completa · ')+offer.name,step);
   }
