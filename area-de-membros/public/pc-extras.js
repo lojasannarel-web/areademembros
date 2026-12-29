@@ -111,7 +111,15 @@
   async function mountExtras() {
     const target=document.querySelector('#pc-extras-list');
     if(!target)return;
-    try{renderExtras(await request('state'));}
+    try{
+      renderExtras(await request('state'));
+      const now=new Date();
+      const today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+      if(localStorage.getItem('pc-trail-popup-date')!==today){
+        localStorage.setItem('pc-trail-popup-date',today);
+        openTrail();
+      }
+    }
     catch(error){if(target.isConnected) target.textContent=error.message;}
   }
   function createDialog(title) {
