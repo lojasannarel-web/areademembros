@@ -137,6 +137,21 @@ dialog p{text-align:center;margin:10px 0}
 .inside-modules ol{margin:0;padding:0 18px 14px 42px}
 .materials-title{margin:34px 0 10px}
 @media(min-width:760px){.inside-lessons{grid-template-columns:repeat(4,minmax(0,1fr))}.inside-card b{font-size:18px}}
+.community-peek{margin-top:32px;padding:clamp(20px,4vw,36px);background:#f7eee3;border:1px solid var(--line);border-radius:18px}
+.community-peek h3{margin:0 0 10px;font-size:clamp(29px,5vw,44px)}
+.community-peek p{margin:8px 0;font-size:17px}
+.community-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:19px 0 12px}
+.community-shots .inside-card{height:100%;font:inherit}
+.community-shots .inside-card img{display:block;width:100%;height:235px;object-fit:contain;object-position:center;background:#e9e8db}
+.community-shot-label{display:grid;gap:5px;padding:11px 12px}
+.community-shot-label b{font-size:18px}
+.community-shot-label small{font-size:15px;text-decoration:underline;text-underline-offset:3px}
+.community-peek .community-note{font-size:15px}
+@media(max-width:650px){
+ .community-shots{grid-template-columns:1fr}
+ .community-shots .inside-card{display:grid;grid-template-columns:106px minmax(0,1fr);align-items:center}
+ .community-shots .inside-card img{height:133px}
+}
 </style></head><body><main>
 <!-- 1 HERO --><section class="hero"><div class="wrap">
 <p class="wordmark"><b>🌺 Desafio Pilates Cristão</b></p><div class="split"><div>
@@ -216,6 +231,27 @@ dialog p{text-align:center;margin:10px 0}
 <div class="item"><button type="button" class="cover" aria-haspopup="dialog"><img src="/api/quiz-image?name=capa-oracoes-familia" alt="Orações pela Família"><b>Orações pela Família</b>Ore por quem você ama</button></div>
 </div>
 
+<div class="community-peek" id="comunidade-por-dentro" aria-labelledby="community-peek-title">
+  <h3 id="community-peek-title">Veja a comunidade por dentro</h3>
+  <p>Você não precisa caminhar sozinha. Na sua área de membros, você encontra uma trilha de 7 dias e um bônus de boas-vindas com calendário para marcar suas manhãs e um checklist.</p>
+  <p>Nos dias com oferta liberada, gire a roleta para descobrir o desconto. O prêmio fica guardado até meia-noite, no horário de Brasília.</p>
+  <div class="community-shots">
+    <button type="button" class="inside-card" aria-haspopup="dialog">
+      <img src="/oferta-comunidade-trilha.png" loading="lazy" decoding="async" alt="Calendário da trilha de 7 dias com os sete dias visíveis">
+      <span class="community-shot-label"><b>Minha trilha</b><small>Ampliar tela</small></span>
+    </button>
+    <button type="button" class="inside-card" aria-haspopup="dialog">
+      <img src="/oferta-comunidade-roleta.png" loading="lazy" decoding="async" alt="Roleta parada em 30% e painel com o prêmio e o tempo restante">
+      <span class="community-shot-label"><b>Roleta e prêmio</b><small>Ampliar tela</small></span>
+    </button>
+    <button type="button" class="inside-card" aria-haspopup="dialog">
+      <img src="/oferta-comunidade-extras.png" loading="lazy" decoding="async" alt="Exemplo de materiais opcionais disponíveis na área de membros">
+      <span class="community-shot-label"><b>Materiais extras</b><small>Ampliar tela</small></span>
+    </button>
+  </div>
+  <p class="community-note">Prévia da área de membros com dados de demonstração.</p>
+  <p>Os materiais extras são uma continuação opcional, comprada à parte e sem assinatura.</p>
+</div>
 </div></section>
 <!-- 7 CARD OFERTA --><section class="plans"><div class="wrap">
 <h2 id="oferta">Escolha o seu plano</h2>
