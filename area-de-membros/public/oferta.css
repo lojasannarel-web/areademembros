@@ -62,3 +62,6 @@
 .play>span:last-child{animation:play-label-pulse 1.15s ease-in-out infinite}
 @keyframes play-label-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 @media(prefers-reduced-motion:reduce){.play-icon,.play>span:last-child{animation:none}}
+
+/* Oferta única R$19,90 */
+.plans.single-plan{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto;text-align:left}

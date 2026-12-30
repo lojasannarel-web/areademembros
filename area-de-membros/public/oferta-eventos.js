@@ -25,7 +25,7 @@
 
   document.querySelectorAll('[data-offer-plan]').forEach(link => {
     const plan = link.dataset.offerPlan;
-    const details = plan === 'basic' ? { value: 14.9, content_name: 'Oferta Básica' } : { value: 24.9, content_name: 'Oferta Completa' };
+    const details = { value: 19.9, content_name: 'Desafio Pilates Cristão 50+' };
     const fields = { ...details, plan, currency: 'BRL', content_ids: [plan] };
     function onClick(event) {
       if (event.type === 'auxclick' && event.button !== 1) return;

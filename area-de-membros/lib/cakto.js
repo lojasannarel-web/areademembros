@@ -3,7 +3,7 @@ const {OFFERS: COMMUNITY_OFFERS} = require('./community');
 const TEST_PRODUCT_ID = 'f66304cf-ed1d-46a1-9a1a-8dac1403d020';
 const PRODUCTS = new Map([
   [TEST_PRODUCT_ID,1],
-  ['e26d6a91-7fe8-4eb8-9008-5a3fd4a1245b',1],
+  ['e26d6a91-7fe8-4eb8-9008-5a3fd4a1245b',4] // checkout 9mkb4h3: oferta única R$19,90 com acesso completo,
   ['1c398125-9e41-4d0a-96d9-11068a8ced7e',4],
   ['7af686e8-ceec-4d97-b894-5e15c46542d0',5],
   ['4ecc5877-5fac-4da0-8981-3765159c7b04',1],
