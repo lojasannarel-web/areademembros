@@ -21,6 +21,14 @@
 }
 
 .laptop .lesson-still { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; }
+.community-screens { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; max-width:690px; margin:18px auto 0; text-align:left; }
+.community-screens figure { display:flex; flex-direction:column; gap:6px; padding:10px; border-radius:13px; background:#fffdfa; border:1px solid var(--line); }
+.community-screens img { width:100%; height:190px; object-fit:contain; object-position:center; border-radius:8px; }
+.community-screens figcaption { color:#375744; font-weight:700; font-size:15px; }
+@media(max-width:520px) {
+  .community-screens { grid-template-columns:none; grid-auto-columns:70%; grid-auto-flow:column; overflow-x:auto; scroll-snap-type:x mandatory; padding-block:1px 9px; }
+  .community-screens figure { scroll-snap-align:start; }
+}
 .offer-short { width:min(100%,390px); margin:28px auto 0; text-align:center; }
 .hero .offer-short { margin-top:19px; }
 .offer-ticket { display:grid; grid-template-columns:1fr auto; align-items:center; gap:12px; background:#fffdfa; border:1px solid #b9c6b9; border-top:4px solid #537561; border-radius:13px; padding:14px 15px; text-align:left; }
@@ -83,6 +91,11 @@
       <img src="./oferta-media/destrava.webp" alt="" loading="lazy">
     </div>
   </figure>
+  <div class="community-screens" aria-label="Telas da comunidade Pilates Cristão" tabindex="0">
+    <figure><img src="./oferta-media/trilha-vsl.jpg" alt="Trilha de sete dias com o calendário aberto" loading="lazy"><figcaption>Trilha de 7 dias</figcaption></figure>
+    <figure><img src="./oferta-comunidade-roleta.png" alt="Tela da roleta com o prêmio do dia" loading="lazy"><figcaption>Roleta do dia</figcaption></figure>
+    <figure><img src="./oferta-comunidade-extras.png" alt="Tela com os materiais extras da comunidade" loading="lazy"><figcaption>Materiais extras</figcaption></figure>
+  </div>
   <div class="narrow showcase-copy" id="entregas" style="margin-top:34px">
   <ul class="delivery-list" role="list">
     <li><strong>Destrava 21</strong> — siga os exercícios escritos de cada manhã.</li>

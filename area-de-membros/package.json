@@ -3,9 +3,13 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "build:offer-video": "node build-offer-video.js"
   },
   "engines": {
     "node": ">=18"
+  },
+  "devDependencies": {
+    "@ffmpeg-installer/ffmpeg": "1.1.0"
   }
 }
