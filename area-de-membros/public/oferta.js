@@ -60,7 +60,7 @@
   });
 
   const lesson = document.getElementById('lesson-preview');
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (lesson && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const inView = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) {
         lesson.pause();
