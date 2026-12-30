@@ -9,7 +9,7 @@ const OFFERS = [
     headline: 'Mais 30 manhãs para seguir em movimento',
     description: 'Treine pernas, abdômen e postura em pé, com a parede de casa como apoio.',
     includes: ['Calendário de 30 manhãs', 'Fichas de movimentos na parede', 'Progressão semanal e um versículo por manhã'],
-    original: 2700, total: 1890, result: '30% OFF', segment: 2,
+    catalog: 2700, anchor: 19700, total: 1890, result: '90,4% OFF', savings: 'Economia de R$ 178,10 (90,4%).', segment: 2,
     env: 'DESTRAVA_30', pdf: 'destrava-30.pdf', guidance:{prefix:'destrava-30-audio',count:30},
     productId: 'fb9bc2c1-e71e-4312-b3f3-7fb6f1f6346d', checkout: 'https://pay.cakto.com.br/gscyfqk'
   },
@@ -18,7 +18,7 @@ const OFFERS = [
     headline: 'Comece a manhã ouvindo uma palavra de fé',
     description: 'Ouça um versículo, uma oração curta e uma frase enquanto se arruma.',
     includes: ['90 manhãs de áudio', 'Uma faixa curta por dia', 'Dias organizados por tema'],
-    original: 1990, total: 1490, result: 'Cupom especial de R$ 5,00', segment: 5,
+    catalog: 1990, anchor: 9700, total: 1490, result: '84,6% OFF', savings: 'Economia de R$ 82,10 (84,6%).', segment: 5,
     env: 'MANHAS_AUDIO',
     productId: '2e4dbd9c-df56-4983-a89c-0129ee90ae3e', checkout: 'https://pay.cakto.com.br/qx4uetb'
   },
@@ -27,7 +27,7 @@ const OFFERS = [
     headline: 'Treine os movimentos que você usa todo dia',
     description: 'Pratique levantar da cadeira, usar o degrau e carregar compras com apoio.',
     includes: ['Calendário de 14 dias', 'Fichas de movimentos em pé', 'Progressão com cuidados para joelho e coluna'],
-    original: 2700, total: 1690, result: 'A roleta parou no setor 40%', savings: 'Economia no preço final de R$ 10,10 (37,4%).', segment: 3,
+    catalog: 2700, anchor: 14700, total: 1690, result: 'A roleta parou no setor 88,5%', savings: 'Economia de R$ 130,10 (88,5%).', segment: 3,
     env: 'ESCADA_CADEIRA', pdf: 'escada-e-cadeira-firme.pdf', guidance:{prefix:'escada-cadeira-audio',count:14},
     productId: '5775593b-d182-4921-a341-970552034b78', checkout: 'https://pay.cakto.com.br/zpr7w8e'
   }
@@ -64,14 +64,14 @@ function checkoutFor(offer, day, email, fullPrice = false) {
 }
 
 function catalogEntry(offer, promotionalOffer, owned, email) {
-  const {id,name,description,headline,includes,cover,original,total,result,savings} = offer;
+  const {id,name,description,headline,includes,cover,catalog,anchor,total,result,savings} = offer;
   const mode = offer === SIMPLE_WALL ? 'upsell' : 'trail';
   const promotional = promotionalOffer?.id === id;
   const item = {id,name,description,headline,includes,cover:cover||id,mode,owned};
   if (owned) return {...item,hasPdf:!!offer.pdf,guidance:process.env.COMMUNITY_GUIDANCE_AUDIO_ENABLED==='true'?offer.guidance?.count||0:0};
-  if (mode === 'upsell') return {...item,price:total,checkoutReady:!!checkoutFor(offer,null,email),comparison:{name:'Programa completo Destrava 30',price:OFFERS[0].original}};
-  if (!promotional) return {...item,price:original,checkoutReady:!!checkoutFor(offer,null,email,true)};
-  return {...item,price:total,original,result,savings,promotional:true,checkoutReady:promotionalOffer.checkoutReady};
+  if (mode === 'upsell') return {...item,price:total,checkoutReady:!!checkoutFor(offer,null,email),comparison:{name:'Programa completo Destrava 30',price:OFFERS[0].catalog}};
+  if (!promotional) return {...item,price:catalog,checkoutReady:!!checkoutFor(offer,null,email,true)};
+  return {...item,price:total,original:anchor,result,savings,promotional:true,checkoutReady:promotionalOffer.checkoutReady};
 }
 
 async function handle({store, user, path, req, url, send, res, signR2Download, sameOrigin}) {
@@ -100,7 +100,7 @@ async function handle({store, user, path, req, url, send, res, signR2Download, s
       spin:null, canSpin:false, offer:null, catalog, owned:[], episodes:0
     });
   }
-  if (user.role !== 'aluna' || user.level < 1) return send(res, 403, {error:'A comunidade é para alunas do Pilates Cristão.'});
+  if (user.role !== 'aluna' || (user.level < 1 && !(user.caktoAccessMask & 8))) return send(res, 403, {error:'A comunidade é para alunas do Pilates Cristão.'});
   const method = {state:'GET', join:'POST', spin:'POST', checkout:'POST', 'catalog-checkout':'POST', material:'GET'}[action];
   if (!method) return send(res, 404, {error:'Página não encontrada.'});
   if (req.method !== method) return send(res, 405, {error:'Método não permitido.'});

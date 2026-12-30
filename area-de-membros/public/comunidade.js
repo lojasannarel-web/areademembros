@@ -2,7 +2,7 @@ const content = document.querySelector('#content');
 const statusLine = document.querySelector('#status');
 const params = new URLSearchParams(location.search);
 const money = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
-const labels = ['10% OFF','20% OFF','30% OFF','40% OFF','50% OFF','BÔNUS SURPRESA'];
+const labels = ['10% OFF','20% OFF','90,4% OFF','88,5% OFF','50% OFF','84,6% OFF'];
 const segments = {'destrava-30':2,'manhas-com-deus-audio':5,'escada-e-cadeira-firme':3};
 
 function node(tag,text,parent,className) {

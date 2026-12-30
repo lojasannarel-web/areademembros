@@ -583,9 +583,9 @@ function ofertaComplemento(nivel, titulo, imagem, documentCover=false){
   PilatesUI.offer({
     title:titulo,
     description:'Continue sua rotina com os módulos e materiais do Pilates Cristão Completa. O acesso é liberado na mesma conta após a compra.',
-    highlights:['Aperta o Play e SOS Joelho e Coluna','Destrava Coluna, Pernas Firmes e Barriga Leve','Devocionais para acompanhar sua rotina'],
+    highlights:['Mais de 50 aulas em vídeo','Aperta o Play e SOS Joelho e Coluna','Destrava Coluna, Pernas Firmes e Barriga Leve','Devocionais para acompanhar sua rotina'],
     image:imagem, documentCover,
-    ...(oferta?{href:oferta.checkoutUrl,label:'Ver oferta Completa',openInNewTab:true}:{})
+    ...(oferta?{href:oferta.checkoutUrl,label:'Ver oferta Completa por '+oferta.price,openInNewTab:true}:{})
   });
 }
 function abrirModulo(id, abrirTela){
@@ -920,7 +920,7 @@ function telaCurso(){
       </button>
       ${aberto?`<div class="acordeao-corpo">
         <p class="desc" style="padding-top:14px">${esc(m.description||'')}</p>
-        <div class="meta"><span class="pilula">${m.lessons.length} aulas</span><span class="pilula ${m.locked?'':'verde'}">${m.locked?nivelTexto(m.level):feitas+' de '+m.lessons.length+' feitas'}</span></div>
+        <div class="meta"><span class="pilula">${m.lessons.length} aulas</span><span class="pilula ${m.locked?'':'verde'}">${m.locked?(m.level===1?'Na Completa':nivelTexto(m.level)):feitas+' de '+m.lessons.length+' feitas'}</span></div>
         ${m.lessons.length?m.lessons.map((l,j)=>`<div>
           <div class="aula ${l.done?'feita':''}">
             ${l.locked?'<span class="cadeado"><span aria-hidden="true">🔒</span><span class="sr-only">Aula travada</span></span>':`<button type="button" class="check" aria-pressed="${l.done}" aria-label="${l.done?'Desmarcar':'Marcar'} a aula ${esc(l.title)} como feita" onclick="marcar('${l.id}',${!l.done})"><span aria-hidden="true">${l.done?'✓':''}</span></button>`}
@@ -1013,7 +1013,7 @@ function adminModulos(){
     <div class="campo"><label for="nmTitulo">Título</label><input id="nmTitulo"></div>
     <div class="campo"><label for="nmDesc">Descrição</label><textarea id="nmDesc" rows="2"></textarea></div>
     <div class="linha"><div class="campo"><label for="nmNivel">Nível de acesso</label><select id="nmNivel">
-      <option value="1">1, desafio R$19,90</option><option value="2">2, acesso ao complemento 1</option><option value="3">3, oferta Completa R$24,90</option></select></div>
+      <option value="1">1, desafio (aulas + materiais)</option><option value="2">2, acesso ao complemento 1</option><option value="3">3, oferta Completa R$24,90</option></select></div>
     <div class="campo"><label for="nmCapa">Capa, subir imagem</label><input type="file" id="nmCapa" accept="image/*"></div></div>
     <button type="button" class="btn" onclick="criarModulo()">Criar módulo</button></div>
   ${content.modules.map(m=>`<div class="cartao">
@@ -1067,7 +1067,7 @@ function adminAlunas(){
     <div class="linha"><div class="campo"><label for="naNome">Nome</label><input id="naNome" name="name" autocomplete="off"></div>
     <div class="campo"><label for="naEmail">E-mail</label><input id="naEmail" type="email" name="email" autocomplete="off" autocapitalize="none" spellcheck="false"></div></div>
     <div class="linha"><div class="campo"><label for="naFone">WhatsApp</label><input id="naFone" type="tel" name="phone" autocomplete="off" inputmode="tel"></div>
-    <div class="campo"><label for="naNivel">Nível</label><select id="naNivel"><option value="1">1, desafio R$19,90</option><option value="2">2, acesso ao complemento 1</option><option value="3">3, oferta Completa R$24,90</option></select></div></div>
+    <div class="campo"><label for="naNivel">Nível</label><select id="naNivel"><option value="1">1, desafio (aulas + materiais)</option><option value="2">2, acesso ao complemento 1</option><option value="3">3, oferta Completa R$24,90</option></select></div></div>
     <button type="button" class="btn" onclick="criarAluna()">Criar aluna e gerar senha</button>
     <div id="novaSenha"></div></div>
   <div class="cartao"><h2>Alunas (${alunos.length})</h3>

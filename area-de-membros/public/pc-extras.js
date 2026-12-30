@@ -1,6 +1,6 @@
 (() => {
   const prices=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
-  const labels=['10%','20%','30%','37,4%','50%','25,1%'];
+  const labels=['10%','20%','90,4%','88,5%','50%','84,6%'];
   const percents=new Intl.NumberFormat('pt-BR',{style:'percent',maximumFractionDigits:1});
   const positions={'destrava-30':2,'manhas-com-deus-audio':5,'escada-e-cadeira-firme':3};
   const spinMs=6100;

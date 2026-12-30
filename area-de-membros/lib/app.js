@@ -108,12 +108,16 @@ function signR2Download(key, method = 'GET') {
   return 'https://' + host + objectPath + '?' + query + '&X-Amz-Signature=' + signature;
 }
 const UPGRADE_CHECKOUT = 'https://pay.cakto.com.br/9n6e7ea';
+// Upgrade da Básica escrita (R$14,90, sem vídeos) para a Completa: total R$10,00, sem bump.
+const UPGRADE_WRITTEN_CHECKOUT = 'https://pay.cakto.com.br/h4wp733';
 const ORDER_NAMES = {
   1: 'Desafio Pilates Cristão / Básica',
   2: 'Aperta o Play + SOS Joelho e Coluna',
   3: 'Destrava Coluna + Pernas Firmes + Barriga Leve',
   4: 'Desafio Pilates Cristão / Completa',
-  5: 'Upgrade para Completa'
+  5: 'Upgrade para Completa',
+  6: 'Desafio Pilates Cristão / Básica escrita + comunidade',
+  7: 'Upgrade R$10 para Completa'
 };
 // PDFs dos produtos no R2 privado, chave pdfs/<arquivo>. Download só pela rota autenticada.
 const MATERIALS = [
@@ -129,15 +133,31 @@ const MATERIALS = [
   { level: 3, title: '365 Manhãs com as Mulheres da Bíblia', key: 'pdfs/10-365-Manhas-com-as-Mulheres-da-Biblia.pdf' },
   { level: 3, title: '30 Dias de Oração pela Família', key: 'pdfs/11-30-Dias-de-Oracao-pela-Familia.pdf' }
 ];
+// Máscara de acesso: bit0=nível1 antigo (materiais + aulas em vídeo),
+// bit1=nível2, bit2=nível3, bit3=Básica escrita (comunidade + materiais
+// escritos do nível 1, SEM aulas em vídeo).
+const WRITTEN_MASK = 8;
+function hasWritten(user) {
+  return user.role === 'admin' || (user.caktoAccessMask == null
+    ? user.level >= 1
+    : (user.legacyLevel || 0) >= 1 || !!(user.caktoAccessMask & 1) || !!(user.caktoAccessMask & WRITTEN_MASK));
+}
+function hasVideos(user) {
+  return user.role === 'admin' || (user.caktoAccessMask == null
+    ? user.level >= 1
+    : (user.legacyLevel || 0) >= 1 || !!(user.caktoAccessMask & 1));
+}
 function canAccessLevel(user, level) {
+  if (level === 1) return hasWritten(user);
   return user.role === 'admin' || (user.caktoAccessMask == null
     ? level <= user.level
     : level <= (user.legacyLevel || 0) || !!(user.caktoAccessMask & (1 << (level - 1))));
 }
+// Módulos de curso (vídeo) nível 1 exigem aulas liberadas; módulos só de
+// material são julgados por canAccessLevel no chamador.
 function canAccessModule(user, module) {
-  return user.role === 'admin' || (user.caktoAccessMask == null
-    ? module.level <= user.level
-    : module.level <= (user.legacyLevel || 0) || !!(user.caktoAccessMask & (1 << (module.level - 1))));
+  if (module.level === 1) return hasVideos(user);
+  return canAccessLevel(user, module.level);
 }
 
 // Arquivo no Supabase Storage fica guardado como storage:caminho e vira link assinado na leitura.
@@ -320,7 +340,9 @@ async function handler(req, res) {
           const [modules, lessons] = await Promise.all([store.listModules(), store.listLessons()]);
           const lesson = lessons.find(l => l.id === lessonId);
           const module = lesson && modules.find(m => m.id === lesson.moduleId);
-          if (!lesson || !module || !canAccessModule(user, module) || !lesson.fileUrl || !lesson.fileUrl.startsWith('r2:')) {
+          const fileAllowed = lesson && module && (canAccessModule(user, module) ||
+            (module.level === 1 && !lesson.videoUrl && hasWritten(user)));
+          if (!lesson || !module || !fileAllowed || !lesson.fileUrl || !lesson.fileUrl.startsWith('r2:')) {
             return send(res, 404, { error: 'material não encontrado' });
           }
           key = lesson.fileUrl.slice(3);
@@ -337,9 +359,9 @@ async function handler(req, res) {
         ]);
         const done = new Set(progress.map(x => x.lessonId));
         const modules = await Promise.all(allModules.map(async m => {
-          const locked = !canAccessModule(user, m);
           const rawLessons = allLessons.filter(l => l.moduleId === m.id);
           const kind = (rawLessons.length && rawLessons.every(l => !l.videoUrl && l.fileUrl)) || /pdf|materiais/i.test(m.title || '') ? 'material' : 'curso';
+          const locked = kind === 'material' ? !canAccessLevel(user, m.level) : !canAccessModule(user, m);
           return {
             ...m, locked, kind,
             coverRaw: admin ? m.cover : '',
@@ -362,10 +384,14 @@ async function handler(req, res) {
           cover: '/pc-material-' + String(index+1).padStart(2,'0') + '.jpg',
           url: canAccessLevel(user, mat.level) ? '/api/material?key=' + encodeURIComponent(mat.key) : ''
         }));
-        const bumps = canAccessLevel(user, 1) ? [2, 3].map(level => ({
-          level, name: 'Oferta Completa', price: 'R$5,00',
-          owned: canAccessLevel(user, level),
-          checkoutUrl: UPGRADE_CHECKOUT + '?email=' + encodeURIComponent(user.email)
+        const writtenOnly = hasWritten(user) && !hasVideos(user);
+        const upgrade = writtenOnly
+          ? { price: 'R$10,00', checkout: UPGRADE_WRITTEN_CHECKOUT }
+          : { price: 'R$5,00', checkout: UPGRADE_CHECKOUT };
+        const bumps = hasWritten(user) ? [...(writtenOnly ? [1] : []), 2, 3].map(level => ({
+          level, name: 'Oferta Completa', price: upgrade.price,
+          owned: level === 1 ? hasVideos(user) : canAccessLevel(user, level),
+          checkoutUrl: upgrade.checkout + '?email=' + encodeURIComponent(user.email)
         })) : [];
         return send(res, 200, { user: publicUser(user), modules, materials, bumps, totalLessons: all.length, doneLessons: all.filter(l => l.done).length });
       }
@@ -469,7 +495,7 @@ async function handler(req, res) {
           status: o.status, amount: o.amount, occurredAt: o.occurredAt,
           accessLevel: byEmail.get(o.email)?.level ?? null
         }));
-        const summary = [1, 2, 3, 4, 5].map(level => ({
+        const summary = [1, 2, 3, 4, 5, 6, 7].map(level => ({
           level, product: ORDER_NAMES[level],
           paid: rows.filter(r => r.level === level && r.status === 'paid').length
         }));

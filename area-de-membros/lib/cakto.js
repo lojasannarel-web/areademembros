@@ -11,6 +11,25 @@ const PRODUCTS = new Map([
   ['47ae2243-eb84-4039-be2f-d92eb9c6e3a6',3]
 ]);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+// Produtos novos (Básica escrita R$14,90 e Upgrade R$10): o UUID do produto
+// na Cakto (campo product.id do webhook) ainda não está no repo nem em env.
+// Ele NÃO é o código curto do checkout (38kxx3j/h4wp733) nem o UUID da
+// imagem do produto na página do checkout. Quando o GPT/Anaue passar os
+// UUIDs, basta definir na Vercel (Production) e redeployar:
+//   CAKTO_PRODUCT_BASIC_WRITTEN=<uuid>  -> nível 6 (comunidade + escritos, sem vídeos)
+//   CAKTO_PRODUCT_UPGRADE_10=<uuid>     -> nível 7 (sobe Básica antiga ou escrita p/ Completa)
+// Sem essas envs, compra desses produtos é ignorada pelo webhook (sem
+// provisionamento automático) e precisa de liberação manual.
+function productLevel(productId){
+  if(PRODUCTS.has(productId))return PRODUCTS.get(productId);
+  const id=String(productId||'').trim().toLowerCase();
+  if(!UUID.test(id))return undefined;
+  const basicWritten=(process.env.CAKTO_PRODUCT_BASIC_WRITTEN||'').trim().toLowerCase();
+  if(id===basicWritten)return 6;
+  const upgrade10=(process.env.CAKTO_PRODUCT_UPGRADE_10||'').trim().toLowerCase();
+  if(id===upgrade10)return 7;
+  return undefined;
+}
 const EVENTS = new Set(['opening','quiz_start','question_shown','answer','result','commitment_1','vsl_shown','vsl_play','pitch','commitment_2','offer_shown','checkout','exit']);
 const QUIZ_OPTIONS = { 1: [3,4,3,3,3,3,4,3], 2: [4,5,3,3,4,4,4,4,4,4,5], 3: [4,5,3,3,4,4,4,4,4,4,5] };
 const NUMERIC_QUESTIONS = { 12: { min: 50, max: 260, integer: true }, 13: { min: 20, max: 500 }, 14: { min: 20, max: 500 } };
@@ -59,7 +78,7 @@ async function handleEvent(store,req,raw,hashPassword){
   for(const d of data){
     const productId=d?.product?.id;
     if(productId===TEST_PRODUCT_ID ? !testSignature : !productionSignature)continue;
-    const level=PRODUCTS.get(productId);
+    const level=productLevel(productId);
     const communityOffer=COMMUNITY_OFFERS.find(offer => productId && productId===(process.env['COMMUNITY_PRODUCT_'+offer.env]||offer.productId));
     const miniProduct=productId && productId===process.env.COMMUNITY_PRODUCT_DESTRAVA_FICHAS;
     if(!level&&!communityOffer&&!miniProduct)continue;
@@ -123,4 +142,4 @@ async function redeemLogin(store,token){
   if(!user||user.blocked)return null;
   return user;
 }
-module.exports={handleEvent,recordQuiz,redeemLogin};
+module.exports={handleEvent,recordQuiz,redeemLogin,productLevel};
