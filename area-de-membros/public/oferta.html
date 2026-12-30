@@ -1,6 +1,5 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="21 manhãs de Pilates Cristão em pé, na parede da sua casa. Movimentos, versículo e oração para começar o dia."><title>Pilates Cristão | 21 manhãs na parede</title><link rel="stylesheet" href="./oferta.css"><script src="./oferta.js" defer></script><meta name="robots" content="noindex,nofollow"><style>
-.laptop .lesson-still { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; }
 .offer-short { width:min(100%,390px); margin:28px auto 0; text-align:center; }
 .hero .offer-short { margin-top:18px; }
 .offer-ticket { overflow:hidden; border:1px solid #839685; border-radius:13px; background:#fffdfa; text-align:left; }
@@ -67,7 +66,7 @@
     <div class="laptop">
       <div class="laptop-screen">
         <div class="course-bar"><img src="./oferta-media/pc-marca.png" alt=""> Pilates Cristão <span>Área de alunas</span></div>
-        <img class="lesson-still" src="./oferta-media/aula-facil.jpg" width="640" height="360" loading="lazy" alt="Aluna com os pés no chão e as mãos apoiadas na parede">
+        <video id="lesson-preview" src="./oferta-media/aula-previa.mp4#t=4.85" preload="none" muted playsinline poster="./oferta-media/aula-facil.jpg" aria-label="Trecho de aula com os pés no chão e as mãos apoiadas na parede"></video>
         <div class="course-caption">Fundamentos e progressão <span>Aula em vídeo</span></div>
       </div>
     </div>
@@ -184,6 +183,16 @@
     <p class="note cohort">Próxima turma <time datetime="2027-01-05">05/01</time></p>
   </div></div></section>
 </main><script>
+  const lesson = document.getElementById('lesson-preview');
+  const startAt = 4.85;
+  lesson.defaultPlaybackRate = 0.75;
+  lesson.addEventListener('loadedmetadata', () => {
+    if (lesson.currentTime < startAt) lesson.currentTime = startAt;
+  }, { once: true });
+  lesson.addEventListener('ended', () => {
+    lesson.currentTime = startAt;
+    lesson.play().catch(() => {});
+  });
 if (location.hostname === 'area-de-membros-pilates-cristao.vercel.app' && location.pathname === '/oferta.html') {
   const events = document.createElement('script');
   events.src = './oferta-eventos.js';
