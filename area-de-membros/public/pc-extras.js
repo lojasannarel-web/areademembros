@@ -115,7 +115,8 @@
       renderExtras(await request('state'));
       const now=new Date();
       const today=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
-      if(localStorage.getItem('pc-trail-popup-date')!==today){
+      const entry = new URLSearchParams(location.search);
+      if (entry.get('trilha') !== '1' && !entry.has('oferta') && localStorage.getItem('pc-trail-popup-date') !== today) {
         localStorage.setItem('pc-trail-popup-date',today);
         openTrail();
       }
