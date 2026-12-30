@@ -18,17 +18,43 @@
 
   const video = document.getElementById('vsl-video');
   const play = document.getElementById('vsl-play');
-  play.addEventListener('click', async () => {
+  const resume = document.getElementById('vsl-resume');
+  const box = document.getElementById('vsl-box');
+  let started = false;
+  async function startVideo() {
     if (!video.hasAttribute('src')) video.src = './oferta-media/vsl.mp4';
-    video.controls = true;
-    play.hidden = true;
+    if (video.ended) video.currentTime = 0;
     try {
       await video.play();
+      started = true;
+      box.classList.add('playing');
+      play.hidden = true;
+      resume.hidden = true;
+      video.controls = true;
       video.focus({preventScroll:true});
     } catch {
-      play.hidden = false;
+      if (!started) play.hidden = false;
+      else resume.hidden = false;
       video.controls = false;
     }
+  }
+  play.addEventListener('click', startVideo);
+  resume.addEventListener('click', startVideo);
+  video.addEventListener('playing', () => {
+    started = true;
+    box.classList.add('playing');
+    play.hidden = true;
+    resume.hidden = true;
+    video.controls = true;
+  });
+  video.addEventListener('pause', () => {
+    if (!started || video.ended || video.currentTime <= 0) return;
+    resume.hidden = false;
+    video.controls = false;
+  });
+  video.addEventListener('ended', () => {
+    resume.hidden = false;
+    video.controls = false;
   });
 
   const lesson = document.getElementById('lesson-preview');
