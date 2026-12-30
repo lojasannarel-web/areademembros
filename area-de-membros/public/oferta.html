@@ -1,30 +1,43 @@
 <!doctype html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="21 manhãs de Pilates Cristão em pé, na parede da sua casa. Movimentos, versículo e oração para começar o dia."><title>Pilates Cristão | 21 manhãs na parede</title><link rel="stylesheet" href="./oferta.css"><script src="./oferta.js" defer></script><script src="./oferta-eventos.js" defer></script></head>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="21 manhãs de Pilates Cristão em pé, na parede da sua casa. Movimentos, versículo e oração para começar o dia."><title>Pilates Cristão | 21 manhãs na parede</title><link rel="stylesheet" href="./oferta.css"><script src="./oferta.js" defer></script><meta name="robots" content="noindex,nofollow"><style>
+:root { --bg:#faf7f0; --white:#fffdfa; --terra:#914529; --terra-dark:#74361f; --line:#e5dace; }
+.hero { padding:24px 0 42px; background:radial-gradient(ellipse at top,#f2eadc,transparent 75%); }
+.hero .brand { margin-bottom:16px; color:#385445; }
+.hero h1 { font-size:clamp(38px,8.8vw,65px); max-width:12ch; margin:auto; }
+.hero h1 em { color:#385445; font-style:normal; }
+.hero .lead { margin:12px auto 18px; }
+.hero .vsl:not(.playing) { aspect-ratio:16 / 9; width:min(100%,470px); }
+.hero .vsl:not(.playing) .vsl-cover { object-fit:cover; }
+.hero .vsl.playing { width:min(100%,352px); }
+.band { padding:clamp(35px,7vw,62px) 0; }
+.offer { background:#f3eade; }
+.plan.complete { max-width:480px; margin:auto; padding:clamp(19px,5vw,29px); border:1px solid #c6aa92; }
+.payment-note { color:#5d4b3d; margin-top:3px; }
+.guarantee .seal { display:none; }
+@media (max-width:420px) {
+  .wrap { width:calc(100% - 32px); }
+  .hero .btn { width:100%; }
+  h2 { font-size:34px; }
+}
+</style></head>
 <body><main>
 <section class="hero" aria-labelledby="titulo"><div class="wrap narrow">
   <div class="brand"><img src="./oferta-media/pc-marca.png" alt="" width="30" height="30"> Pilates Cristão</div>
-  <h1 id="titulo"><em>Melhore as dores</em> e destrave seu corpo!</h1>
-  <p class="lead">Desafio de <strong>pilates na parede</strong> para mulheres <strong>cristãs com mais de 50 anos</strong></p>
+  <h1 id="titulo">21 manhãs de <em>Pilates Cristão</em></h1>
+  <p class="lead">Pilates em pé, com apoio na parede, para mulheres cristãs acima de 50 anos.</p>
   <figure class="vsl" id="vsl-box">
     <video id="vsl-video" preload="none" playsinline poster="./oferta-media/capa-vsl-postura.svg" aria-label="Apresentação do desafio Pilates Cristão"></video>
     <img class="vsl-cover" src="./oferta-media/capa-vsl-postura.svg" alt="A mesma mulher primeiro curvada e cansada, depois ereta e sorrindo" width="960" height="540" fetchpriority="high">
     <button id="vsl-play" class="play" type="button" aria-label="Assistir ao vídeo"><span class="play-icon" aria-hidden="true">▶</span><span>Assistir ao vídeo</span></button>
     <button id="vsl-resume" class="resume" type="button" hidden aria-label="Toque para continuar o vídeo"><span class="resume-play" aria-hidden="true">▶</span><span class="resume-text">Toque para continuar</span></button>
   </figure>
-  <a class="btn" data-offer-plan="single" href="https://pay.cakto.com.br/9mkb4h3">Clique aqui para participar</a><p class="note cohort">Próxima turma <time datetime="2027-01-05">05/01</time></p>
+  <a class="btn" data-offer-plan="single" href="https://pay.cakto.com.br/9mkb4h3">Quero participar por R$ 19,90</a><p class="note cohort">Próxima turma <time datetime="2027-01-05">05/01</time></p>
 </div></section>
 
-<section class="band white" id="depoimentos"><div class="wrap narrow">
-  <h2>O que as alunas falam:</h2>
-  <div class="quotes">
-    <figure><blockquote>“Eu amei as aulas, são fáceis e funcionam muito. A professora é nota 10, minha dor do ciático sumiu.”</blockquote><figcaption><img src="/api/quiz-image?name=depoimento-01-marcia" width="560" height="560" loading="lazy" alt="Retrato de Márcia"><span>Márcia, 54 anos</span></figcaption></figure>
-    <figure><blockquote>“Tenho 62 anos e minha dor na coluna estava terrível. Em uma semana a dor sumiu e perdi 4kg”</blockquote><figcaption><img src="/api/quiz-image?name=depoimento-02-rosangela" width="560" height="560" loading="lazy" alt="Retrato de Rosângela"><span>Rosângela, 62 anos</span></figcaption></figure>
-    <figure><blockquote>“Gostaria de agradecer a professora, tenho 65 anos com artrose, hérnia de disco e dor joelho. Perdi 3kg tbm, em uma semana sou outra mulher.”</blockquote><figcaption><img src="/api/quiz-image?name=depoimento-03-sandra" width="560" height="560" loading="lazy" alt="Retrato de Sandra"><span>Sandra, 65 anos</span></figcaption></figure>
-  </div>
-</div></section>
+
 
 <section class="band showcase-band" id="comunidade"><div class="wrap">
-  <div class="narrow showcase-copy"><h2 id="entregas-titulo">Veja tudo que você vai receber:</h2>
+  <div class="narrow showcase-copy"><h2 id="entregas-titulo">Por dentro do desafio</h2>
   <p class="lead">Encontre seus materiais, as aulas em vídeo e a comunidade no celular ou no computador.</p></div>
   <figure class="showcase" aria-label="Área de alunas no notebook e no celular, com os materiais em destaque">
     <div class="laptop">
@@ -57,35 +70,19 @@
     <li><strong>Devocional 365</strong> — tenha uma leitura devocional para cada dia.</li>
     <li><strong>Orações pela Família</strong> — separe um momento para orar pela sua família.</li>
   </ul>
-  <a class="btn" data-offer-plan="single" href="https://pay.cakto.com.br/9mkb4h3" style="margin-top:26px">Clique aqui para participar</a>
+  <a class="btn" data-offer-plan="single" href="https://pay.cakto.com.br/9mkb4h3" style="margin-top:26px">Quero participar por R$ 19,90</a>
   </div>
 </div></section>
 
-<section class="band white" id="para-quem"><div class="wrap narrow">
-  <h2>O Pilates Cristão é pra quem...</h2>
-  <div class="persona">
-    <img src="./oferta-media/persona-recorte.webp" width="440" height="650" alt="Mulher madura em pé" loading="lazy">
-    <span>Quer aliviar as dores no corpo</span><span>Quer levantar sem tanta dor</span><span>Quer cuidar do corpo depois dos 50</span><span>Quer se sentir mais leve</span><span>Quer melhorar a qualidade de vida</span><span>Quer mais disposição de manhã</span>
-  </div>
-  <aside class="health">
-    <p>O Pilates em casa é <strong>100% seguro e recomendado pelos médicos</strong> para o tratamento de todas as patologias, principalmente:</p>
-  </aside>
-  <ol class="health-list">
-    <li>Dores na coluna, lombar e cervical;</li>
-    <li>Hérnia de disco e bico de papagaio;</li>
-    <li>Dores no joelho, quadril e ombro;</li>
-    <li>Osteoporose, artrite e artrose;</li>
-    <li>Fibromialgia.</li>
-  </ol>
-</div></section>
+
 
 <section class="band offer" id="planos"><div class="wrap narrow">
-  <h2 id="oferta">Tudo incluído</h2>
+  <h2 id="oferta">Oferta única, tudo incluído</h2>
   <p class="lead">Pagamento único. Acesso para sempre.</p><p class="note cohort">Próxima turma <time datetime="2027-01-05">05/01</time></p>
   <div class="plans single-plan">
-    <article class="plan complete"><h3>Desafio Pilates Cristão 50+</h3><p class="price"><small>R$</small> 19,90</p>
+    <article class="plan complete"><h3>Desafio Pilates Cristão 50+</h3><p class="price"><small>R$</small> 19,90</p><p class="payment-note">Pagamento único. Sem assinatura.</p>
     <ul><li>Destrava 21</li><li>Biblioteca de Movimentos na Parede</li><li>Mapa das 21 Manhãs</li><li>Manhãs com Deus</li><li>Mais de 10 horas de aulas em vídeo</li><li>Aperta o Play</li><li>SOS Joelho e Coluna</li><li>Destrava Coluna</li><li>Pernas Firmes e Barriga Leve</li><li>Devocional 365 e Orações pela Família</li><li>Acesso à comunidade</li></ul>
-    <a class="btn" data-offer-plan="single" href="https://pay.cakto.com.br/9mkb4h3">Clique aqui para participar</a></article>
+    <a class="btn" data-offer-plan="single" href="https://pay.cakto.com.br/9mkb4h3">Quero participar por R$ 19,90</a></article>
   </div><p class="note">Sem assinatura. O acesso chega no e-mail da compra.</p>
 </div></section>
 
@@ -112,5 +109,5 @@
     <details><summary>Como peço meu dinheiro de volta?</summary><p>Peça o reembolso em até 30 dias da compra. Eu devolvo o valor inteiro.</p></details>
   </div>
 </div></section>
-<section class="band closing" id="fim"><div class="wrap narrow"><h2>Vamos começar a primeira manhã?</h2><p class="note cohort">Próxima turma <time datetime="2027-01-05">05/01</time></p><a class="btn" data-offer-plan="single" href="https://pay.cakto.com.br/9mkb4h3">Clique aqui para participar</a></div></section>
+<section class="band closing" id="fim"><div class="wrap narrow"><h2>Vamos começar a primeira manhã?</h2><p class="note cohort">Próxima turma <time datetime="2027-01-05">05/01</time></p><a class="btn" data-offer-plan="single" href="https://pay.cakto.com.br/9mkb4h3">Quero participar por R$ 19,90</a></div></section>
 </main><footer>Pilates Cristão</footer></body></html>
