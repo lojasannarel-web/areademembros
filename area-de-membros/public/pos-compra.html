@@ -36,7 +36,6 @@
 </main>
 <script>
 const flows={
-  'basica-completa':{name:'Complete seu acesso ao Pilates Cristão',body:'Abra os níveis 2 e 3, as aulas e os complementos incluídos no acesso Completa.',price:'9,90',comparison:'Acesso Completa na compra inicial · R$ 24,90',next:'basica-complementos'},
   'basica-complementos':{name:'Receba dois materiais de apoio',body:'Aperta o Play guia os exercícios. SOS Joelho e Coluna oferece fichas para consultar durante a prática.',price:'9,90',next:'basica-destrava'},
   'basica-destrava':{name:'Continue por mais 30 manhãs',body:'Destrava 30 traz um calendário, fichas de movimentos em pé na parede e uma progressão para seguir no seu ritmo.',price:'18,90',original:'197,00'},
   'completa-destrava':{name:'Continue por mais 30 manhãs',body:'Destrava 30 traz um calendário, fichas de movimentos em pé na parede e uma progressão para seguir no seu ritmo.',price:'18,90',original:'197,00',next:'completa-fichas'},
@@ -57,7 +56,12 @@ function link(text,step) {
   const a=add('a',text);
   a.href=step?'?etapa='+step:target;
 }
-if(current){
+if(route==='basica-completa'){
+  add('h1','Seu acesso é completo');
+  add('p','Você já tem acesso às aulas, aos materiais e à comunidade do Pilates Cristão.');
+  add('p','Confira a caixa de entrada do e-mail usado na compra para receber seu link de acesso.');
+  link('Ir para minhas aulas');
+} else if(current){
   document.querySelector('#post-notice').hidden=false;
   const image=route==='completa-audio'?'/comunidade-manhas-com-deus-audio.jpg':route.includes('destrava')||route==='completa-fichas'?'/comunidade-destrava-30.jpg':'/pc-hero.jpg';
   document.querySelector('#post-photo').src=image;
