@@ -19,6 +19,7 @@
   const video = document.getElementById('vsl-video');
   const play = document.getElementById('vsl-play');
   const resume = document.getElementById('vsl-resume');
+  const listen = document.getElementById('vsl-listen');
   const box = document.getElementById('vsl-box');
   let started = false;
   async function startVideo() {
@@ -32,6 +33,7 @@
       box.classList.add('playing');
       play.hidden = true;
       resume.hidden = true;
+      listen.hidden = true;
       video.controls = true;
       video.focus({preventScroll:true});
     } catch {
@@ -42,11 +44,13 @@
   }
   play.addEventListener('click', startVideo);
   resume.addEventListener('click', startVideo);
+  listen.addEventListener('click', startVideo);
   video.addEventListener('playing', () => {
     started = true;
     box.classList.add('playing');
     play.hidden = true;
     resume.hidden = true;
+    listen.hidden = true;
     video.controls = true;
   });
   video.addEventListener('pause', () => {
