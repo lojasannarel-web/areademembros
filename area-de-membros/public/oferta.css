@@ -17,3 +17,5 @@
 #eliana .teacher{width:min(86%,320px);height:auto;aspect-ratio:1;max-height:none;object-fit:cover;object-position:center top;margin:20px auto 18px}#eliana .teacher-bio{text-align:left}
 
 #para-quem .health{max-width:544px;margin:20px auto 23px;background:#e0f5e4;border-color:#abd3af;border-radius:16px;padding:10px 14px}#para-quem .health p{line-height:1.38}
+
+.quotes figcaption{display:flex;align-items:center;gap:10px}.quotes figcaption img{width:52px;height:52px;flex:0 0 52px;border-radius:50%;object-fit:cover}
