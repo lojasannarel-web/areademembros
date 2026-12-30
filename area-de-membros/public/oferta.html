@@ -1,374 +1,119 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Desafio Pilates Cristão | 21 manhãs na parede de casa</title>
-<meta name="description" content="Pilates Cristão em pé, na parede da sua casa, poucos minutos por manhã. Sem descer no chão, sem academia, sem aparelho.">
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,750&display=swap');
-:root{--ink:#372820;--plum:#512624;--brick:#943d30;--peach:#f5d9c6;--cream:#fffbf4;--line:#dbc0aa;--accent:#ffd58e;--serif:Fraunces,Georgia,serif;--sans:"DM Sans",system-ui,sans-serif}
-*{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font:19px/1.55 var(--sans)}
-[hidden]{display:none!important}
-:focus-visible{outline:3px solid #9e531d;outline-offset:4px}
-h1,h2,h3,p,figure{margin:0}
-p+p{margin-top:16px}
-img{display:block;max-width:100%}
-button,summary{cursor:pointer}
-button{font:inherit}
-h1,h2,h3{font:750 clamp(35px,7vw,61px)/1.02 var(--serif);letter-spacing:-.048em;color:var(--plum);text-wrap:balance}
-h3{font-size:30px}
-h1{font-size:clamp(40px,10.2vw,78px)}
-em{color:var(--brick);font-style:normal}
-section{padding:clamp(48px,8vw,104px) 0}
-.wrap{width:min(100% - 40px,1080px);margin:auto}
-.section-title{margin-bottom:26px}
-.split{display:grid;gap:24px;align-items:center}
-.btn{display:flex;justify-content:center;align-items:center;text-align:center;background:var(--plum);color:#fff;border:2px solid transparent;border-radius:8px;text-decoration:none;min-height:60px;padding:14px;font:800 17px/1.25 var(--sans);text-wrap:balance;transition:background .2s,color .2s}
-.btn:hover{background:#73352d}
-.small{font-size:16px;line-height:1.45}
-.hero{background:#f7e2d1;padding:0 0 36px}
-.wordmark{font:750 20px var(--serif);border-bottom:1px solid var(--line);padding:16px 0;margin-bottom:26px}
-.hero .split{gap:18px}
-.hero h1 em{display:block}
-.sub{margin-top:14px;line-height:1.42}
-.sub b{display:block;margin-top:5px}
-.hero-actions .small{margin-top:9px;text-align:center}
-.hero .vsl{position:relative;width:100%;max-width:420px;margin-inline:auto;aspect-ratio:9/16;overflow:hidden;border-radius:12px;background:#1b1010}
-.vsl video,.vsl-cover,.vsl-cover img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.vsl-cover img{object-fit:cover;object-position:center 20%}
-.hero-purchase{display:grid;gap:8px;max-width:440px;margin:20px 0 10px}
-.hero-purchase .btn{min-height:52px}
-.hero-purchase .hero-basic{display:block;width:fit-content;padding:9px 0;color:var(--plum);font-weight:800;text-underline-offset:3px}
-.hero-purchase .small{margin:0}
-.play{position:absolute;top:52%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:12px;justify-content:center;width:max-content;max-width:calc(100% - 32px);min-height:66px;padding:12px 20px;border:2px solid #fff7e9;border-radius:50px;color:var(--plum);background:var(--accent);box-shadow:0 5px 24px #25100a65;font:800 19px/1.15 var(--sans)}
-.play span{font-size:25px}
-.play:hover{background:#fff1cb}
-.play:focus-visible{outline:3px solid white;outline-offset:4px}
-.problem .warn{padding:20px;background:#fae8d7;border:1px solid var(--line);border-radius:12px}
-.warn ul{margin:12px 0 0;padding:0;list-style:none}
-.warn li{padding:10px 0 10px 25px;border-top:1px solid var(--line);position:relative}
-.warn li:before{content:"•";position:absolute;left:5px;color:var(--brick)}
-.bio{background:var(--plum);color:#fff2e5}
-.bio h2{color:var(--accent)}
-.bio img{width:100%;aspect-ratio:1.25;object-fit:cover;object-position:center 20%;border-radius:100px 100px 12px 12px}
-.bio b{color:#fff}
-.compare .good{border:1px solid var(--line);background:#f7e2cb;padding:24px;border-radius:12px}
-.price{font:750 clamp(44px,12vw,64px)/1 var(--serif);color:var(--plum);margin:12px 0;letter-spacing:-.065em}
-.price span{font:700 18px var(--sans);display:block;letter-spacing:0;margin-top:8px}
-.how{background:#f1e6d5}
-.steps{display:grid;gap:12px;padding:0;margin:0 0 24px;list-style:none;counter-reset:step}
-.steps li{counter-increment:step;background:var(--cream);border-radius:12px;padding:20px}
-.steps li:before{content:counter(step);display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--peach);font:750 23px var(--serif);color:var(--plum);margin-bottom:12px}
-.steps b{display:block;font-size:22px;color:var(--plum)}
-.mock{width:100%;max-height:400px;object-fit:contain}
-.content-intro{background:#f5ddce;border-radius:12px;padding:24px;margin-bottom:24px}
-.gallery-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
-.controls{display:flex;gap:8px}
-.round{border:1px solid #a47d67;background:var(--cream);color:var(--plum);min-width:48px;min-height:48px;border-radius:50%;font-size:22px}
-.round:disabled{opacity:.4;cursor:default}
-.carousel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:2px 4px 14px;scrollbar-color:#a97860 #f5e3d4}
-.item{flex:0 0 clamp(152px,46vw,210px);scroll-snap-align:start}
-.cover{border:1px solid var(--line);background:#f7ebdf;padding:9px;border-radius:10px;color:var(--plum);width:100%;height:100%;text-align:left;font:700 16px/1.3 var(--sans)}
-.cover:hover{background:var(--peach)}
-.cover b{display:block;margin-bottom:4px}
-.cover img{width:100%;aspect-ratio:3/4;object-fit:contain;margin-bottom:10px}
-dialog{width:min(92%,600px);max-height:90dvh;border:0;border-radius:14px;padding:14px;color:var(--plum);background:var(--cream)}
-dialog::backdrop{background:#271510c9}
-dialog .round{display:block;margin:0 0 10px auto}
-dialog img{margin:auto;max-height:65dvh;object-fit:contain}
-dialog p{text-align:center;margin:10px 0}
-.plans{background:#f5ddce;text-align:center}
-#oferta{scroll-margin-top:12px;margin-bottom:8px}
-.plan-grid{display:grid;gap:18px;margin:24px auto 0;max-width:910px}
-.plans .box{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:left}
-.plan-grid .box{display:flex;flex-direction:column;gap:10px}
-.plan-grid .good{background:var(--plum);border-color:var(--plum);color:#fff4e5}
-.plan-grid .good h3,.plan-grid .good .price{color:#fff4e5}
-.tag{background:var(--accent);align-self:flex-start;color:var(--plum);padding:5px 10px;border-radius:4px;font-size:15px;font-weight:800}
-.plan-grid p{margin:0}
-.plan-list{margin:0;padding-left:21px}
-.plan-list li+li{margin-top:8px}
-.plan-grid .terms{border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
-.old{text-decoration:line-through}
-.plan-grid .good .btn,.close .btn{background:var(--accent);color:var(--plum)}
-.plan-grid .good .btn:hover,.close .btn:hover{background:#ffe7bb}
-#buy-basic{background:transparent;border-color:var(--plum);color:var(--plum)}
-#buy-basic:hover{background:var(--peach)}
-.plans .guarantee{margin:18px auto 0;max-width:910px;text-align:center}
-.guarantee p{margin-top:8px}
-.review-grid{display:grid;gap:16px}
-.testi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;grid-template-columns:58px 1fr;gap:0 14px;align-items:center}
-.testi img{height:58px;width:58px;object-fit:cover;border-radius:50%;grid-row:span 2}
-.stars{color:#9b481b;letter-spacing:.13em}
-.testi p{grid-column:1/-1;margin-top:14px}
-.questions{background:#f1e6d5}
-.questions .wrap,.close .wrap{max-width:680px}
-.faq{background:var(--cream);border:1px solid var(--line);border-radius:10px;margin:10px 0}
-.faq summary{list-style:none;display:flex;gap:15px;justify-content:space-between;align-items:center;padding:16px;color:var(--plum);font-weight:800}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary:after{content:"+";font-size:26px;line-height:1}
-.faq[open] summary:after{content:"−"}
-.faq p{padding:0 16px 18px}
-.close{background:var(--plum);color:#fff4e5;text-align:center}
-.close h2{color:var(--accent);margin-bottom:16px}
-.close .btn{margin:22px auto 0;max-width:420px}
-.anchor{position:fixed;z-index:2;bottom:0;inset-inline:0;background:var(--cream);border-top:1px solid var(--line);padding:9px 18px max(9px,env(safe-area-inset-bottom))}
-.anchor .btn{max-width:480px;margin:auto;min-height:54px}
-@media(min-width:760px){
-  .hero{padding-bottom:56px}
-  .hero .split{grid-template-columns:1.1fr .9fr;gap:16px 48px}
-  .hero figure{grid-column:2;grid-row:1/3}
-  .hero-actions{align-self:start}
-  .hero h1{font-size:clamp(52px,5.7vw,78px)}
-  .split{grid-template-columns:1fr 1fr;gap:44px}
-  .bio img{max-width:460px}
-  .steps,.review-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .plan-grid{grid-template-columns:1fr 1fr}
-  .plans .box{padding:26px}
-  .content-intro{padding:30px 40px}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="21 manhãs de Pilates Cristão em pé, na parede da sua casa. Movimentos, versículo e oração para começar o dia."><title>Pilates Cristão | 21 manhãs na parede</title><link rel="stylesheet" href="./oferta.css"><script src="./oferta.js" defer></script><script src="./oferta-eventos.js" defer></script></head>
+<body><main>
+<section class="hero" aria-labelledby="titulo"><div class="wrap narrow">
+  <div class="brand"><img src="./oferta-media/pc-marca.png" alt="" width="30" height="30"> Pilates Cristão</div>
+  <h1 id="titulo">Seu corpo acorda <em>travado?</em></h1>
+  <p class="lead">Em 21 manhãs, movimente-se em pé na parede de casa e comece o dia com Deus.</p>
+  <figure class="vsl">
+    <video id="vsl-video" preload="none" playsinline poster="./oferta-media/oferta-vsl-capa.webp" aria-label="Apresentação do desafio Pilates Cristão"></video>
+    <button id="vsl-play" class="play" type="button" aria-label="Assistir à apresentação"><span class="play-icon" aria-hidden="true">▶</span><span>Assistir ao vídeo</span></button>
+  </figure>
+  <a class="btn" href="#oferta">Quero participar</a><p class="note cohort">Próxima turma <time datetime="2027-01-05">05/01</time></p>
+</div></section>
 
-.inside h3{margin:26px 0 8px}
-.inside p{margin-bottom:14px}
-.inside-lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.inside-card{display:flex;flex-direction:column;align-items:stretch;min-width:0;overflow:hidden;padding:0;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--plum);text-align:left}
-.inside-card:hover{background:var(--peach)}
-.inside-card img{width:100%;object-fit:contain;background:#f3e7da}
-.lesson-card img{aspect-ratio:16/9;object-fit:cover}
-.inside-card span{font-size:15px;line-height:1.28;margin:10px 10px 5px;color:var(--brick)}
-.inside-card b{font-size:16px;line-height:1.28;margin:0 10px 12px}
-.inside-modules{border:1px solid var(--line);border-radius:10px;margin:14px 0 24px;background:white}
-.inside-modules summary{padding:13px 16px;font-weight:800;color:var(--plum)}
-.inside-modules ol{margin:0;padding:0 18px 14px 42px}
-.materials-title{margin:34px 0 10px}
-@media(min-width:760px){.inside-lessons{grid-template-columns:repeat(4,minmax(0,1fr))}.inside-card b{font-size:18px}}
-.community-peek{margin-top:32px;padding:clamp(20px,4vw,36px);background:#f7eee3;border:1px solid var(--line);border-radius:18px}
-.community-peek h3{margin:0 0 10px;font-size:clamp(29px,5vw,44px)}
-.community-peek p{margin:8px 0;font-size:17px}
-.community-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:19px 0 12px}
-.community-shots .inside-card{height:100%;font:inherit}
-.community-shots .inside-card img{display:block;width:100%;height:235px;object-fit:contain;object-position:center;background:#e9e8db}
-.community-shot-label{display:grid;gap:5px;padding:11px 12px}
-.community-shot-label b{font-size:18px}
-.community-shot-label small{font-size:15px;text-decoration:underline;text-underline-offset:3px}
-.community-peek .community-note{font-size:15px}
-@media(max-width:650px){
- .community-shots{grid-template-columns:1fr}
- .community-shots .inside-card{display:grid;grid-template-columns:106px minmax(0,1fr);align-items:center}
- .community-shots .inside-card img{height:133px}
-}
-</style></head><body><main>
-<!-- 1 HERO --><section class="hero"><div class="wrap">
-<p class="wordmark"><b>🌺 Desafio Pilates Cristão</b></p><div class="split"><div>
-<h1>Pilates na parede para <em>se mover com mais facilidade</em></h1>
-<p class="sub">Plano de 21 manhãs com movimentos leves, versículo e oração, com uma parede de apoio. Na Completa, mais de 50 aulas em vídeo para fazer em casa. <b>Tudo em pé, sem aparelho.</b></p>
-<div class="hero-purchase" aria-label="Comprar o Desafio Pilates Cristão">
-  <a class="btn" id="hero-buy-complete" data-offer-plan="complete" href="https://pay.cakto.com.br/34oka5e">QUERO A COMPLETA POR R$ 24,90</a>
-  <a class="hero-basic" id="hero-buy-basic" data-offer-plan="basic" href="https://pay.cakto.com.br/38kxx3j">Quero a Básica por R$ 14,90</a>
-  <p class="small">Pagamento único. Garantia de 30 dias.</p>
-</div>
-</div><figure>
-  <div class="vsl" id="vsl-slot">
-    <video id="vsl-video" playsinline preload="none" aria-label="Apresentação do Desafio Pilates Cristão"></video>
-    <div class="vsl-cover" id="vsl-cover">
-      <img src="/oferta-vsl-capa.webp" alt="Eliana, especialista em Pilates de Parede" width="432" height="768" fetchpriority="high" decoding="async">
-      <button type="button" class="play" id="vsl-play"><span aria-hidden="true">▶</span> Assistir ao vídeo</button>
+<section class="band white" id="depoimentos"><div class="wrap narrow">
+  <h2>O que as alunas contam</h2>
+  <div class="quotes">
+    <figure><blockquote>“Na primeira semana, separei um tempinho antes do café para me movimentar e orar. Aos poucos, levantei da cama com mais facilidade e comecei o dia com calma.”</blockquote><figcaption>Márcia, 54 anos</figcaption></figure>
+    <figure><blockquote>“O joelho reclamava na escada. Fui fazendo os movimentos com a parede de apoio, no meu ritmo, e comecei a encarar os degraus com mais confiança.”</blockquote><figcaption>Rosângela, 62 anos</figcaption></figure>
+    <figure><blockquote>“Eu cuidava de todo mundo e deixava meu cuidado para depois. Separei alguns minutos para movimento e oração e passei a começar a manhã mais animada.”</blockquote><figcaption>Sandra, 49 anos</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band showcase-band" id="comunidade"><div class="wrap">
+  <div class="narrow showcase-copy"><h2>Veja sua área por dentro</h2>
+  <p class="lead">Encontre seus materiais e a comunidade no celular ou no computador. Na Completa, assista às aulas organizadas por módulos.</p></div>
+  <figure class="showcase" aria-label="Área de alunas no notebook e no celular, com os materiais em destaque">
+    <div class="laptop">
+      <div class="laptop-screen">
+        <div class="course-bar"><img src="./oferta-media/pc-marca.png" alt=""> Pilates Cristão <span>Área de alunas</span></div>
+        <video id="lesson-preview" preload="none" muted playsinline loop poster="./oferta-media/aula-previa.webp" aria-label="Trecho sem áudio de uma aula em pé na parede"></video>
+        <div class="course-caption">Fundamentos e progressão <span>Aula em vídeo</span></div>
+      </div>
     </div>
+    <div class="showcase-phone"><img src="./oferta-media/curso.webp" alt="Área de alunas no celular com aulas e materiais" loading="lazy"></div>
+    <div class="book-stack" aria-hidden="true">
+      <img src="./oferta-media/manhas.webp" alt="" loading="lazy">
+      <img src="./oferta-media/mapa.webp" alt="" loading="lazy">
+      <img src="./oferta-media/destrava.webp" alt="" loading="lazy">
+    </div>
+  </figure>
+</div></section>
+
+<section class="band white" id="entregas" aria-labelledby="entregas-titulo"><div class="wrap narrow">
+  <h2 id="entregas-titulo">O que você recebe</h2>
+  <ul class="delivery-list" role="list">
+    <li><strong>Destrava 21</strong> — siga os exercícios escritos de cada manhã.</li>
+    <li><strong>Biblioteca de Movimentos na Parede</strong> — veja como fazer cada movimento com apoio.</li>
+    <li><strong>Mapa das 21 Manhãs</strong> — marque os dias que você já fez.</li>
+    <li><strong>Manhãs com Deus</strong> — leia um versículo e faça uma oração curta por dia.</li>
+    <li><strong>Comunidade</strong> — acompanhe a jornada na sua área de alunas.</li>
+    <li><strong>Mais de 10 horas de aulas em vídeo</strong> — assista por módulos e repita no seu ritmo.</li>
+    <li><strong>Aperta o Play</strong> — veja por onde começar e como seguir a prática.</li>
+    <li><strong>SOS Joelho e Coluna</strong> — consulte fichas de movimentos com apoio.</li>
+    <li><strong>Destrava Coluna</strong> — siga uma rotina de mobilidade para as costas.</li>
+    <li><strong>Pernas Firmes</strong> — pratique movimentos de fortalecimento das pernas.</li>
+    <li><strong>Barriga Leve</strong> — encontre exercícios em pé para o abdômen.</li>
+    <li><strong>Devocional 365</strong> — tenha uma leitura devocional para cada dia.</li>
+    <li><strong>Orações pela Família</strong> — separe um momento para orar pela sua família.</li>
+  </ul>
+  <a class="btn" href="#oferta">Ver os planos</a>
+</div></section>
+
+<section class="band white" id="para-quem"><div class="wrap narrow">
+  <h2>O Pilates Cristão é pra quem...</h2>
+  <div class="persona">
+    <img src="./oferta-media/persona-recorte.webp" width="440" height="650" alt="Mulher madura em pé" loading="lazy">
+    <span>Quer aliviar as dores no corpo</span><span>Quer levantar sem tanta dor</span><span>Quer cuidar do corpo depois dos 50</span><span>Quer se sentir mais leve</span><span>Quer melhorar a qualidade de vida</span><span>Quer mais disposição de manhã</span>
   </div>
-</figure><div class="hero-actions">
-<a class="btn" href="#oferta">VER OS PLANOS</a>
-</div></div>
-
+  <aside class="health">
+    <p>O Pilates Cristão pode ajudar a <strong>melhorar a força, a mobilidade e o equilíbrio.</strong> Para as condições abaixo, pratique com orientação profissional.</p>
+  </aside>
+  <ol class="health-list">
+    <li>Dores na coluna, lombar e cervical;</li>
+    <li>Hérnia de disco e bico de papagaio;</li>
+    <li>Dores no joelho, quadril e ombro;</li>
+    <li>Osteoporose, artrite e artrose;</li>
+    <li>Fibromialgia.</li>
+  </ol>
 </div></section>
-<!-- 2 PROBLEMA --><section class="problem"><div class="wrap"><div class="split"><div>
-<h2 class="section-title">Dói ao levantar da cadeira ou subir escadas?</h2>
-<p>Você pode começar com movimentos leves, em pé e com apoio da parede. A Eliana guia cada exercício e você pode pausar quando precisar.</p>
-</div><div class="box warn"><b>Para quem quer começar a se movimentar mesmo com</b><ul><li>Coluna rígida ao acordar</li><li>Desconforto no joelho ao subir escadas</li><li>Corpo pesado ao levantar da cama ou da cadeira</li></ul></div></div></div></section>
-<!-- 3 AUTORIDADE --><section class="bio"><div class="wrap split">
-<img src="/api/quiz-image?name=eliana-capa-vsl" alt=""><div><h2 class="section-title">Faça as aulas com a Eliana</h2><p>Especialista em Pilates de Parede há mais de 8 anos, Eliana ensina como usar a parede de apoio e guia você em cada movimento.</p></div>
 
+<section class="band offer" id="planos"><div class="wrap">
+  <h2 id="oferta">Escolha seu plano</h2>
+  <p class="lead">Pagamento único. Acesso para sempre.</p><p class="note cohort">Próxima turma <time datetime="2027-01-05">05/01</time></p>
+  <div class="plans">
+    <article class="plan complete"><h3>Completa</h3><p class="price"><small>R$</small> 24,90</p>
+    <ul><li>Os quatro materiais da Básica</li><li>Mais de 10 horas de aulas em vídeo</li><li>Aperta o Play</li><li>SOS Joelho e Coluna</li><li>Destrava Coluna</li><li>Pernas Firmes e Barriga Leve</li><li>Devocional 365 e Orações pela Família</li><li>Acesso à comunidade</li></ul>
+    <a class="btn" data-offer-plan="complete" href="https://pay.cakto.com.br/34oka5e">Quero a Completa</a></article>
+    <article class="plan"><h3>Básica</h3><p class="price"><small>R$</small> 14,90</p>
+    <ul><li>Destrava 21</li><li>Biblioteca de Movimentos na Parede</li><li>Mapa das 21 Manhãs</li><li>Manhãs com Deus</li><li>Acesso à comunidade</li></ul>
+    <a class="btn outline" data-offer-plan="basic" href="https://pay.cakto.com.br/38kxx3j">Quero a Básica</a></article>
+  </div><p class="note">Sem assinatura. O acesso chega no e-mail da compra.</p>
 </div></section>
-<!-- 4 ANCORAGEM --><section class="compare"><div class="wrap"><div class="split"><div><h2 class="section-title">Pilates em casa com pagamento único</h2><p>Academia, estúdio e aplicativos por assinatura cobram mês a mês. Aqui, você paga uma vez e mantém o acesso aos seus materiais e à comunidade. Na Completa, assista e repita as aulas quando quiser.</p></div><div class="box good"><p class="price">R$14,90 <span class="small">no Básico ou R$24,90 no Completo</span></p></div></div></div></section>
-<!-- 5 PRODUTO EM 3 PASSOS --><section class="how"><div class="wrap">
-<h2 class="section-title">Funciona em 3 passos</h2>
-<ol class="steps"><li><b>Abra seu material no celular.</b> Use o Mapa das 21 Manhãs para saber o que fazer a cada dia.</li><li><b>Apoie-se na parede.</b> Faça os movimentos em pé, por poucos minutos. Pause quando precisar.</li><li><b>Reserve um momento com Deus.</b> Cada manhã tem um versículo e uma oração curta.</li></ol>
 
-</div></section>
-<!-- 6 CONTEÚDO --><section class="content"><div class="wrap">
-<div class="split content-intro"><h2>Veja as aulas e os materiais por dentro</h2>
-<img class="mock" src="/api/quiz-image?name=mockup-produto-celular-web" alt="Celular com a área do Desafio Pilates Cristão">
-</div><div class="inside" id="por-dentro">
-  <h3>Aulas em vídeo</h3>
-  <p>Veja cenas de quatro aulas do curso. Toque na imagem para ampliar.</p>
-  <div class="inside-lessons"><button type="button" class="inside-card lesson-card" aria-haspopup="dialog">
-  <img loading="lazy" decoding="async" src="data:image/webp;base64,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" alt="Quadro da aula com exercício em pé apoiado na parede">
-  <span>Fundamentos e progressão</span>
-  <b>Pilates na Parede corpo todo passo a passo</b>
-</button>
-<button type="button" class="inside-card lesson-card" aria-haspopup="dialog">
-  <img loading="lazy" decoding="async" src="data:image/webp;base64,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" alt="Quadro da aula com um exercício de mobilidade em pé">
-  <span>Desafio de 21 dias</span>
-  <b>Pilates de Parede cintura, coxa e mobilidade</b>
-</button>
-<button type="button" class="inside-card lesson-card" aria-haspopup="dialog">
-  <img loading="lazy" decoding="async" src="data:image/webp;base64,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" alt="Quadro da aula com exercício de equilíbrio ao lado da parede">
-  <span>Mobilidade e equilíbrio</span>
-  <b>Pilates na Parede para qualidade de vida</b>
-</button>
-<button type="button" class="inside-card lesson-card" aria-haspopup="dialog">
-  <img loading="lazy" decoding="async" src="data:image/webp;base64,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" alt="Quadro da aula com um agachamento próximo à parede">
-  <span>Pernas e glúteos</span>
-  <b>7 Exercícios para Pernas e Glúteos na Parede</b>
-</button></div>
-  <details class="inside-modules">
-    <summary>Ver os 7 módulos</summary>
-    <ol><li>Fundamentos e progressão</li><li>Desafio de 21 dias</li><li>Mobilidade e equilíbrio</li><li>Abdômen e cintura</li><li>Pernas e glúteos</li><li>Fortalecimento e corpo todo</li><li>Pilates para emagrecer</li></ol>
-  </details>
-</div>
-<h3 class="materials-title">Materiais dos planos</h3><div class="gallery-bar"><p>Toque numa capa para ampliar</p><div class="controls"><button class="round" id="prev-cover" type="button" aria-label="Material anterior">←</button><button class="round" id="next-cover" type="button" aria-label="Próximo material">→</button></div></div>
-<div class="carousel" tabindex="0" aria-label="Capas dos materiais">
-<div class="item"><button type="button" class="cover" aria-haspopup="dialog"><img src="/api/quiz-image?name=area-membros-celular" alt="Sua área no celular"><b>Sua área no celular</b>Curso e Materiais</button></div>
-<div class="item"><button type="button" class="cover" aria-haspopup="dialog"><img src="/api/quiz-image?name=capa-destrava-21" alt="Destrava 21"><b>Destrava 21</b>Seu plano dia a dia</button></div>
-<div class="item"><button type="button" class="cover" aria-haspopup="dialog"><img src="/api/quiz-image?name=capa-biblioteca-movimentos-parede" alt="Biblioteca de Movimentos na Parede"><b>Biblioteca na Parede</b>Movimentos com apoio</button></div>
-<div class="item"><button type="button" class="cover" aria-haspopup="dialog"><img src="/api/quiz-image?name=capa-mapa-21-manhas" alt="Mapa das 21 Manhãs"><b>Mapa das 21 Manhãs</b>Marque seu progresso</button></div>
-<div class="item"><button type="button" class="cover" aria-haspopup="dialog"><img src="/api/quiz-image?name=capa-manhas-com-deus" alt="Manhãs com Deus"><b>Manhãs com Deus</b>Versículo e oração</button></div>
-<div class="item"><button type="button" class="cover" aria-haspopup="dialog"><img src="/api/quiz-image?name=capa-aperta-o-play" alt="Aperta o Play"><b>Aperta o Play</b>21 áudios guiados</button></div>
-<div class="item"><button type="button" class="cover" aria-haspopup="dialog"><img src="/api/quiz-image?name=capa-sos-joelho-coluna" alt="SOS Joelho e Coluna"><b>SOS Joelho e Coluna</b>Para os dias difíceis</button></div>
-<div class="item"><button type="button" class="cover" aria-haspopup="dialog"><img src="/api/quiz-image?name=capa-destrava-coluna-30-dias" alt="Destrava Coluna em 30 Dias"><b>Destrava Coluna</b>30 dias de cuidado</button></div>
-<div class="item"><button type="button" class="cover" aria-haspopup="dialog"><img src="/api/quiz-image?name=capa-pernas-firmes" alt="Pernas Firmes"><b>Pernas Firmes</b>Pernas mais fortes</button></div>
-<div class="item"><button type="button" class="cover" aria-haspopup="dialog"><img src="/api/quiz-image?name=capa-barriga-leve" alt="Barriga Leve"><b>Barriga Leve</b>Leveza no corpo</button></div>
-<div class="item"><button type="button" class="cover" aria-haspopup="dialog"><img src="/api/quiz-image?name=capa-devocional-365-dias" alt="Devocional 365 Dias"><b>Devocional 365</b>Um ano com Deus</button></div>
-<div class="item"><button type="button" class="cover" aria-haspopup="dialog"><img src="/api/quiz-image?name=capa-oracoes-familia" alt="Orações pela Família"><b>Orações pela Família</b>Ore por quem você ama</button></div>
-</div>
 
-<div class="community-peek" id="comunidade-por-dentro" aria-labelledby="community-peek-title">
-  <h3 id="community-peek-title">Veja a comunidade por dentro</h3>
-  <p>Você não precisa caminhar sozinha. Na sua área de membros, você encontra uma trilha de 7 dias e um bônus de boas-vindas com calendário para marcar suas manhãs e um checklist.</p>
-  <p>Nos dias com oferta liberada, gire a roleta para descobrir o desconto. O prêmio fica guardado até meia-noite, no horário de Brasília.</p>
-  <div class="community-shots">
-    <button type="button" class="inside-card" aria-haspopup="dialog">
-      <img src="/oferta-comunidade-trilha.png" loading="lazy" decoding="async" alt="Calendário da trilha de 7 dias com os sete dias visíveis">
-      <span class="community-shot-label"><b>Minha trilha</b><small>Ampliar tela</small></span>
-    </button>
-    <button type="button" class="inside-card" aria-haspopup="dialog">
-      <img src="/oferta-comunidade-roleta.png" loading="lazy" decoding="async" alt="Roleta parada em 90,4% e painel com o prêmio">
-      <span class="community-shot-label"><b>Roleta e prêmio</b><small>Ampliar tela</small></span>
-    </button>
-    <button type="button" class="inside-card" aria-haspopup="dialog">
-      <img src="/oferta-comunidade-extras.png" loading="lazy" decoding="async" alt="Exemplo de materiais opcionais disponíveis na área de membros">
-      <span class="community-shot-label"><b>Materiais extras</b><small>Ampliar tela</small></span>
-    </button>
+
+<section class="band guarantee" id="garantia"><div class="wrap narrow"><div class="seal" aria-hidden="true"><strong>30</strong><span>dias</span></div><h2>30 dias de garantia</h2><p class="lead">Se você pedir o reembolso em até 30 dias da compra, eu devolvo o valor inteiro.</p></div></section>
+
+<section class="band white" id="eliana"><div class="wrap narrow">
+  <h2>Conheça sua professora</h2>
+  <img class="teacher" src="./oferta-media/eliana.webp" alt="Eliana, professora do Pilates Cristão" width="650" height="1154" loading="lazy">
+  <div class="teacher-bio">
+    <p>Eu me chamo Eliana e sou <strong>especialista em Pilates de Parede há mais de 8 anos.</strong></p>
+    <p>Criei o Pilates Cristão para mulheres acima dos 50 que querem se movimentar com mais facilidade e ter mais disposição no dia a dia.</p>
+    <p>Ao longo de 21 manhãs, eu ensino <strong>movimentos em pé com apoio na parede</strong>, com um versículo e uma oração curta para começar o dia com Deus.</p>
   </div>
-  <p class="community-note">Prévia da área de membros com dados de demonstração.</p>
-  <p>Os materiais extras são uma continuação opcional, comprada à parte e sem assinatura.</p>
-</div>
 </div></section>
-<!-- 7 CARD OFERTA --><section class="plans"><div class="wrap">
-<h2 id="oferta">Escolha o seu plano</h2>
-<p>Pagamento único. Sem assinatura.</p><div class="plan-grid">
-<div class="box good"><span class="tag">⭐ MAIS ESCOLHIDA</span><h3>Plano Completo</h3><p>Tudo do Básico, as aulas em vídeo e mais 7 materiais.</p><ul class="plan-list"><li><b>Mais de 50 aulas em vídeo</b> do Desafio Pilates Cristão.</li><li><b>Materiais escritos.</b> Destrava 21, Biblioteca de Movimentos na Parede, Mapa das 21 Manhãs e Manhãs com Deus.</li><li><b>Joelho e coluna.</b> SOS Joelho e Coluna e Destrava Coluna em 30 Dias.</li><li><b>Movimento.</b> Aperta o Play, Pernas Firmes e Barriga Leve.</li><li><b>Fé.</b> Devocional 365 Dias e Orações pela Família.</li><li><b>Comunidade.</b> Trilha de 7 dias, roleta de descontos e materiais extras.</li></ul><p class="terms">Tudo isso vale <span class="old">R$743,00</span></p><p class="price">R$24,90</p><p>Pagamento único, acesso para sempre.</p><a class="btn" id="buy-complete" href="https://pay.cakto.com.br/34oka5e">QUERO A COMPLETA 👉</a><p class="small">Pix ou cartão. Enviamos o acesso ao e-mail da compra.</p></div>
-<div class="box"><h3>Plano Básico</h3><p>Materiais escritos e comunidade, para seguir no seu ritmo.</p><ul class="plan-list"><li><b>Destrava 21.</b> Seu plano de 21 manhãs, dia a dia.</li><li><b>Biblioteca de Movimentos na Parede.</b> Cada movimento com apoio.</li><li><b>Mapa das 21 Manhãs.</b> Marque seu progresso.</li><li><b>Manhãs com Deus.</b> Versículo e oração para cada manhã.</li><li><b>Comunidade.</b> Trilha de 7 dias, roleta de descontos e materiais extras.</li></ul><p>Tudo isso vale <span class="old">R$251,00</span></p><p class="price">R$14,90</p><p>Pagamento único, acesso para sempre.</p><a class="btn" id="buy-basic" href="https://pay.cakto.com.br/38kxx3j">QUERO A BÁSICA 👉</a><p class="small">Pix ou cartão. Enviamos o acesso ao e-mail da compra.</p></div>
-</div><div class="box guarantee"><h3>🛡️ 30 dias de garantia</h3><p>Se você pedir o reembolso dentro de 30 dias, <b>devolvemos o valor inteiro.</b></p></div>
 
+<section class="band tint" id="perguntas"><div class="wrap narrow"><h2>Dúvidas antes de começar</h2>
+  <div class="faqs">
+    <details><summary>Nunca fiz Pilates. Posso começar?</summary><p>Sim. Os materiais explicam os movimentos passo a passo. Na Completa, você também pode assistir, pausar e repetir as aulas.</p></details>
+    <details><summary>Preciso de aparelho ou colchonete?</summary><p>Você só precisa de uma parede livre em casa. Os movimentos do desafio são feitos em pé.</p></details>
+    <details><summary>Como recebo meu acesso?</summary><p>Abra o e-mail que usou na compra. As instruções para entrar na área chegam depois do pagamento.</p></details>
+    <details><summary>Tem mensalidade?</summary><p>Você paga uma vez e fica com acesso para sempre.</p></details>
+    <details><summary>Como peço meu dinheiro de volta?</summary><p>Peça o reembolso em até 30 dias da compra. Eu devolvo o valor inteiro.</p></details>
+  </div>
 </div></section>
-<!-- 8 RESULTADOS --><section class="reviews"><div class="wrap">
-<h2 class="section-title">Quem já começou, conta</h2><div class="review-grid">
-<div class="testi"><img src="/api/quiz-image?name=depoimento-01-marcia" alt="Márcia"><b>Márcia, 54 anos</b><div class="stars">★★★★★</div><p>“Na primeira semana, separei um tempinho antes do café para me movimentar e orar. Aos poucos, levantei da cama com mais facilidade e comecei o dia com calma.”</p></div>
-<div class="testi"><img src="/api/quiz-image?name=depoimento-02-rosangela" alt="Rosângela"><b>Rosângela, 62 anos</b><div class="stars">★★★★★</div><p>“O joelho reclamava na escada. Fui fazendo os movimentos com a parede de apoio, no meu ritmo, e comecei a encarar os degraus com mais confiança.”</p></div>
-<div class="testi"><img src="/api/quiz-image?name=depoimento-03-sandra" alt="Sandra"><b>Sandra, 49 anos</b><div class="stars">★★★★★</div><p>“Eu cuidava de todo mundo e deixava meu cuidado para depois. Separei alguns minutos para movimento e oração e passei a começar a manhã mais animada.”</p></div></div>
-
-</div></section>
-<!-- 9 FAQ --><section class="questions"><div class="wrap">
-<h2 class="section-title">Dúvidas antes de começar</h2>
-<details class="faq" open><summary>Nunca fiz Pilates. Consigo acompanhar?</summary><p>Sim. Os movimentos são guiados passo a passo nos materiais e, na Completa, nas aulas em vídeo. Você pode pausar ou repetir qualquer exercício.</p></details>
-<details class="faq"><summary>Preciso descer no chão?</summary><p>Não. Tudo em pé, com apoio.</p></details>
-<details class="faq"><summary>Como recebo meu acesso?</summary><p>Após o pagamento, enviamos o acesso ao e-mail da compra. Abra pelo celular para ver seus materiais e a comunidade. Na Completa, você também assiste às aulas em vídeo.</p></details>
-<details class="faq"><summary>É assinatura? Vou pagar todo mês?</summary><p>Não. Pagamento único, acesso para sempre.</p></details>
-<details class="faq"><summary>Como funciona a garantia?</summary><p>Você tem 30 dias de garantia. Devolvo o valor inteiro.</p></details>
-
-</div></section>
-<!-- 10 BOTÃO ÂNCORA --><section class="close"><div class="wrap">
-<h2>Comece sua primeira manhã</h2>
-<p>Escolha o Básico por R$14,90 ou leve o Completo com as aulas em vídeo e 7 materiais a mais por R$24,90.</p>
-<a class="btn red" href="#oferta">ESCOLHER MEU PLANO</a>
-</div></section></main>
-<div class="anchor" hidden><a class="btn" href="#oferta">VER OS PLANOS</a></div>
-<script>
-const CONFIG={pixel:"2327705491416939",vslUrl:"/pilates-cristao-vsl-leve.mp4",checkout:{basic:"https://pay.cakto.com.br/38kxx3j",complete:"https://pay.cakto.com.br/34oka5e"}};
-const KEYS=["utm_source","utm_medium","utm_campaign","utm_term","utm_content","src","sck","fbclid"];
-const attribution={};const q=new URLSearchParams(location.search);
-for(const k of KEYS){const v=q.get(k);if(v)attribution[k]=v}
-function checkoutUrl(base){const u=new URL(base);for(const k of KEYS)if(attribution[k])u.searchParams.set(k,attribution[k]);return u.href}
-if(CONFIG.pixel&&location.hostname==="area-de-membros-pilates-cristao.vercel.app"){
-  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=true;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=true;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
-  fbq("init",CONFIG.pixel);fbq("track","PageView");fbq("track","ViewContent",{content_name:"Desafio Pilates Cristão",content_category:"pagina-direta-vsl-10-blocos"});
-}
-for (const plan of Object.keys(CONFIG.checkout)) {
-  for (const id of [`buy-${plan}`, `hero-buy-${plan}`]) {
-    const link = document.getElementById(id);
-    link.dataset.offerPlan = plan;
-    link.href = checkoutUrl(CONFIG.checkout[plan]);
-  }
-}
-const vslVideo = document.getElementById("vsl-video");
-const vslCover = document.getElementById("vsl-cover");
-
-document.getElementById("vsl-play").addEventListener("click", () => {
-  if (!CONFIG.vslUrl) {
-    document.getElementById("oferta").scrollIntoView({behavior:"smooth"});
-    return;
-  }
-  if (!vslVideo.getAttribute("src")) vslVideo.src = CONFIG.vslUrl;
-  vslVideo.controls = true;
-  vslCover.hidden = true;
-  vslVideo.play().catch(() => vslVideo.focus());
-});
-</script>
-<script src="/oferta-eventos.js"></script>
-<script>
-const bar=document.querySelector('.anchor');
-function updateBar(){
- const plans=document.querySelector('.plans').getBoundingClientRect();
- bar.hidden=document.querySelector('.hero').getBoundingClientRect().bottom>0 ||
- (plans.top<innerHeight && plans.bottom>0) || document.querySelector('.close').getBoundingClientRect().top<innerHeight;
-}
-addEventListener('scroll',updateBar,{passive:true});
-addEventListener('resize',updateBar);
-addEventListener('load',updateBar);
-updateBar();
-</script><dialog id="cover-preview" aria-label="Prévia do material">
-  <form method="dialog"><button class="round" aria-label="Fechar prévia">×</button></form>
-  <img alt=""><p></p>
-</dialog>
-<script>
-const gallery = document.querySelector('.carousel');
-const previousCover = document.querySelector('#prev-cover');
-const nextCover = document.querySelector('#next-cover');
-const coverPreview = document.querySelector('#cover-preview');
-
-function updateGalleryControls() {
-  previousCover.disabled = gallery.scrollLeft < 2;
-  nextCover.disabled = gallery.scrollLeft + gallery.clientWidth >= gallery.scrollWidth - 2;
-}
-function moveGallery(direction) {
-  const cards = gallery.querySelectorAll('.item');
-  const step = cards[1].offsetLeft - cards[0].offsetLeft;
-  const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-  gallery.scrollBy({left: direction * step, behavior});
-}
-previousCover.addEventListener('click', () => moveGallery(-1));
-nextCover.addEventListener('click', () => moveGallery(1));
-gallery.addEventListener('scroll', updateGalleryControls, {passive:true});
-addEventListener('resize', updateGalleryControls);
-updateGalleryControls();
-
-document.querySelectorAll('.cover, .inside-card').forEach(button => {
-  button.addEventListener('click', () => {
-    const cover = button.querySelector('img');
-    const previewImage = coverPreview.querySelector('img');
-    previewImage.src = cover.src;
-    previewImage.alt = cover.alt;
-    coverPreview.querySelector('p').textContent = button.querySelector("b").textContent;
-    coverPreview.showModal();
-  });
-});
-</script></body></html>
+<section class="band closing" id="fim"><div class="wrap narrow"><h2>Vamos começar a primeira manhã?</h2><p class="note cohort">Próxima turma <time datetime="2027-01-05">05/01</time></p><a class="btn" href="#oferta">Escolher meu plano</a></div></section>
+</main><footer>Pilates Cristão</footer></body></html>
