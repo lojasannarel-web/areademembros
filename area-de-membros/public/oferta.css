@@ -32,3 +32,12 @@
 .resume img{width:100%;height:100%;object-fit:cover}
 .resume[hidden]{display:none}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Overlay azul pulsando sobre a capa */
+.play{background:linear-gradient(0deg,#0b2a6b55,transparent 62%)}
+.started-card{display:flex;flex-direction:column;align-items:center;gap:8px;background:#0b4fd8e8;color:#fff;border:3px solid #fff;border-radius:18px;padding:16px 26px 18px;box-shadow:0 10px 34px #062a6baa;animation:vsl-pulse 1.15s ease-in-out infinite}
+.started-card strong{font-size:clamp(19px,5.4vw,27px);letter-spacing:.02em;line-height:1.1}
+.muted-icon{display:grid;place-items:center;width:74px;height:74px;background:#fff;border-radius:50%;font-size:38px;line-height:1}
+.started-card .listen{background:#062a6b;padding:7px 18px;border-radius:999px;font-size:18px;font-weight:800}
+@keyframes vsl-pulse{0%,100%{transform:scale(1);box-shadow:0 10px 34px #062a6baa}50%{transform:scale(1.055);box-shadow:0 10px 44px #0b4fd8ee}}
+@media(prefers-reduced-motion:reduce){.started-card{animation:none}}

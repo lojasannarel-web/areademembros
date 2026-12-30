@@ -24,6 +24,8 @@
   async function startVideo() {
     if (!video.hasAttribute('src')) video.src = './oferta-media/vsl.mp4';
     if (video.ended) video.currentTime = 0;
+    video.muted = false;
+    video.volume = 1;
     try {
       await video.play();
       started = true;
