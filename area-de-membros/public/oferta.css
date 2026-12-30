@@ -55,3 +55,10 @@
 .resume-text{background:#d81420;color:#fff;font-size:20px;font-weight:850;padding:10px 24px;border:3px solid #fff;border-radius:999px;box-shadow:0 8px 26px #0009}
 @keyframes resume-pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 #d8142077}50%{transform:scale(1.07);box-shadow:0 0 0 20px #d8142000}}
 @media(prefers-reduced-motion:reduce){.listen-banner,.resume-play{animation:none}}
+
+/* Só Assistir ao vídeo pulsando sobre a capa */
+.vsl{margin-bottom:18px}
+.play-icon{animation:resume-pulse 1.15s ease-in-out infinite}
+.play>span:last-child{animation:play-label-pulse 1.15s ease-in-out infinite}
+@keyframes play-label-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@media(prefers-reduced-motion:reduce){.play-icon,.play>span:last-child{animation:none}}
