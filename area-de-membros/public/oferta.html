@@ -3,11 +3,14 @@
 .laptop .lesson-still { display:block; width:100%; aspect-ratio:16/9; object-fit:cover; }
 .offer-short { width:min(100%,390px); margin:28px auto 0; text-align:center; }
 .hero .offer-short { margin-top:18px; }
-.offer-ticket { display:grid; grid-template-columns:1fr auto; align-items:center; gap:10px; padding:12px 14px; border:1px solid #b9c6b9; border-top:4px solid #537561; border-radius:13px; background:#fffdfa; text-align:left; }
-.offer-ticket strong,.offer-ticket span { display:block; }
-.offer-ticket span { color:#554a3e; font-size:13px; }
-.offer-amount { text-align:right; }
-.offer-amount strong { color:#2f5643; font:700 clamp(24px,6.7vw,32px)/1.14 var(--serif); }
+.offer-ticket { overflow:hidden; border:1px solid #839685; border-radius:13px; background:#fffdfa; text-align:left; }
+.offer-ticket-heading { display:block; padding:6px 12px; background:#4d6d5a; color:#fff; text-align:center; text-transform:uppercase; font-size:13px; line-height:1.3; }
+.offer-ticket-prices { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 12px; padding:10px 13px; }
+.offer-previous { color:#8d382b; font-size:clamp(16px,4.6vw,20px); font-weight:750; }
+.offer-amount { display:grid; justify-items:end; gap:1px; border-radius:10px; background:#edf2ea; padding:6px 10px; }
+.offer-amount strong { color:#244d3a; font:700 clamp(25px,7vw,32px)/1.04 var(--serif); }
+.offer-amount span { color:#365945; font-size:12px; line-height:1.2; }
+.offer-amount .offer-savings { font-weight:800; }
 .offer-short .btn { width:100%; max-width:none; margin-top:11px; }
 .offer-short .note { margin:9px auto 0; }
 .offer-short .cohort time { color:#2f5643; }
@@ -25,8 +28,11 @@
   </figure>
   <div class="offer-short" id="oferta">
     <div class="offer-ticket">
-      <div><strong>Oferta única</strong><span>Tudo incluído</span></div>
-      <div class="offer-amount"><strong>R$ 19,90</strong><span>Pagamento único</span></div>
+      <strong class="offer-ticket-heading">Últimas vagas · Oferta</strong>
+      <div class="offer-ticket-prices">
+        <div class="offer-previous"><span>De</span> <del>R$ 24,90</del></div>
+        <div class="offer-amount"><span class="offer-savings">20% OFF</span><strong>R$ 19,90</strong><span>à vista</span></div>
+      </div>
     </div>
     <a class="btn" data-offer-plan="single" href="https://pay.cakto.com.br/9mkb4h3">Clique aqui para participar</a>
     <p class="note cohort">Próxima turma <time datetime="2027-01-05">05/01</time></p>
@@ -42,8 +48,11 @@
   </div>
   <div class="offer-short">
     <div class="offer-ticket">
-      <div><strong>Oferta única</strong><span>Tudo incluído</span></div>
-      <div class="offer-amount"><strong>R$ 19,90</strong><span>Pagamento único</span></div>
+      <strong class="offer-ticket-heading">Últimas vagas · Oferta</strong>
+      <div class="offer-ticket-prices">
+        <div class="offer-previous"><span>De</span> <del>R$ 24,90</del></div>
+        <div class="offer-amount"><span class="offer-savings">20% OFF</span><strong>R$ 19,90</strong><span>à vista</span></div>
+      </div>
     </div>
     <a class="btn" data-offer-plan="single" href="https://pay.cakto.com.br/9mkb4h3">Clique aqui para participar</a>
     <p class="note cohort">Próxima turma <time datetime="2027-01-05">05/01</time></p>
@@ -86,8 +95,11 @@
   </ul>
   <div class="offer-short">
     <div class="offer-ticket">
-      <div><strong>Oferta única</strong><span>Tudo incluído</span></div>
-      <div class="offer-amount"><strong>R$ 19,90</strong><span>Pagamento único</span></div>
+      <strong class="offer-ticket-heading">Últimas vagas · Oferta</strong>
+      <div class="offer-ticket-prices">
+        <div class="offer-previous"><span>De</span> <del>R$ 24,90</del></div>
+        <div class="offer-amount"><span class="offer-savings">20% OFF</span><strong>R$ 19,90</strong><span>à vista</span></div>
+      </div>
     </div>
     <a class="btn" data-offer-plan="single" href="https://pay.cakto.com.br/9mkb4h3">Clique aqui para participar</a>
     <p class="note cohort">Próxima turma <time datetime="2027-01-05">05/01</time></p>
@@ -113,8 +125,11 @@
   </ol>
   <div class="offer-short">
     <div class="offer-ticket">
-      <div><strong>Oferta única</strong><span>Tudo incluído</span></div>
-      <div class="offer-amount"><strong>R$ 19,90</strong><span>Pagamento único</span></div>
+      <strong class="offer-ticket-heading">Últimas vagas · Oferta</strong>
+      <div class="offer-ticket-prices">
+        <div class="offer-previous"><span>De</span> <del>R$ 24,90</del></div>
+        <div class="offer-amount"><span class="offer-savings">20% OFF</span><strong>R$ 19,90</strong><span>à vista</span></div>
+      </div>
     </div>
     <a class="btn" data-offer-plan="single" href="https://pay.cakto.com.br/9mkb4h3">Clique aqui para participar</a>
     <p class="note cohort">Próxima turma <time datetime="2027-01-05">05/01</time></p>
@@ -136,8 +151,11 @@
   </div>
   <div class="offer-short">
     <div class="offer-ticket">
-      <div><strong>Oferta única</strong><span>Tudo incluído</span></div>
-      <div class="offer-amount"><strong>R$ 19,90</strong><span>Pagamento único</span></div>
+      <strong class="offer-ticket-heading">Últimas vagas · Oferta</strong>
+      <div class="offer-ticket-prices">
+        <div class="offer-previous"><span>De</span> <del>R$ 24,90</del></div>
+        <div class="offer-amount"><span class="offer-savings">20% OFF</span><strong>R$ 19,90</strong><span>à vista</span></div>
+      </div>
     </div>
     <a class="btn" data-offer-plan="single" href="https://pay.cakto.com.br/9mkb4h3">Clique aqui para participar</a>
     <p class="note cohort">Próxima turma <time datetime="2027-01-05">05/01</time></p>
@@ -155,8 +173,11 @@
 </div></section>
 <section class="band closing" id="fim"><div class="wrap narrow"><h2>Vamos começar a primeira manhã?</h2><div class="offer-short">
     <div class="offer-ticket">
-      <div><strong>Oferta única</strong><span>Tudo incluído</span></div>
-      <div class="offer-amount"><strong>R$ 19,90</strong><span>Pagamento único</span></div>
+      <strong class="offer-ticket-heading">Últimas vagas · Oferta</strong>
+      <div class="offer-ticket-prices">
+        <div class="offer-previous"><span>De</span> <del>R$ 24,90</del></div>
+        <div class="offer-amount"><span class="offer-savings">20% OFF</span><strong>R$ 19,90</strong><span>à vista</span></div>
+      </div>
     </div>
     <a class="btn" data-offer-plan="single" href="https://pay.cakto.com.br/9mkb4h3">Clique aqui para participar</a>
     <p class="note cohort">Próxima turma <time datetime="2027-01-05">05/01</time></p>
