@@ -23,7 +23,7 @@
   let started = false;
   async function startVideo() {
     if (!video.hasAttribute('src')) video.src = '/api/vsl-video?v=20261231';
-    if (video.ended) video.currentTime = 0;
+    if (video.ended) { maxWatched = 0; scrolledToOffer = false; video.currentTime = 0; }
     video.muted = false;
     video.volume = 1;
     try {
@@ -32,7 +32,7 @@
       box.classList.add('playing');
       play.hidden = true;
       resume.hidden = true;
-      video.controls = true;
+      video.controls = false;
       video.focus({preventScroll:true});
     } catch {
       if (!started) play.hidden = false;
@@ -42,12 +42,38 @@
   }
   play.addEventListener('click', startVideo);
   resume.addEventListener('click', startVideo);
+  // Player só play/pausar: sem avançar, voltar ou seek.
+  video.controls = false;
+  video.disablePictureInPicture = true;
+  video.setAttribute('controlsList', 'nodownload noplaybackrate noremoteplayback');
+  let maxWatched = 0;
+  let scrolledToOffer = false;
+  const OFFER_AT = 618; // fala da oferta/preço na VSL atual (~10:18)
+  video.addEventListener('timeupdate', () => {
+    if (!video.seeking && video.currentTime > maxWatched) maxWatched = video.currentTime;
+    if (!scrolledToOffer && video.currentTime >= OFFER_AT) {
+      scrolledToOffer = true;
+      const card = document.getElementById('oferta');
+      if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+  video.addEventListener('seeking', () => {
+    if (Math.abs(video.currentTime - maxWatched) > 1.5) video.currentTime = maxWatched;
+  });
+  video.addEventListener('click', () => {
+    if (!started) return;
+    if (video.paused) startVideo(); else video.pause();
+  });
+  video.addEventListener('keydown', e => {
+    if (['ArrowLeft','ArrowRight','Home','End','j','l'].includes(e.key)) e.preventDefault();
+  });
+  video.addEventListener('contextmenu', e => e.preventDefault());
   video.addEventListener('playing', () => {
     started = true;
     box.classList.add('playing');
     play.hidden = true;
     resume.hidden = true;
-    video.controls = true;
+    video.controls = false;
   });
   video.addEventListener('pause', () => {
     if (!started || video.ended || video.currentTime <= 0) return;
