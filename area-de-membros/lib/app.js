@@ -300,6 +300,14 @@ async function handler(req, res) {
       });
     }
 
+    // VSL pública servida do R2 privado por URL assinada (range/seek pelo R2).
+    if (p === '/api/vsl-video' && (req.method === 'GET' || req.method === 'HEAD')) {
+      const signed = signR2Download('vsl/vsl-pilates-cristao-20261231.mp4', req.method);
+      if (!signed) return send(res, 503, { error: 'vídeo indisponível' });
+      res.writeHead(307, { Location: signed, 'Cache-Control': 'public, max-age=300', 'Referrer-Policy': 'no-referrer' });
+      return res.end();
+    }
+
     // ---------- API autenticada ----------
     if (p.startsWith('/api/')) {
       const user = await currentUser(req);

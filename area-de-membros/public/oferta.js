@@ -22,7 +22,7 @@
   const box = document.getElementById('vsl-box');
   let started = false;
   async function startVideo() {
-    if (!video.hasAttribute('src')) video.src = './oferta-media/vsl-oferta-unica.mp4';
+    if (!video.hasAttribute('src')) video.src = '/api/vsl-video?v=20261231';
     if (video.ended) video.currentTime = 0;
     video.muted = false;
     video.volume = 1;
